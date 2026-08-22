@@ -276,8 +276,51 @@
     </div>
 
     <script>
-        // --- 1. SOALAN PENGETAHUAN AM (30 Soalan dari PDF) ---
+        // --- 1. SOALAN PENGETAHUAN AM (Kesemua 40 Soalan Jadual + 30 Soalan Popular) ---
         const bankPA = [
+            // 40 SOALAN DARI JADUAL BAHAGIAN AWAL PDF
+            { q: "Malaysia pernah menjadi pengerusi bagi Pertubuhan Kerjasama Islam (OIC). Ya atau tidak?", o: ["Ya", "Tidak", "Tidak Pernah", "Bukan Ahli"], a: 0 },
+            { q: "Apakah kemuncak tertinggi di Banjaran Titiwangsa?", o: ["Gunung Kinabalu", "Gunung Tahan", "Gunung Korbu", "Gunung Bintang"], a: 2 },
+            { q: "Banci Penduduk dan Perumahan Malaysia dilaksanakan setiap 10 tahun. Bilakah kali terakhir Banci Penduduk dan Perumahan Malaysia diadakan?", o: ["Tahun 2000", "Tahun 2010", "Tahun 2020", "Tahun 2025"], a: 2 },
+            { q: "Filipina merupakan anggota Komanwel dalam kalangan Negara Asia. Ya atau tidak?", o: ["Ya", "Tidak", "Pemerhati", "Tarik Diri"], a: 1 },
+            { q: "Yang di-Pertuan Agong merupakan pemerintah tertinggi Angkatan Tentera Malaysia. Ya atau tidak?", o: ["Ya", "Tidak", "Menteri Pertahanan", "Perdana Menteri"], a: 0 },
+            { q: "Simbol bulatan pada logo Olimpik melambangkan...", o: ["Sukan yang dipertandingkan", "Lima buah bulatan mewakili lima benua", "Lima lautan utama", "Jumlah negara peserta"], a: 1 },
+            { q: "Hari Sukan Negara ialah acara tahunan yang disambut pada hari ________ minggu kedua bulan Oktober setiap tahun.", o: ["Ahad", "Jumaat", "Sabtu", "Isnin"], a: 2 },
+            { q: "Negeri-negeri Melayu Bersekutu terdiri daripada...", o: ["Kedah, Perlis, Kelantan, Terengganu", "Perak, Selangor, Pahang, dan Negeri Sembilan", "Johor, Melaka, Pulau Pinang, Pahang", "Sabah, Sarawak, Labuan"], a: 1 },
+            { q: "Taman Negara Gunung Tahan terletak di sempadan antara negeri...", o: ["Pahang dan Johor", "Kelantan, Pahang dan Terengganu", "Perak dan Selangor", "Kedah dan Perlis"], a: 1 },
+            { q: "Sijil Kewarganegaraan dikeluarkan oleh Jabatan Imigresen Malaysia. Ya atau tidak?", o: ["Ya", "Tidak, dikeluarkan oleh Jabatan Pendaftaran Negara", "Tidak, dikeluarkan oleh Polis Diraja Malaysia", "Tidak, dikeluarkan oleh Mahkamah"], a: 1 },
+            { q: "Apakah nama penuh bagi parti UMNO?", o: ["United Malayan National Organization", "United Malays National Organisation", "Union of Malaysia National Organisation", "United Malay Nation Organisation"], a: 1 },
+            { q: "Pada tahun apakah pindaan Undi 18 berkuat kuasa dan diperkenan oleh Yang di-Pertuan Agong?", o: ["2018", "2019", "2020", "2021"], a: 3 },
+            { q: "Bilakah tarikh penggabungan Persekutuan Tanah Melayu, Sarawak, Sabah, dan Singapura?", o: ["31 Ogos 1957", "16 September 1963", "13 Mei 1969", "1 Januari 1964"], a: 1 },
+            { q: "Mengapakah Filipina menentang pembentukan Malaysia pada tahun 1963?", o: ["Ingin bergabung dengan Indonesia", "Mendakwa Sabah milik Filipina", "Diancam oleh komunis", "Masalah sempadan maritim"], a: 1 },
+            { q: "Apakah gelaran ketua negeri bagi Negeri Sembilan?", o: ["Sultan", "Raja", "Yang di-Pertuan Besar", "Yang di-Pertua Negeri"], a: 2 },
+            { q: "Apakah prinsip kelima dalam Rukun Negara?", o: ["Kedaulatan Undang-undang", "Keluhuran Perlembagaan", "Kesopanan dan Kesusilaan", "Kepercayaan kepada Tuhan"], a: 2 },
+            { q: "Tarian Ngajat sinonim dengan kaum apa di Sarawak?", o: ["Bidayuh", "Melanau", "Kaum Iban", "Kadazan"], a: 2 },
+            { q: "Apakah kitab suci bagi agama Hindu?", o: ["Al-Quran", "Tripitaka", "Kitab Veda", "Bible"], a: 2 },
+            { q: "Siapakah yang menjadi Ketua Agama Islam bagi Wilayah Persekutuan Kuala Lumpur?", o: ["Menteri Agama", "Yang di-Pertuan Agong", "Mufti Wilayah", "Perdana Menteri"], a: 1 },
+            { q: "Siapakah bekas pemain boling kebangsaan yang pernah memegang kedudukan nombor satu Asia?", o: ["Datuk Nicol David", "Datuk Shalin Zulkifli", "Nurul Huda", "Farah Ann"], a: 1 },
+            { q: "Berikan nama pengasas petempatan British di Pulau Pinang.", o: ["Stamford Raffles", "James Brooke", "Francis Light", "Frank Swettenham"], a: 2 },
+            { q: "Perjanjian apakah yang ditandatangani pada tahun 1874 antara British dan Raja-raja Melayu, memberikan kuasa British untuk mengawal Selat Melaka?", o: ["Perjanjian London", "Perjanjian Pangkor", "Perjanjian Burney", "Perjanjian Bangkok"], a: 1 },
+            { q: "Sultan Nazrin Muizzuddin Shah merupakan Yang di-Pertuan Agong Malaysia pada ketika ini. Ya atau tidak?", o: ["Ya", "Tidak", "Mungkin", "Tidak Pasti"], a: 1 },
+            { q: "Siapakah Perdana Menteri Malaysia yang memperkenalkan dasar Wawasan 2020?", o: ["Tun Hussein Onn", "Tun Abdullah Ahmad Badawi", "Tun Dr. Mahathir Mohamad", "Datuk Seri Najib Tun Razak"], a: 2 },
+            { q: "Apakah sungai terpanjang di Semenanjung Malaysia?", o: ["Sungai Kinabatangan", "Sungai Perak", "Sungai Pahang", "Sungai Kelantan"], a: 2 },
+            { q: "Siapakah atlet yang memenangi pingat dalam acara sukan Terjun (Luncur Air) dalam Sukan Olimpik bagi Malaysia?", o: ["Farah Ann", "Datuk Nicol David", "Pandelela Rinong", "Nur Dhabitah Sabri"], a: 2 },
+            { q: "Apakah yang dimaksudkan dengan SUKMA?", o: ["Sukan Komanwel Malaysia", "Sukan Malaysia", "Sukan Majlis Sukan", "Sukan Mahasiswa"], a: 1 },
+            { q: "Siapakah yang menjadi Perdana Menteri Malaysia selepas Tun Abdul Razak Hussein?", o: ["Tunku Abdul Rahman", "Tun Hussein Onn", "Tun Dr Mahathir Mohamad", "Tun Abdullah Ahmad Badawi"], a: 1 },
+            { q: "Siapakah yang menjadi pengasas Kesultanan Melayu Melaka?", o: ["Tun Perak", "Hang Tuah", "Parameswara atau Iskandar Shah", "Sultan Muzaffar Shah"], a: 2 },
+            { q: "Siapakah tokoh terkenal dari Kesultanan Melayu Melaka yang merupakan Bendahara Kesultanan Melayu Melaka ke-5?", o: ["Hang Tuah", "Tun Perak", "Tun Mutahir", "Tun Ali"], a: 1 },
+            { q: "Siapakah penjajah pertama yang tiba di Melaka pada tahun 1511?", o: ["Belanda", "British", "Jepun", "Portugis"], a: 3 },
+            { q: "Apakah kawasan di Malaysia yang mempunyai jumlah penduduk paling ramai?", o: ["Johor dan Pulau Pinang", "Wilayah Persekutuan Kuala Lumpur dan Selangor", "Kelantan dan Terengganu", "Sabah dan Sarawak"], a: 1 },
+            { q: "Apakah nama fenomena cuaca panas dan kering yang melanda Malaysia yang disebabkan posisi matahari dan awan rendah?", o: ["La Nina", "Monsun Timur Laut", "Taufan", "El Nino"], a: 3 },
+            { q: "Larutan yang mempunyai pH lebih dari 7 adalah larutan...", o: ["Asid", "Alkali", "Neutral", "Garam"], a: 1 },
+            { q: "Apakah jawatan bagi seorang ketua seluruh institusi kewangan di Malaysia?", o: ["Menteri Kewangan", "Gabenor Bank Negara Malaysia", "Ketua Audit Negara", "Akauntan Negara"], a: 1 },
+            { q: "Apakah produk eksport utama Malaysia?", o: ["Kereta dan Motosikal", "Petroleum, elektronik, dan gas asli", "Padi dan Beras", "Kelapa Sawit dan Getah"], a: 1 },
+            { q: "Senaraikan haiwan-haiwan yang terdapat dalam Jata Negara.", o: ["Harimau dan burung kenyalang", "Singa dan gajah", "Harimau dan seladang", "Kancil dan helang"], a: 0 },
+            { q: "Apakah cogan yang tertera pada Jata Negara?", o: ["Bersekutu Bertambah Mutu", "Maju dan Sejahtera", "Cekap dan Amanah", "Bersatu Teguh Bercerai Roboh"], a: 0 },
+            { q: "Dewan Undangan Negeri (DUN) akan terbubar secara automatik selepas _______ tahun.", o: ["Tiga", "Empat", "Lima", "Enam"], a: 2 },
+            { q: "Apakah bunga kebangsaan Malaysia?", o: ["Bunga Kertas", "Bunga Mawar", "Bunga Raya", "Bunga Orkid"], a: 2 },
+
+            // 30 SOALAN POPULAR DARI PDF
             { q: "Siapakah Perdana Menteri yang memperkenalkan konsep 1Malaysia?", o: ["Tun Dr. Mahathir Mohamad", "Tun Abdullah Ahmad Badawi", "Dato' Sri Mohd Najib Tun Abdul Razak", "Dato' Seri Ismail Sabri Yaakob"], a: 2 },
             { q: "Perisian komputer yang manakah digunakan untuk memudahkan pengurusan dan pengiraan data?", o: ["Microsoft Word", "Microsoft Powerpoint", "Microsoft Excel", "Microsoft Team"], a: 2 },
             { q: "Apakah cogan kata yang tertera di Jata Negara Malaysia?", o: ["Tegas, Cekap, Amanah", "Bersekutu Bertambah Mutu", "Majulah Negara Malaysia", "Keranamu Malaysia"], a: 1 },
@@ -307,17 +350,7 @@
             { q: "Di manakah terletaknya Pulau Mabul?", o: ["Terengganu", "Perak", "Sabah", "Kedah"], a: 2 },
             { q: "Apakah nama pawang bagi Masyarakat Kadazan?", o: ["Bobohina", "Bobohizan", "Bobohamas", "Bobalian"], a: 1 },
             { q: "Etnik terbesar dari negeri Sarawak ialah...", o: ["Murut", "Kadazan", "Iban", "Melanau"], a: 2 },
-            { q: "Tarian terkenal dalam kalangan Masyarakat Kadazan Dusun...", o: ["Kapit", "Sumazau", "Ngajat", "Ulik Mayang"], a: 1 },
-            { q: "Siapakah Bapa Kemerdekaan Malaysia?", o: ["Tun Abdul Razak", "Tunku Abdul Rahman", "Tun Hussein Onn", "Tun Dr. Mahathir Mohamad"], a: 1 },
-            { q: "Apakah nama tasik buatan manusia terbesar di Asia Tenggara yang terletak di Terengganu?", o: ["Tasik Bera", "Tasik Chini", "Tasik Kenyir", "Tasik Temenggor"], a: 2 },
-            { q: "Warna kuning pada Jalur Gemilang melambangkan?", o: ["Kesucian agama", "Keberanian rakyat", "Kedaulatan Raja-raja Melayu", "Perpaduan kaum"], a: 2 },
-            { q: "Rukun Negara mempunyai 5 prinsip. Apakah prinsip yang ke-3?", o: ["Kesetiaan kepada Raja dan Negara", "Keluhuran Perlembagaan", "Kedaulatan Undang-undang", "Kepercayaan kepada Tuhan"], a: 1 },
-            { q: "Di manakah letaknya Pusat Pentadbiran Kerajaan Persekutuan Malaysia?", o: ["Kuala Lumpur", "Cyberjaya", "Putrajaya", "Shah Alam"], a: 2 },
-            { q: "Berapakah bilangan negeri dan wilayah persekutuan di Malaysia?", o: ["13 negeri, 3 wilayah", "14 negeri, 2 wilayah", "12 negeri, 3 wilayah", "11 negeri, 4 wilayah"], a: 0 },
-            { q: "Siapakah pencipta reka bentuk bendera Jalur Gemilang?", o: ["Iskandar Mirza", "Mohamed Hamzah", "Mokhtar Dahari", "A. Samad Said"], a: 1 },
-            { q: "Lagu kebangsaan 'Negaraku' berasal daripada irama lagu kebesaran negeri mana?", o: ["Selangor", "Johor", "Pahang", "Perak"], a: 3 },
-            { q: "Siapakah angkasawan negara Malaysia yang pertama?", o: ["Datuk Dr. Mazlan Othman", "Datuk Nicol David", "Datuk Dr. Sheikh Muszaphar Shukor", "Dr. Faiz Khaleed"], a: 2 },
-            { q: "Parlimen Malaysia terdiri daripada dua dewan iaitu Dewan Rakyat dan...", o: ["Dewan Undangan", "Dewan Negara", "Dewan Majlis", "Dewan Menteri"], a: 1 }
+            { q: "Tarian terkenal dalam kalangan Masyarakat Kadazan Dusun...", o: ["Kapit", "Sumazau", "Ngajat", "Ulik Mayang"], a: 1 }
         ];
 
         // --- 2. SOALAN SAINS (39 Soalan dari PDF) ---
