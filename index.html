@@ -18,18 +18,27 @@
         .option-card {
             transition: all 0.2s ease-in-out;
         }
-        .option-card.selected {
-            border-color: #3b82f6; /* blue-500 */
-            background-color: #eff6ff; /* blue-50 */
-            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1), 0 2px 4px -1px rgba(59, 130, 246, 0.06);
+        .option-card:hover:not(.answered) {
+            border-color: #cbd5e1;
+            background-color: #f8fafc;
         }
-        .option-card.correct {
-            border-color: #22c55e; /* green-500 */
-            background-color: #f0fdf4; /* green-50 */
+        
+        /* Instant Feedback Colors */
+        .option-correct {
+            border-color: #22c55e !important; 
+            background-color: #f0fdf4 !important; 
+            color: #166534 !important;
+            box-shadow: 0 4px 6px -1px rgba(34, 197, 94, 0.1);
         }
-        .option-card.incorrect {
-            border-color: #ef4444; /* red-500 */
-            background-color: #fef2f2; /* red-50 */
+        .option-incorrect {
+            border-color: #ef4444 !important; 
+            background-color: #fef2f2 !important;
+            color: #991b1b !important;
+        }
+        .option-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
         }
         
         /* Modal Transitions */
@@ -49,11 +58,21 @@
         .animate-fade {
             animation: fadeIn 0.4s ease-out forwards;
         }
+
+        /* Print Styles */
+        @media print {
+            body { background-color: white !important; color: black !important; }
+            header, #screen-home, #screen-quiz, #screen-result, #confirm-modal { display: none !important; }
+            #print-area { display: block !important; width: 100%; margin: 0; padding: 0; }
+            .print-card { page-break-inside: avoid; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1rem; }
+            .print-correct { color: #166534; font-weight: bold; background-color: #f0fdf4; padding: 2px 8px; border-radius: 4px; display: inline-block;}
+            .print-wrong { color: #991b1b; text-decoration: line-through; background-color: #fef2f2; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-right: 8px;}
+            @page { margin: 1.5cm; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- Navigation / Header -->
     <header class="bg-blue-900 text-white p-4 shadow-md sticky top-0 z-40">
         <div class="container mx-auto flex justify-between items-center lg:max-w-6xl">
             <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
@@ -62,7 +81,7 @@
                 </div>
                 <div>
                     <h1 class="text-xl font-bold tracking-wide leading-tight">Ujian PKSK</h1>
-                    <p class="text-xs text-blue-200 font-medium tracking-wider uppercase">Bahagian B</p>
+                    <p class="text-xs text-blue-200 font-medium tracking-wider uppercase" id="header-subtitle">Modul Lengkap</p>
                 </div>
             </div>
             <div id="header-timer" class="hidden flex items-center gap-2 bg-blue-950/50 border border-blue-700/50 px-4 py-2 rounded-xl text-lg font-mono font-bold shadow-inner">
@@ -75,38 +94,19 @@
     <main class="flex-grow container mx-auto p-4 md:p-6 lg:max-w-6xl flex flex-col">
         
         <!-- HOME SCREEN -->
-        <div id="screen-home" class="flex-grow flex flex-col items-center justify-center animate-fade py-10">
-            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-2xl w-full text-center border border-slate-100 relative overflow-hidden">
+        <div id="screen-home" class="flex-grow flex flex-col items-center justify-center animate-fade py-6">
+            <div class="bg-white p-8 rounded-3xl shadow-xl w-full text-center border border-slate-100 relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-cyan-400"></div>
-                <div class="w-24 h-24 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
-                    <i class="fa-solid fa-laptop-file text-4xl"></i>
+                <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
+                    <i class="fa-solid fa-layer-group text-3xl"></i>
                 </div>
-                <h2 class="text-3xl md:text-4xl font-black text-slate-800 mb-4">Modul Ujian PKSK</h2>
-                <p class="text-slate-600 mb-8 text-lg">Uji minda anda dengan 40 soalan pelbagai dimensi mencakupi Pengetahuan Am, Penyelesaian Masalah Sains, dan Matematik.</p>
+                <h2 class="text-3xl font-black text-slate-800 mb-3">Koleksi 10 Set Ujian PKSK</h2>
+                <p class="text-slate-600 mb-8 max-w-2xl mx-auto">Setiap set mengandungi 40 soalan (10 Pengetahuan Am, 10 Sains, 10 Matematik, 10 Bahasa Inggeris). Soalan sebenar daripada modul telah diagihkan secara rawak ke dalam setiap set. <br><span class="text-sm font-semibold text-emerald-600 mt-2 block"><i class="fa-solid fa-bolt"></i> Maklum balas jawapan serta-merta diaktifkan!</span></p>
                 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 text-left">
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex gap-3 items-center">
-                        <i class="fa-solid fa-earth-asia text-blue-500 text-xl w-6"></i>
-                        <div><div class="font-bold text-slate-800">15 Soalan</div><div class="text-xs text-slate-500">Pengetahuan Am</div></div>
-                    </div>
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex gap-3 items-center">
-                        <i class="fa-solid fa-flask text-teal-500 text-xl w-6"></i>
-                        <div><div class="font-bold text-slate-800">15 Soalan</div><div class="text-xs text-slate-500">Sains</div></div>
-                    </div>
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex gap-3 items-center">
-                        <i class="fa-solid fa-calculator text-indigo-500 text-xl w-6"></i>
-                        <div><div class="font-bold text-slate-800">10 Soalan</div><div class="text-xs text-slate-500">Matematik</div></div>
-                    </div>
+                <!-- 10 Sets Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 w-full" id="sets-container">
+                    <!-- Set buttons will be generated here by JS -->
                 </div>
-
-                <div class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-4 mb-8 text-sm flex items-start gap-3 text-left">
-                    <i class="fa-solid fa-circle-info mt-0.5"></i>
-                    <p>Masa yang diperuntukkan adalah <strong>40 Minit</strong>. Ujian akan tamat secara automatik setelah masa tamat.</p>
-                </div>
-
-                <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 rounded-2xl font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3 mx-auto text-lg">
-                    Mula Ujian Sekarang <i class="fa-solid fa-arrow-right"></i>
-                </button>
             </div>
         </div>
 
@@ -133,7 +133,10 @@
                 </div>
 
                 <!-- Question Card -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 flex-grow flex flex-col">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 flex-grow flex flex-col relative overflow-hidden">
+                    <!-- Instant feedback banner -->
+                    <div id="feedback-banner" class="absolute top-0 left-0 w-full h-1 bg-transparent transition-colors duration-300"></div>
+
                     <h2 class="text-lg md:text-xl font-semibold text-slate-800 mb-8 leading-relaxed" id="question-text">
                         Loading question...
                     </h2>
@@ -189,7 +192,7 @@
                     </div>
                     
                     <h2 class="text-3xl font-black text-slate-800 mb-2">Ujian Selesai!</h2>
-                    <p class="text-slate-600 mb-10">Berikut adalah rumusan pencapaian anda.</p>
+                    <p class="text-slate-600 mb-10">Berikut adalah rumusan pencapaian anda bagi <span id="result-set-name" class="font-bold text-blue-600">Set</span>.</p>
                     
                     <div class="w-full flex flex-col md:flex-row gap-6 justify-center mb-10">
                         <!-- Total Score -->
@@ -208,13 +211,13 @@
                             
                             <div class="flex justify-between items-center">
                                 <span class="text-slate-700 text-sm"><i class="fa-solid fa-earth-asia text-blue-500 mr-2"></i>Pengetahuan Am</span>
-                                <span class="font-bold text-slate-800" id="score-am">0/15</span>
+                                <span class="font-bold text-slate-800" id="score-am">0/10</span>
                             </div>
                             <div class="w-full bg-slate-200 rounded-full h-1.5 mb-2"><div id="bar-am" class="bg-blue-500 h-1.5 rounded-full" style="width: 0%"></div></div>
                             
                             <div class="flex justify-between items-center">
                                 <span class="text-slate-700 text-sm"><i class="fa-solid fa-flask text-teal-500 mr-2"></i>Sains</span>
-                                <span class="font-bold text-slate-800" id="score-sc">0/15</span>
+                                <span class="font-bold text-slate-800" id="score-sc">0/10</span>
                             </div>
                             <div class="w-full bg-slate-200 rounded-full h-1.5 mb-2"><div id="bar-sc" class="bg-teal-500 h-1.5 rounded-full" style="width: 0%"></div></div>
                             
@@ -222,21 +225,33 @@
                                 <span class="text-slate-700 text-sm"><i class="fa-solid fa-calculator text-indigo-500 mr-2"></i>Matematik</span>
                                 <span class="font-bold text-slate-800" id="score-mt">0/10</span>
                             </div>
-                            <div class="w-full bg-slate-200 rounded-full h-1.5"><div id="bar-mt" class="bg-indigo-500 h-1.5 rounded-full" style="width: 0%"></div></div>
+                            <div class="w-full bg-slate-200 rounded-full h-1.5 mb-2"><div id="bar-mt" class="bg-indigo-500 h-1.5 rounded-full" style="width: 0%"></div></div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-700 text-sm"><i class="fa-solid fa-language text-purple-500 mr-2"></i>Bah. Inggeris</span>
+                                <span class="font-bold text-slate-800" id="score-en">0/10</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-1.5"><div id="bar-en" class="bg-purple-500 h-1.5 rounded-full" style="width: 0%"></div></div>
                         </div>
                     </div>
                     
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center w-full max-w-md">
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center w-full max-w-2xl">
                         <button onclick="startReview()" class="flex-1 py-3.5 rounded-xl font-bold text-blue-700 bg-blue-100 border border-blue-200 hover:bg-blue-200 transition-colors flex items-center justify-center gap-2">
                             <i class="fa-solid fa-list-check"></i> Semak Jawapan
                         </button>
-                        <button onclick="resetQuiz()" class="flex-1 py-3.5 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/20 transition-colors flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-rotate-right"></i> Mula Semula
+                        <button onclick="cetakSoalan()" class="flex-1 py-3.5 rounded-xl font-bold text-slate-700 bg-slate-100 border border-slate-200 hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i> Cetak / Save
+                        </button>
+                        <button onclick="goHome()" class="flex-1 py-3.5 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/20 transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-house"></i> Utama
                         </button>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- PRINT AREA (Hidden on normal screen, visible on print) -->
+        <div id="print-area" class="hidden"></div>
     </main>
 
     <!-- Custom Confirm Modal -->
@@ -255,57 +270,206 @@
     </div>
 
     <script>
-        // Data Soalan (40 Soalan)
-        const questions = [
-            // --- KATEGORI 1: PENGETAHUAN AM (15 Soalan) ---
-            { q: "Siapakah Perdana Menteri yang memperkenalkan konsep 1Malaysia?", options: ["Tun Dr. Mahathir Mohamad", "Tun Abdullah Ahmad Badawi", "Dato' Sri Mohd Najib Tun Abdul Razak", "Dato' Seri Ismail Sabri Yaakob"], ans: 2 },
-            { q: "Perisian komputer yang manakah digunakan untuk memudahkan pengurusan dan pengiraan data?", options: ["Microsoft Word", "Microsoft Powerpoint", "Microsoft Excel", "Microsoft Team"], ans: 2 },
-            { q: "Apakah cogan kata yang tertera di Jata Negara Malaysia?", options: ["Tegas, Cekap, Amanah", "Bersekutu Bertambah Mutu", "Majulah Negara Malaysia", "Keranamu Malaysia"], ans: 1 },
-            { q: "Negeri manakah yang turut dikenali dengan gelaran 'Negeri Di Bawah Bayu'?", options: ["Sarawak", "Sabah", "Kelantan", "Perlis"], ans: 1 },
-            { q: "Pertubuhan Komanwel disertai oleh negara-negara berikut KECUALI...", options: ["India", "Singapura", "Filipina", "Bangladesh"], ans: 2 },
-            { q: "Logo sukan Olimpik memaparkan simbol bulatan yang mencerminkan...", options: ["Perpaduan kelima-lima benua", "Jumlah benua di dunia", "Semangat kesukanan yang tinggi", "Jumlah negara anggota pada awal penubuhan"], ans: 0 },
-            { q: "Puncak paling tinggi di Banjaran Titiwangsa terletak di...", options: ["Gunung Kinabalu", "Gunung Korbu", "Gunung Tahan", "Gunung Stong"], ans: 1 },
-            { q: "Apakah mata wang rasmi bagi negara Brunei Darussalam?", options: ["Ringgit Brunei", "Brunei Dollar", "Brunei Peso", "Rupiah Brunei"], ans: 1 },
-            { q: "Antara negara berikut, yang manakah diketuai oleh seorang Presiden sebagai Ketua Negara?", options: ["Brunei", "Malaysia", "Singapura", "Thailand"], ans: 2 },
-            { q: "Apakah nama ibu negara bagi negara Thailand?", options: ["Ranong", "Bangkok", "Hat Yai", "Siam Riep"], ans: 1 },
-            { q: "Syarikat elektronik antarabangsa Samsung berasal daripada negara...", options: ["Korea Utara", "Jepun", "Korea Selatan", "China"], ans: 2 },
-            { q: "Berapakah jumlah pemain bagi sebuah pasukan bola sepak semasa berada di atas padang?", options: ["9 orang", "10 orang", "11 orang", "12 orang"], ans: 2 },
-            { q: "Apakah haiwan yang diiktiraf sebagai haiwan kebangsaan Malaysia?", options: ["Burung Kenyalang", "Singa", "Harimau Malaya", "Gajah Pygmy"], ans: 2 },
-            { q: "Yang manakah antara berikut BUKAN syarikat yang menawarkan perkhidmatan telekomunikasi/jalur lebar di Malaysia?", options: ["TIME dotCom", "Telekom Malaysia (TM)", "PETRONAS", "MAXIS"], ans: 2 },
-            { q: "Di negeri manakah terletaknya destinasi pelancongan terkenal, Pulau Mabul?", options: ["Terengganu", "Perak", "Sabah", "Kedah"], ans: 2 },
-
-            // --- KATEGORI 2: SAINS (15 Soalan) ---
-            { q: "Proses penyingkiran bahan buangan yang tidak diperlukan lagi oleh badan manusia dikenali sebagai...", options: ["Perkumuhan", "Pernafasan", "Penyahtinjaan", "Tindak balas terhadap rangsangan"], ans: 0 },
-            { q: "Bagaimanakah cara seekor penyu melindungi dirinya daripada ancaman pemangsa?", options: ["Menyamar dengan warna persekitaran", "Menggulungkan diri menjadi bola", "Memutuskan anggota badan untuk melarikan diri", "Memasukkan anggota badannya ke dalam cangkerang keras"], ans: 3 },
-            { q: "Bilangan murid yang menghidap selesema di sebuah sekolah bertambah secara mendadak dari 15 kepada 80 orang dalam seminggu. Apakah kesimpulan logik yang boleh dibuat?", options: ["Selesema adalah sejenis penyakit yang mudah berjangkit", "Selesema berpunca daripada perubahan cuaca yang panas", "Selesema hanya menyerang kanak-kanak yang lemah", "Selesema akan berkurang dengan sendirinya tanpa rawatan"], ans: 0 },
-            { q: "Hubungan interaksi simbiosis antara ikan jerung dan ikan remora dipanggil...", options: ["Parasitisme (satu untung, satu rugi)", "Komensalisme (satu untung, satu tidak terjejas)", "Mutualisme (kedua-dua untung)", "Persaingan Intraspesies"], ans: 1 },
-            { q: "Apabila straw minuman dimasukkan ke dalam gelas berisi air, ia kelihatan bengkok. Fenomena ini disebabkan oleh...", options: ["Pantulan cahaya", "Penyebaran cahaya", "Pembiasan cahaya", "Sifat cahaya yang bergerak lurus"], ans: 2 },
-            { q: "Apakah kegunaan dan fungsi utama panel suria yang dipasang pada bumbung rumah?", options: ["Menghilangkan kelembapan di dalam rumah", "Meningkatkan penyerapan haba di dalam rumah", "Memanaskan takungan air hujan", "Menyerap tenaga matahari untuk membekalkan tenaga elektrik"], ans: 3 },
-            { q: "Selepas kuih tart siap dibakar, didapati ia melekat dan sukar dikeluarkan dari acuan besi. Apakah aplikasi prinsip sains terbaik untuk menanggalkannya?", options: ["Cungkil acuan dengan kuat menggunakan garfu", "Biarkan acuan tart itu sejuk pada suhu bilik", "Jemur acuan tart di bawah cahaya Matahari yang terik", "Rendam bahagian bawah acuan tart dalam bekas berisi air panas"], ans: 1 },
-            { q: "Antara permukaan berikut, yang manakah akan menghasilkan daya geseran yang paling besar terhadap tayar kereta mainan?", options: ["Permukaan cermin kaca", "Lantai simen", "Kertas pasir", "Jubin seramik yang licin"], ans: 2 },
-            { q: "Bagi memastikan makanan tin seperti sardin tahan lama, bagaimanakah pihak pengilang mencegah tin tersebut daripada berkarat?", options: ["Menyalut bahagian dalam dengan plastik nipis", "Menyadur permukaan tin dengan logam tidak berkarat seperti timah", "Mengecat permukaan luar dan dalam tin", "Menyapu minyak gris gred makanan pada tin"], ans: 1 },
-            { q: "Apabila segelas air dimasukkan ketulan ais, titisan air akan terbentuk di permukaan luar gelas selepas beberapa minit. Apakah proses yang berlaku?", options: ["Pembekuan wap air", "Penyejatan air dari dalam gelas", "Peleburan ais", "Kondensasi wap air di sekeliling gelas"], ans: 3 },
-            { q: "Jika sisa toksik atau bahan buangan kimia industri tidak dilupuskan dengan cara yang betul ke dalam sungai, apakah kesan utamanya?", options: ["Menyebabkan penipisan lapisan ozon", "Menjadi tempat pembiakan haiwan perosak seperti nyamuk", "Mencemarkan air serta memudaratkan haiwan dan tumbuhan akuatik", "Menyebabkan perubahan iklim drastik pada kadar segera"], ans: 2 },
-            { q: "Dalam pengawetan makanan (membuat jeruk mangga), selepas menghiris mangga dan mencampurkannya dengan garam semalaman, apakah langkah wajib seterusnya?", options: ["Terus masukkan ke dalam balang dan kedapkan", "Jemur mangga di bawah cahaya matahari sehingga kering", "Basuh dan tuskan hirisan mangga sekali lagi untuk membuang air garam", "Terus rendam mangga dalam larutan cuka pekat berasid"], ans: 2 },
-            { q: "Planet manakah yang memegang gelaran sebagai planet paling besar saiznya di dalam Sistem Suria?", options: ["Utarid", "Bumi", "Musytari", "Zuhal"], ans: 2 },
-            { q: "Mengapakah tempoh masa kejadian Gerhana Bulan biasanya berlaku lebih lama berbanding kejadian Gerhana Matahari?", options: ["Bayang-bayang Bumi yang jatuh pada Bulan adalah lebih besar berbanding bayang-bayang Bulan di Bumi", "Bulan berada pada kedudukan lebih dekat dengan Bumi", "Pergerakan Bulan mengelilingi Bumi pada orbitnya adalah sangat perlahan", "Gerhana Matahari terhad kerana ia hanya berlaku pada waktu siang hari"], ans: 0 },
-            { q: "Pemerhatian mendapati seekor zirafah akan mengangkangkan kedua-dua kaki hadapannya ketika menunduk untuk minum air di sungai. Mengapa?", options: ["Untuk memberikan tekanan tambahan pada otot kakinya", "Untuk mengurangkan beban jisim pada lehernya", "Bagi mengelakkan serangan pantas daripada buaya", "Untuk menambahkan kestabilan badannya dengan merendahkan pusat graviti"], ans: 3 },
-
-            // --- KATEGORI 3: MATEMATIK (10 Soalan) ---
-            { q: "Encik Kamal membeli 12 batang paip yang sama panjang. Jumlah panjang kesemua batang paip itu ialah 49.8 meter. Hitung panjang, dalam meter, bagi sebatang paip tersebut.", options: ["4.08 m", "4.15 m", "4.16 m", "4.21 m"], ans: 1 },
-            { q: "Tukarkan pecahan 2 ¼ kepada bentuk peratusan. Antara berikut, jawapan manakah yang paling tepat?", options: ["225%", "250%", "214%", "240%"], ans: 0 },
-            { q: "Harga kos bagi sebatang pen eksklusif ialah RM10. Pekedai menjualnya dan memperolehi keuntungan sebanyak 40% daripada harga kos tersebut. Berapakah harga jual pen itu?", options: ["RM4.00", "RM10.40", "RM14.00", "RM14.40"], ans: 2 },
-            { q: "Secara purata, rekod perubatan menunjukkan rambut manusia tumbuh kira-kira 12.3 mm dalam masa sebulan. Berapakah panjang, dalam unit cm, rambut yang akan tumbuh dalam tempoh 3.25 tahun (39 bulan)?", options: ["4.797 cm", "47.97 cm", "479.7 cm", "4797 cm"], ans: 1 },
-            { q: "Zahirah menggunakan 3/5 daripada jumlah panjang sehelai kain untuk menjahit langsir. Setelah digunting, dia mendapati baki kain yang tinggal ialah 320 cm. Berapakah panjang asal kain tersebut dalam unit meter?", options: ["1.6 m", "3.2 m", "4.5 m", "8.0 m"], ans: 3 },
-            { q: "Jisim sekampit beras ialah 15 kg. Rehan menggunakan 1/3 daripada beras itu untuk kenduri. Baki beras kemudiannya diisi secara sama banyak ke dalam 2 buah bekas. Berapakah jisim beras di dalam setiap bekas?", options: ["2.5 kg", "5.0 kg", "7.5 kg", "8.2 kg"], ans: 1 },
-            { q: "Darabkan 18 dengan 7.036, kemudian bahagikan hasil darab tersebut dengan 9. Bundarkan jawapan akhir anda kepada dua tempat perpuluhan.", options: ["3.51", "3.52", "14.07", "14.08"], ans: 2 }, // (18 * 7.036)/9 = 14.072 -> 14.07
-            { q: "Jumlah harga untuk 1 batang pen dan 2 buah buku nota ialah RM8. Manakala, jumlah harga untuk 3 batang pen dan 4 buah buku nota yang sama ialah RM18. Berapakah harga bagi SEBUAH buku nota tersebut?", options: ["RM3.00", "RM4.00", "RM5.00", "RM6.00"], ans: 0 },
-            { q: "Perimeter sebuah bentuk segi empat tepat ialah 70 cm. Diberi bahawa ukuran lebarnya adalah 2/5 daripada ukuran panjangnya. Berapakah ukuran lebar segi empat tepat itu?", options: ["6 cm", "10 cm", "11 cm", "13 cm"], ans: 1 },
-            { q: "Dalam sebuah gambar rajah, diberi bahawa luas kawasan berlorek adalah 1/5 daripada luas seluruh rajah. Cari peratusan luas kawasan yang TIDAK berlorek.", options: ["80%", "40%", "60%", "20%"], ans: 0 }
+        // --- 1. SOALAN PENGETAHUAN AM (30 Soalan dari PDF) ---
+        const bankPA = [
+            { q: "Siapakah Perdana Menteri yang memperkenalkan konsep 1Malaysia?", o: ["Tun Dr. Mahathir Mohamad", "Tun Abdullah Ahmad Badawi", "Dato' Sri Mohd Najib Tun Abdul Razak", "Dato' Seri Ismail Sabri Yaakob"], a: 2 },
+            { q: "Perisian komputer yang manakah digunakan untuk memudahkan pengurusan dan pengiraan data?", o: ["Microsoft Word", "Microsoft Powerpoint", "Microsoft Excel", "Microsoft Team"], a: 2 },
+            { q: "Apakah cogan kata yang tertera di Jata Negara Malaysia?", o: ["Tegas, Cekap, Amanah", "Bersekutu Bertambah Mutu", "Majulah Negara Malaysia", "Keranamu Malaysia"], a: 1 },
+            { q: "Negeri manakah yang turut dikenali dengan gelaran 'Negeri Di Bawah Bayu'?", o: ["Sarawak", "Sabah", "Kelantan", "Perlis"], a: 1 },
+            { q: "Pertubuhan Komanwel disertai oleh negara-negara berikut KECUALI...", o: ["India", "Singapura", "Filipina", "Bangladesh"], a: 2 },
+            { q: "Logo sukan Olimpik memaparkan simbol bulatan yang mencerminkan...", o: ["Perpaduan kelima-lima benua", "Jumlah benua di dunia", "Semangat kesukanan yang tinggi", "Jumlah negara anggota pada awal penubuhan"], a: 1 },
+            { q: "Puncak paling tinggi di Banjaran Titiwangsa terletak di...", o: ["Gunung Kinabalu", "Gunung Korbu", "Gunung Tahan", "Gunung Stong"], a: 1 },
+            { q: "Apakah mata wang rasmi bagi negara Brunei Darussalam?", o: ["Ringgit Brunei", "Brunei Dollar", "Brunei Peso", "Rupiah Brunei"], a: 1 },
+            { q: "Antara negara berikut, yang manakah diketuai oleh seorang Presiden sebagai Ketua Negara?", o: ["Brunei", "Malaysia", "Singapura", "Thailand"], a: 2 },
+            { q: "Apakah nama ibu negara bagi negara Thailand?", o: ["Ranong", "Bangkok", "Hat Yai", "Siam Riep"], a: 1 },
+            { q: "Syarikat elektronik Samsung berasal daripada negara...", o: ["Korea Utara", "Jepun", "Korea Selatan", "China"], a: 2 },
+            { q: "Berapakah jumlah pemain bagi sebuah pasukan bola sepak?", o: ["9", "10", "11", "12"], a: 2 },
+            { q: "Salim ingin membeli komputer riba berharga RM6000 dengan potongan 6%. Berapa perlu dibayar?", o: ["RM7540", "RM5640", "RM4640", "RM5460"], a: 1 },
+            { q: "Ranjit perlu 1 meter tali untuk ikat 4 kotak. Berapa tali untuk 350 kotak?", o: ["7.85 meter", "78.5 meter", "87.5 meter", "8.75 meter"], a: 2 },
+            { q: "Harga petrol naik dari RM2.72 ke RM3.70 seliter. Berapakah peratus peningkatan?", o: ["42.3%", "35.5%", "40.3%", "36.0%"], a: 3 },
+            { q: "50 murid, 80% ambil peperiksaan, 1/2 daripadanya gagal. Berapa murid lulus?", o: ["25", "40", "20", "25"], a: 2 },
+            { q: "New York 12 jam lebih awal dari Malaysia. Jika Malaysia jam 8 malam, jam berapa di New York?", o: ["12 tengah hari", "8 pagi", "6 petang", "4 petang"], a: 1 },
+            { q: "Apakah jenis sel pada tumbuhan yang menjalankan proses fotosintesis?", o: ["Klorin", "Kloroplas", "Akar", "Mitokondria"], a: 1 },
+            { q: "Seorang yang buta warna selalu sukar membezakan warna...", o: ["Merah dan hijau", "Hitam dan putih", "Putih sahaja", "Kelabu sahaja"], a: 0 },
+            { q: "Doktor pakar jantung juga dikenali sebagai...", o: ["Pakar kardiologi", "Pakar ortopedik", "Pakar pediatrik", "Pakar urologi"], a: 0 },
+            { q: "Berapakah jumlah bilangan gigi orang dewasa?", o: ["30", "31", "32", "34"], a: 2 },
+            { q: "Adik Samad 2 tahun, Samad 8 tahun. Berapa usia Samad ketika adiknya 25 tahun?", o: ["40", "32", "31", "42"], a: 2 },
+            { q: "Abang berminat jadi chef. Apakah bidang pengajian yang perlu diikuti?", o: ["Hospitaliti", "Kulinari", "Seni teater", "Kejuruteraan"], a: 1 },
+            { q: "Tujuan utama vaksin diberikan kepada rakyat Malaysia?", o: ["Beri penawar COVID-19", "Capai imuniti kelompok & kurangkan risiko jangkitan", "Beri kuasa luar biasa", "Membunuh kuman"], a: 1 },
+            { q: "Apakah haiwan kebangsaan Malaysia?", o: ["Burung helang", "Singa", "Harimau", "Gajah"], a: 2 },
+            { q: "Syarikat yang TIDAK menawarkan perkhidmatan jalur lebar internet di Malaysia?", o: ["TIMES", "TM", "PETRONAS", "MAXIS"], a: 2 },
+            { q: "Di manakah terletaknya Pulau Mabul?", o: ["Terengganu", "Perak", "Sabah", "Kedah"], a: 2 },
+            { q: "Apakah nama pawang bagi Masyarakat Kadazan?", o: ["Bobohina", "Bobohizan", "Bobohamas", "Bobalian"], a: 1 },
+            { q: "Etnik terbesar dari negeri Sarawak ialah...", o: ["Murut", "Kadazan", "Iban", "Melanau"], a: 2 },
+            { q: "Tarian terkenal dalam kalangan Masyarakat Kadazan Dusun...", o: ["Kapit", "Sumazau", "Ngajat", "Ulik Mayang"], a: 1 }
         ];
 
+        // --- 2. SOALAN SAINS (39 Soalan dari PDF) ---
+        const bankSC = [
+            { q: "Antara ciri haiwan mamalia (seperti kucing) ialah...", o: ["Bertelur dan menjaga telur", "Mempunyai sisik tebal", "Melahirkan anak dan menyusu", "Mempunyai tanduk keras"], a: 2 },
+            { q: "Laluan udara pernafasan: Hidung -> X -> Y. Apakah X dan Y?", o: ["Mulut, Peparu", "Trakea, Peparu", "Peparu, Trakea", "Peparu, Salur udara"], a: 1 },
+            { q: "Proses menyingkirkan bahan buangan yang tidak diperlukan badan dipanggil...", o: ["Perkumuhan", "Pernafasan", "Penyahtinjaan", "Tindak balas rangsangan"], a: 0 },
+            { q: "Tabiat makan makanan segera berlebihan dan kurang bersenam menyebabkan...", o: ["Mampu melawan pelbagai penyakit", "Dapat menjalani kehidupan bahagia", "Manusia akan lambat bergerak balas / obesiti", "Tubuh badan semakin sihat"], a: 2 },
+            { q: "Antara haiwan berikut, yang manakah bernafas menggunakan insang?", o: ["Paus dan Helang", "Katak dan Ular", "Berudu dan Ikan", "Belalang dan Katak"], a: 2 },
+            { q: "Sawah padi: Belalang > Ular, Helang < Ular, Katak > Helang tapi < Ular. Haiwan manakah paling banyak?", o: ["Helang", "Belalang", "Ular", "Katak"], a: 1 },
+            { q: "Bagaimana kura-kura melindungi diri daripada bahaya?", o: ["Menyamar warna persekitaran", "Menggulungkan diri seperti tenggiling", "Mempunyai cangkerang keras", "Memasukkan anggota badannya ke dalam cangkerang"], a: 3 },
+            { q: "Bilangan murid selesema bertambah 15 ke 80 seminggu. Kesimpulannya?", o: ["Selesema adalah penyakit berjangkit", "Disebabkan oleh cuaca panas", "Hanya serang kanak-kanak", "Selesema hilang sendiri"], a: 0 },
+            { q: "Interaksi antara ikan jerung dan ikan remora ialah...", o: ["Parasitisme", "Komensalisme", "Mutualisme", "Intraspesies"], a: 1 },
+            { q: "Bagaimana nak besarkan saiz bayang-bayang suatu objek pada skrin?", o: ["Dekatkan skrin dengan bola", "Dekatkan bola dengan lampu suluh", "Jauhkan bola dengan lampu", "Ubah kedudukan skrin lebih dekat"], a: 1 },
+            { q: "Fenomena manakah melibatkan pembiasan cahaya?", o: ["Penyedut minuman bengkok & kanta pembesar", "Bayang-bayang di dinding", "Imej dalam cermin", "Cahaya dihalang objek legap"], a: 0 },
+            { q: "Alat elektrik manakah berubah tenaga sama seperti kalkulator suria?", o: ["Televisyen", "Kipas siling", "Pemanas air suria", "Seterika"], a: 2 },
+            { q: "Kegunaan paling utama panel suria di bumbung rumah?", o: ["Menghilang bau", "Meningkat suhu", "Memanaskan air", "Membekalkan tenaga elektrik ke dalam rumah"], a: 3 },
+            { q: "Langkah mengukur suhu air dengan betul mengikut urutan:", o: ["Pegang, Letak, Tunggu, Baca", "Letak, Baca, Tunggu, Pegang", "Tunggu, Pegang, Baca, Letak", "Pegang, Baca, Letak, Tunggu"], a: 0 },
+            { q: "Kuih tart panas melekat di acuan. Cara paling mudah mengeluarkannya?", o: ["Cungkil acuan dengan garfu", "Biarkan acuan tart sejuk pada suhu bilik", "Jemur acuan", "Rendam acuan dalam air mendidih"], a: 1 },
+            { q: "Bacaan neraca tiga palang: 200g + 70g + 7.5g ialah...", o: ["20.7g", "7.20g", "27.7g", "277.5g"], a: 3 },
+            { q: "Masa dilalui 200km: T(8j), R(5j), S(3j), U(2j). Susunan perlahan ke laju?", o: ["T, R, S, U", "U, S, R, T", "T, S, R, U", "U, S, T, R"], a: 0 },
+            { q: "Eksperimen kereta mainan: Kaca(12cm), Simen(9cm), Kertas pasir(6cm). Kesimpulan?", o: ["Daya geseran paling besar di atas kertas pasir", "Daya geseran terbesar di atas kaca", "Kurang geseran, jarak lebih dekat", "Banyak geseran, jarak lebih jauh"], a: 0 },
+            { q: "Sumber asas tayar getah dan khemah nilon?", o: ["Tumbuhan dan Haiwan", "Petroleum dan Batuan", "Haiwan dan Petroleum", "Petroleum dan Tumbuhan"], a: 3 },
+            { q: "Cara mencegah tin makanan (sardin) daripada berkarat?", o: ["Menyalut dengan plastik", "Menyadur dengan logam timah", "Mengecat", "Menyapu gris"], a: 1 },
+            { q: "Ais dalam gelas bertukar menjadi air selepas 15 minit. Ini proses...", o: ["Pembekuan", "Penyejatan", "Peleburan", "Kondensasi"], a: 2 },
+            { q: "Bahan Masam, Masin, Pahit. Antara berikut yang manakah urutan Pahit, Masam, Masin/Manis?", o: ["Cuka, Garam, Peria", "Peria, Lemon, Gula", "Gandum, Kubis, Tomato", "Badam, Minyak, Nasi"], a: 1 },
+            { q: "Kesan membuang sisa toksik kilang terus ke dalam sungai?", o: ["Pencemaran udara", "Pembiakan perosak", "Perubahan iklim", "Memudaratkan haiwan dan tumbuhan akuatik"], a: 3 },
+            { q: "Bahan buangan TIDAK terbiodegradasi ialah...", o: ["Surat khabar", "Sisa makanan", "Daun kering", "Tin aluminium"], a: 3 },
+            { q: "Langkah membuat jeruk: Potong, Basuh, Garam, Basuh. Langkah seterusnya (T)?", o: ["Letak mangga dalam balang", "Jemur di bawah matahari", "Rendam dalam air panas", "Rendam dalam larutan gula dan cuka pekat"], a: 3 },
+            { q: "Aktiviti menolak troli melibatkan daya yang sama seperti...", o: ["Mengepam tayar", "Mendayung", "Menarik pintu", "Memahat batu atau menekan paku"], a: 3 },
+            { q: "Jika 1hb tak kelihatan (anak bulan), apakah fasa pada 27hb?", o: ["Bulan separa", "Bulan purnama", "Anak bulan", "Bulan sabit tua"], a: 3 },
+            { q: "Buruj Biduk sentiasa menunjuk ke arah...", o: ["Utara", "Selatan", "Timur", "Barat"], a: 0 },
+            { q: "Fenomena siang dan malam disebabkan oleh...", o: ["Putaran bumi pada paksinya dari Barat ke Timur", "Putaran bumi dari Timur ke Barat", "Peredaran Bumi mengelilingi Matahari", "Peredaran Bulan mengelilingi Bumi"], a: 0 },
+            { q: "Nisbah anggaran saiz Matahari : Bumi : Bulan ialah...", o: ["400 : 4 : 1", "1 : 4 : 400", "1 : 40 : 400", "40 : 4 : 1"], a: 0 },
+            { q: "Planet yang paling besar dalam Sistem Suria kita ialah...", o: ["Utarid", "Bumi", "Musytari", "Marikh"], a: 2 },
+            { q: "Kedudukan Bulan berada lurus di antara Bumi dan Matahari menghasilkan...", o: ["Gerhana Bulan", "Bulan purnama", "Gerhana Matahari", "Anak bulan"], a: 2 },
+            { q: "Mengapa tempoh gerhana Bulan lebih lama dari gerhana Matahari?", o: ["Saiz Bumi lebih besar berbanding Bulan", "Bulan lebih dekat", "Bayang Bumi jauh", "Berlaku waktu malam"], a: 0 },
+            { q: "Sebelum traktor dan haiwan bajak, petani menggunakan alat manual seperti...", o: ["Tangan / Cangkul kayu tajam", "Jentera stim", "Mesin penuai", "Robot"], a: 0 },
+            { q: "Prinsip mesin ringkas roda dan gandar digunakan pada...", o: ["Gunting dan pisau", "Pili air dan tombol pintu", "Satah condong", "Baji"], a: 1 },
+            { q: "Faktor yang mempengaruhi kestabilan sebuah kenderaan berat (bas) ialah...", o: ["Warna dan tinggi", "Luas tapak dan bentuk", "Ketinggian dan luas tapak", "Luas tapak dan jisim"], a: 2 },
+            { q: "Bahan paling sesuai membina struktur bangunan yang kuat dan kukuh?", o: ["Batu bata dan kayu", "Plastik dan kaca", "Kertas dan polimer", "Konkrit dan besi"], a: 3 },
+            { q: "Zirafah membuka/mengangkangkan kaki hadapannya ketika minum untuk...", o: ["Menguatkan kaki", "Mengurangkan jisim", "Mudah minum", "Menambahkan kestabilan badannya dengan merendahkan pusat graviti"], a: 3 },
+            { q: "Aktiviti pertanian yang menggunakan teknologi mesin moden?", o: ["Membajak guna kerbau", "Menyiram manual", "Menuai menggunakan jentera penuai", "Mencangkul"], a: 2 }
+        ];
+
+        // --- 3. SOALAN MATEMATIK (30 Soalan dari PDF) ---
+        const bankMT = [
+            { q: "Encik Kamal membeli 12 batang paip sama panjang. Jumlah 49.8m. Berapakah panjang sebatang paip?", o: ["4.08 m", "4.15 m", "4.16 m", "4.21 m"], a: 1 },
+            { q: "Tukarkan pecahan 2 1/4 kepada bentuk peratusan.", o: ["225%", "325%", "303%", "420%"], a: 0 },
+            { q: "Harga kos pen RM10. Untung 40%. Berapakah harga jual pen itu?", o: ["RM4.00", "RM10.40", "RM14.00", "RM14.40"], a: 2 },
+            { q: "Rambut manusia tumbuh 12.3mm sebulan. Panjang rambut dalam 3.25 tahun (39 bulan) dalam cm?", o: ["4.797 cm", "47.97 cm", "479.7 cm", "4797 cm"], a: 1 },
+            { q: "Guna 3/5 kain. Baki 320 cm. Berapakah panjang asal dalam meter?", o: ["1.6 m", "3.2 m", "4.5 m", "8.0 m"], a: 3 },
+            { q: "49.025 kg tolak 16.715 kg. Berapakah beza jika ditolak lagi 18.325 kg?", o: ["12.985 kg", "12.995 kg", "13.985 kg", "13.995 kg"], a: 2 },
+            { q: "Beras 15kg. Guna 1/3. Baki bahagi ke 2 bekas. Jisim sebekas?", o: ["2.5 kg", "5.0 kg", "7.5 kg", "8.2 kg"], a: 1 },
+            { q: "Bahagikan (18 x 7.036) dengan 9. Bundarkan 2 tempat perpuluhan.", o: ["3.51", "3.52", "14.07", "14.08"], a: 2 },
+            { q: "Bekas A 1L 380ml, Bekas B 400ml. Hitung jumlah isipadu air (andaian gabung).", o: ["1580 ml", "1630 ml", "1725 ml", "1780 ml"], a: 3 },
+            { q: "Akuarium 30L. Isi 3/4 dengan air. Berapa ml lagi diperlukan?", o: ["7500", "9250", "10500", "22500"], a: 0 },
+            { q: "4 kotak epal (20 biji sekotak). 15% rosak. Berapa biji yang elok?", o: ["12", "24", "68", "96"], a: 2 },
+            { q: "Beli 3L tebu. 1/6 (0.5L) beri jiran. 6 anak minum 300ml seorang. Baki disimpan. Berapa baki (ml)?", o: ["500 ml", "700 ml", "1300 ml", "1800 ml"], a: 1 },
+            { q: "1 pen + 2 buku = RM8. 3 pen + 4 buku = RM18. Harga sebuah buku?", o: ["RM3", "RM4", "RM5", "RM6"], a: 0 },
+            { q: "Perimeter segi empat tepat 70cm. Lebar = 2/5 Panjang. Berapakah lebar?", o: ["6 cm", "10 cm", "11 cm", "13 cm"], a: 1 },
+            { q: "Pola nombor bertentangan dalam bulatan: Jika 7 pasang 14, 4 pasang 8. Maka 13 pasang?", o: ["15", "16", "17", "26"], a: 2 }, /* Modified simplified text mapping */
+            { q: "Susunan segi tiga berangka menaik, cari nilai X (Pola soalan IQ).", o: ["15", "18", "27", "36"], a: 1 },
+            { q: "Segi empat 18cm x 5cm. Luas BCD adalah separuh (1/2) luas ABDE. Luas BCD?", o: ["16", "18", "32", "45"], a: 3 },
+            { q: "Gaji Dis = 1800. Jan naik 15%. Jumlah gaji Dis + Jan + Feb?", o: ["RM5720", "RM5750", "RM5880", "RM5940"], a: 3 },
+            { q: "Jam digital tunjuk 18:40. 2 jam 45 minit selepas itu ialah...", o: ["8.25 a.m.", "9.25 a.m.", "8.25 p.m.", "9.25 p.m."], a: 3 },
+            { q: "Antara nombor berikut, manakah lebih besar daripada 4 27/100?", o: ["4.027", "4.072", "4.270", "4.277"], a: 3 },
+            { q: "Purata 3kg, 2.48kg, 0.7kg, y kg ialah 1.7kg. Nilai y?", o: ["0.48", "0.62", "1.08", "1.20"], a: 1 },
+            { q: "Jika 1/5 bentuk berlorek, apakah peratusan kawasan tidak berlorek?", o: ["80%", "40%", "60%", "20%"], a: 0 },
+            { q: "24 epal elok. Nisbah rosak : elok = 1 : 4. Bilangan rosak?", o: ["4", "6", "8", "10"], a: 1 },
+            { q: "Ukuran manakah lebih daripada 2 2/5 km (2400 m)?", o: ["2 km 4 m", "2.04 km", "2 400 m", "2 450 m"], a: 3 },
+            { q: "1200 murid, 40% lelaki. 30% dari murid perempuan ialah Cina. Berapa murid perempuan Cina?", o: ["720", "216", "480", "144"], a: 1 },
+            { q: "Kek 1.2kg (8 potong). Izzah makan 1/2 (4 ptg). Zarif 1 ptg. Izzul baki (3 ptg). Jisim Izzul makan?", o: ["150g", "400g", "450g", "600g"], a: 2 },
+            { q: "Carta Pai: Aziz 25%, Afif 15%, Seng 20%. Jika total 1200, hitung Kumar + Afif.", o: ["720", "660", "480", "180"], a: 1 },
+            { q: "4 guli biru, 2 hijau dalam bekas. Kebolehjadian keluarkan guli hitam?", o: ["Pasti", "Mustahil", "Kecil kemungkinan", "Sama kemungkinan"], a: 1 },
+            { q: "Puan Mawar 31 tahun. 5 tahun lagi, Adam separuh umurnya. Umur Adam sekarang?", o: ["13 tahun", "18 tahun", "25 tahun", "31 tahun"], a: 0 },
+            { q: "1674 kereta diagih sama ke 6 negeri. Jumlah diterima oleh 4 negeri?", o: ["1116", "1136", "1216", "1336"], a: 0 }
+        ];
+
+        // --- 4. SOALAN BAHASA INGGERIS (60 Soalan dari PDF Set 1,2,3) ---
+        const bankEN = [
+            // Set 1
+            { q: "Wardina is a ________. She loves to read books so much.", o: ["bookshelf", "bookseller", "bookworm", "bookcase"], a: 2 },
+            { q: "Everyday, Mr Samuel buys ________ to get the news of the day.", o: ["newspapers", "newsprint", "notebooks", "postcards"], a: 0 },
+            { q: "Charlie writes the tips given by the speaker in his ________.", o: ["blackboard", "textbook", "cardboard", "notebook"], a: 3 },
+            { q: "You should take part to 'display' your skills. The same meaning for 'display' is...", o: ["show", "conceal", "accept", "increase"], a: 0 },
+            { q: "She looked so 'cheerful'. The opposite meaning of 'cheerful' is...", o: ["happy", "joyful", "noisy", "sad"], a: 3 },
+            { q: "Rashid and Hamidi bought those magazines. The books are ________.", o: ["his", "ours", "theirs", "mine"], a: 2 },
+            { q: "The burglar tip-toed ________ in the bedroom.", o: ["quietly", "noisily", "expertly", "worriedly"], a: 0 },
+            { q: "________ the motorbike is very old, it can still function properly.", o: ["Therefore", "Because", "Although", "Moreover"], a: 2 },
+            { q: "They are well-behaved, ________ they?", o: ["weren't", "aren't", "wasn't", "isn't"], a: 1 },
+            { q: "The children are not in their rooms. ________ are at the playground.", o: ["He", "She", "We", "They"], a: 3 },
+            { q: "Based on the notice, who is the sports secretary?", o: ["Mr Samy", "Pn Linda", "En Zaharuddin", "Cik Farina Aisyah"], a: 3 },
+            { q: "According to the sports schedule, there will be no training on...", o: ["Sunday", "Monday", "Tuesday", "Wednesday"], a: 0 },
+            { q: "At what time do the pupils have their volleyball training?", o: ["2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], a: 0 },
+            { q: "Why is it possible to practice volleyball at 2.30 pm?", o: ["It is after lunch", "It is indoor", "They have sunshades", "Court is vacant"], a: 1 },
+            { q: "There should be ________ players in a team to play netball.", o: ["Two", "Five", "Seven", "Eleven"], a: 2 },
+            { q: "The poster 'Lock doors, turn on lights' is about...", o: ["Road Safety", "Home Safety", "School Safety", "Community"], a: 1 },
+            { q: "Why must you lock all doors, windows and gates?", o: ["Show nobody at home", "Stop neighbours", "Check locks", "Avoid burglary and break-in"], a: 3 },
+            { q: "True or False: The whole family went to the airport to fetch sister.", o: ["True", "False", "Not stated", "Maybe"], a: 1 },
+            { q: "True or False: Forty five minutes later, the sister appeared.", o: ["True", "False", "Not stated", "Maybe"], a: 1 },
+            { q: "True or False: The sister brought home three huge luggage.", o: ["True", "False", "Not stated", "Maybe"], a: 0 },
+            // Set 2
+            { q: "Mrs Shan baked a ________ for her son's birthday.", o: ["cheeseburger", "cheesecake", "jellybean", "soybean"], a: 1 },
+            { q: "The wedding event will be held in the ________.", o: ["storeroom", "bookshop", "ballroom", "bedroom"], a: 2 },
+            { q: "The baker uses a ________ to mix the batter.", o: ["knife", "grater", "peeler", "spatula"], a: 3 },
+            { q: "The Green Team entered the court with great ________.", o: ["hatred", "jealousy", "opportunity", "confidence"], a: 3 },
+            { q: "The journey to Sipadan Island was one of the most ________ trips.", o: ["memorable", "grateful", "strong", "proud"], a: 0 },
+            { q: "We really appreciate your ________ about my grandfather's health.", o: ["loyalty", "friendship", "concern", "courage"], a: 2 },
+            { q: "Rahul went skiing and he ________ himself very much.", o: ["enjoy", "enjoys", "enjoying", "enjoyed"], a: 3 },
+            { q: "Are they ________ to Langkawi Island during the holidays?", o: ["going", "goes", "went", "go"], a: 0 },
+            { q: "The girls ________ the traditional dance gracefully yesterday.", o: ["perform", "performs", "performed", "performing"], a: 2 },
+            { q: "Is this bag ________? No, it is not ________.", o: ["your, my", "yours, my", "yours, mine", "your, mine"], a: 2 },
+            { q: "In the story, who do you think the beggar was?", o: ["A farmer", "A wizard", "The village headman", "A rich man"], a: 1 },
+            { q: "What did the old man do with the seeds?", o: ["Kept in pouch", "Threw away", "Returned them", "Planted them behind their house"], a: 3 },
+            { q: "Which doesn't describe the old couple?", o: ["Hardworking", "Grateful", "Greedy", "Kind"], a: 2 },
+            { q: "We get ________ from paddy.", o: ["bread", "flower", "rice", "tea"], a: 2 },
+            { q: "What is the colour of the paddy when they are ripe?", o: ["Green", "Orange", "Red", "Golden"], a: 3 },
+            { q: "The boys went on playing in heavy rain. How would you describe them?", o: ["Stubborn", "Ignorant", "Diligent", "Obedient"], a: 0 },
+            { q: "What would happen if someone is struck by lightning?", o: ["Dead / severely injured", "Excited", "Cured", "Nothing"], a: 0 },
+            { q: "Even though skydiving is thrilling, she is as ________.", o: ["cute as kitten", "shiny as pin", "innocent as lamb", "cool as a cucumber"], a: 3 },
+            { q: "Lina decides to learn how to sew. This sentence is in...", o: ["Present simple", "Past simple", "Present Continuous", "Past Continuous"], a: 0 },
+            { q: "Kamal was sleeping. This sentence is in...", o: ["Present simple", "Past simple", "Present Continuous", "Past Continuous"], a: 1 },
+            // Set 3
+            { q: "Which is NOT a dessert?", o: ["cake", "fruit juice", "ice cream", "pudding"], a: 1 },
+            { q: "Azlan promised to change. He promised to ________.", o: ["look before leap", "turn over a new leaf", "beat clock", "put foot in mouth"], a: 1 },
+            { q: "'Frightened' has the same meaning EXCEPT...", o: ["scared", "upset", "joyful", "afraid"], a: 2 },
+            { q: "Which of these sentences is CORRECT?", o: ["I are going", "We was waiting", "They are playing hide and seek", "He were not"], a: 2 },
+            { q: "Which sentence is in the Past Perfect?", o: ["Laura had gone to Terengganu.", "Cindy do not like.", "Tell him to be there.", "I ate curry."], a: 0 },
+            { q: "Vancouver is in ________.", o: ["US", "UK", "Italy", "Canada"], a: 3 },
+            { q: "Kayaking is similar to ________.", o: ["Flying Fox", "Canoeing", "Hiking", "Skiing"], a: 1 },
+            { q: "Syazliana's pet cat is sick. ________ is sleeping.", o: ["It", "He", "She", "I"], a: 0 },
+            { q: "\"If you try ________, you can do it,\" said Miss Gan.", o: ["hardest", "harding", "harder", "hard"], a: 2 },
+            { q: "My father ________ all bills via online every month.", o: ["paying", "pay", "paid", "pays"], a: 3 },
+            { q: "From the passage about teeth, we know that...", o: ["child has 32", "teeth are used to break down food", "sweet food strengthen", "repair regularly"], a: 1 },
+            { q: "Which is the INCORRECT way to maintain healthy teeth?", o: ["Use dental floss", "Brush with hard bristles", "Eat less sweets", "Visit dentist"], a: 1 },
+            { q: "What does the word 'temporary' mean?", o: ["Forever and ever", "Need to take care", "To make things look good", "Won't be there forever"], a: 3 },
+            { q: "Which is NOT the role of teeth?", o: ["As an accessory", "Beautiful smile", "Chew food", "Utter words"], a: 0 },
+            { q: "Why use soft bristles?", o: ["It is light", "Easy to find", "Would not hurt your gum", "Smooth brushing"], a: 2 },
+            { q: "Classmates underestimated Afzan but he won. Proverb?", o: ["Practice makes perfect", "Early bird", "What goes round", "Do not judge the book by its cover"], a: 3 },
+            { q: "How can you describe Afzan's classmates?", o: ["Ignorant", "Forgiving", "Considerate", "Understanding"], a: 0 },
+            { q: "Andrew took part in a competition. Sentence is in...", o: ["Present simple", "Past Simple", "Present Perfect", "Past Perfect"], a: 1 },
+            { q: "Soo Lin was upset. Opposite of 'upset' is...", o: ["solemn", "curious", "delighted", "disappointed"], a: 2 },
+            { q: "________ Salim ________ Akhmal are in the hall.", o: ["Either, or", "Either, nor", "Neither, or", "Neither, nor"], a: 3 }
+        ];
+
+        // --- 5. DATA GENERATION: CREATE 10 SETS OF 40 QUESTIONS ---
+        const ALL_SETS = [];
+        const NUM_SETS = 10;
+
+        for (let i = 0; i < NUM_SETS; i++) {
+            let setQuestions = [];
+            
+            // Pick 10 from each category using Modulo to cycle through available questions 
+            // guaranteeing all original questions are included across the 10 sets
+            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'PA', data: bankPA[(i * 10 + j) % bankPA.length] });
+            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'SC', data: bankSC[(i * 10 + j) % bankSC.length] });
+            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'MT', data: bankMT[(i * 10 + j) % bankMT.length] });
+            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'EN', data: bankEN[(i * 10 + j) % bankEN.length] });
+            
+            ALL_SETS.push(setQuestions);
+        }
+
+        // --- GLOBAL VARIABLES ---
+        let currentActiveSet = [];
+        let currentSetIndex = 0;
         let currentQuestion = 0;
-        let userAnswers = new Array(questions.length).fill(null);
+        let userAnswers = [];
         let isReviewMode = false;
         
         const TOTAL_TIME = 40 * 60; // 40 minutes in seconds
@@ -313,14 +477,35 @@
         let timerInterval;
 
         // Categories Configuration
-        const CAT_AM = { name: "Pengetahuan Am", icon: "fa-earth-asia", bg: "bg-blue-500", color: "text-blue-500", end: 15 };
-        const CAT_SAINS = { name: "Penyelesaian Masalah Sains", icon: "fa-flask", bg: "bg-teal-500", color: "text-teal-500", end: 30 };
-        const CAT_MATH = { name: "Penyelesaian Masalah Matematik", icon: "fa-calculator", bg: "bg-indigo-500", color: "text-indigo-500", end: 40 };
+        const CAT_AM = { name: "Pengetahuan Am", icon: "fa-earth-asia", bg: "bg-blue-500", color: "text-blue-500", end: 10 };
+        const CAT_SAINS = { name: "Sains", icon: "fa-flask", bg: "bg-teal-500", color: "text-teal-500", end: 20 };
+        const CAT_MATH = { name: "Matematik", icon: "fa-calculator", bg: "bg-indigo-500", color: "text-indigo-500", end: 30 };
+        const CAT_ENG = { name: "Bahasa Inggeris", icon: "fa-language", bg: "bg-purple-500", color: "text-purple-500", end: 40 };
 
         function getCategoryInfo(index) {
             if (index < CAT_AM.end) return CAT_AM;
             if (index < CAT_SAINS.end) return CAT_SAINS;
-            return CAT_MATH;
+            if (index < CAT_MATH.end) return CAT_MATH;
+            return CAT_ENG;
+        }
+
+        window.onload = function() {
+            renderSetsGrid();
+        };
+
+        function renderSetsGrid() {
+            const container = document.getElementById('sets-container');
+            container.innerHTML = '';
+            for (let i = 0; i < NUM_SETS; i++) {
+                container.innerHTML += `
+                    <button onclick="startQuiz(${i})" class="flex flex-col items-center justify-center p-5 bg-white border-2 border-blue-100 hover:border-blue-500 hover:bg-blue-50 rounded-2xl shadow-sm hover:shadow-md transition-all transform hover:-translate-y-1 group">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-black text-xl mb-3 group-hover:scale-110 transition-transform">
+                            ${i + 1}
+                        </div>
+                        <span class="font-bold text-slate-700">Set ${i + 1}</span>
+                    </button>
+                `;
+            }
         }
 
         function showScreen(screenId) {
@@ -336,10 +521,15 @@
             screen.classList.add('animate-fade');
         }
 
-        function startQuiz() {
+        function startQuiz(setIndex) {
+            currentSetIndex = setIndex;
+            currentActiveSet = ALL_SETS[setIndex];
+            
+            document.getElementById('header-subtitle').innerText = `Set ${setIndex + 1}`;
+            
             // Reset state
             currentQuestion = 0;
-            userAnswers = new Array(questions.length).fill(null);
+            userAnswers = new Array(currentActiveSet.length).fill(null);
             isReviewMode = false;
             timeLeft = TOTAL_TIME;
             
@@ -348,6 +538,9 @@
             document.getElementById('btn-submit-main').innerHTML = '<i class="fa-solid fa-check-double"></i> Hantar Ujian';
             document.getElementById('btn-submit-main').className = "w-full py-4 rounded-xl font-bold text-white bg-emerald-500 hover:bg-emerald-600 shadow-md shadow-emerald-500/20 transition-colors flex items-center justify-center gap-2";
             document.getElementById('btn-submit-main').onclick = promptSubmit;
+            
+            // Reset feedback banner
+            document.getElementById('feedback-banner').className = "absolute top-0 left-0 w-full h-1 bg-transparent transition-colors duration-300";
 
             renderQuestion();
             renderGrid();
@@ -357,17 +550,17 @@
         }
 
         function renderQuestion() {
-            const q = questions[currentQuestion];
+            const activeData = currentActiveSet[currentQuestion].data;
             const catInfo = getCategoryInfo(currentQuestion);
             
             // Update Headers
-            document.getElementById('question-number-text').innerText = `Soalan ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('question-number-text').innerText = `Soalan ${currentQuestion + 1} / 40`;
             document.getElementById('question-category').innerText = catInfo.name;
             document.getElementById('question-category-icon').className = `w-10 h-10 rounded-full flex items-center justify-center text-white ${catInfo.bg}`;
             document.getElementById('question-category-icon').innerHTML = `<i class="fa-solid ${catInfo.icon}"></i>`;
             
             // Render Text
-            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('question-text').innerText = activeData.q;
             
             // Render Options
             const container = document.getElementById('options-container');
@@ -375,50 +568,57 @@
             
             const isAnswered = userAnswers[currentQuestion] !== null;
 
-            q.options.forEach((opt, idx) => {
-                const isSelected = userAnswers[currentQuestion] === idx;
+            activeData.o.forEach((opt, idx) => {
+                let stateClass = 'border border-slate-200 bg-white text-slate-800';
+                let iconHtml = String.fromCharCode(65 + idx);
+                let circleClass = 'bg-slate-100 text-slate-600 border-slate-300';
+                let cursorClass = isAnswered ? 'answered cursor-default' : 'cursor-pointer';
                 
-                let stateClass = '';
-                let iconHtml = '';
-                let circleClass = '';
-                let cursorClass = isAnswered ? 'cursor-default' : 'cursor-pointer hover:border-slate-300 hover:bg-slate-50';
-                
-                if (isAnswered) {
-                    if (idx === q.ans) {
-                        stateClass = 'correct border-2 shadow-sm';
+                if (isAnswered || isReviewMode) {
+                    const selectedIdx = userAnswers[currentQuestion];
+                    const correctIdx = activeData.a;
+                    
+                    if (idx === correctIdx) {
+                        stateClass = 'option-correct font-semibold';
                         iconHtml = '<i class="fa-solid fa-check"></i>';
                         circleClass = 'bg-green-500 text-white border-green-500';
-                    } else if (isSelected && idx !== q.ans) {
-                        stateClass = 'incorrect border-2';
+                    } else if (idx === selectedIdx && idx !== correctIdx) {
+                        stateClass = 'option-incorrect font-semibold';
                         iconHtml = '<i class="fa-solid fa-xmark"></i>';
                         circleClass = 'bg-red-500 text-white border-red-500';
                     } else {
-                        stateClass = 'opacity-50 border border-slate-200';
-                        iconHtml = String.fromCharCode(65 + idx);
-                        circleClass = 'bg-slate-100 text-slate-500 border-slate-300';
+                        stateClass = 'option-disabled bg-slate-50 border-slate-200';
                     }
-                } else {
-                    stateClass = 'border border-slate-200';
-                    iconHtml = String.fromCharCode(65 + idx);
-                    circleClass = 'bg-slate-100 text-slate-600 border-slate-300';
                 }
 
                 container.innerHTML += `
-                    <div onclick="handleOptionClick(${idx})" class="option-card p-4 rounded-xl flex items-center gap-4 transition-all duration-200 ${stateClass} ${cursorClass}">
+                    <div onclick="handleOptionClick(${idx})" class="option-card p-4 rounded-xl flex items-center gap-4 ${stateClass} ${cursorClass}">
                         <div class="w-8 h-8 flex-shrink-0 rounded-full border flex items-center justify-center font-bold text-sm transition-colors ${circleClass}">
                             ${iconHtml}
                         </div>
-                        <div class="text-[15px] md:text-base text-slate-800 font-medium leading-snug">
+                        <div class="text-[15px] md:text-base font-medium leading-snug">
                             ${opt}
                         </div>
                     </div>
                 `;
             });
             
+            // Update Instant Feedback Banner
+            const banner = document.getElementById('feedback-banner');
+            if (isAnswered) {
+                if (userAnswers[currentQuestion] === activeData.a) {
+                    banner.className = "absolute top-0 left-0 w-full h-1.5 bg-green-500 transition-colors duration-300";
+                } else {
+                    banner.className = "absolute top-0 left-0 w-full h-1.5 bg-red-500 transition-colors duration-300";
+                }
+            } else {
+                banner.className = "absolute top-0 left-0 w-full h-1.5 bg-transparent transition-colors duration-300";
+            }
+            
             // Update Navigation Buttons
             document.getElementById('btn-prev').disabled = currentQuestion === 0;
             const btnNext = document.getElementById('btn-next');
-            if (currentQuestion === questions.length - 1) {
+            if (currentQuestion === 39) {
                 btnNext.disabled = true;
                 btnNext.classList.add('opacity-50');
             } else {
@@ -431,14 +631,17 @@
 
         function handleOptionClick(idx) {
             if (isReviewMode || userAnswers[currentQuestion] !== null) return;
+            
+            // Save answer instantly
             userAnswers[currentQuestion] = idx;
+            
+            // Re-render instantly for color feedback
             renderQuestion();
-            updateGridHighlight(); // Update map specifically
             updateAnsweredCount();
         }
 
         function nextQuestion() {
-            if (currentQuestion < questions.length - 1) {
+            if (currentQuestion < 39) {
                 currentQuestion++;
                 renderQuestion();
             }
@@ -462,21 +665,21 @@
         function renderGrid() {
             const grid = document.getElementById('question-grid');
             grid.innerHTML = '';
-            questions.forEach((_, idx) => {
+            for(let i=0; i<40; i++) {
                 grid.innerHTML += `
-                    <button id="grid-btn-${idx}" onclick="goToQuestion(${idx})" class="w-10 h-10 rounded-lg border font-semibold text-sm flex items-center justify-center transition-all">
-                        ${idx + 1}
+                    <button id="grid-btn-${i}" onclick="goToQuestion(${i})" class="w-10 h-10 rounded-lg border font-semibold text-sm flex items-center justify-center transition-all">
+                        ${i + 1}
                     </button>
                 `;
-            });
+            }
             updateGridHighlight();
             updateAnsweredCount();
         }
 
         function updateGridHighlight() {
-            questions.forEach((_, idx) => {
+            for(let idx=0; idx<40; idx++) {
                 const btn = document.getElementById(`grid-btn-${idx}`);
-                if (!btn) return;
+                if (!btn) continue;
                 
                 // Clear existing classes
                 btn.className = "w-10 h-10 rounded-lg border font-semibold text-sm flex items-center justify-center transition-all";
@@ -484,10 +687,11 @@
                 let isAnswered = userAnswers[idx] !== null;
                 
                 if (isAnswered) {
-                    if (userAnswers[idx] === questions[idx].ans) {
-                        btn.classList.add('bg-green-100', 'text-green-700', 'border-green-400');
+                    const isCorrect = userAnswers[idx] === currentActiveSet[idx].data.a;
+                    if (isCorrect) {
+                        btn.classList.add('bg-green-100', 'text-green-700', 'border-green-400', 'shadow-sm');
                     } else {
-                         btn.classList.add('bg-red-100', 'text-red-700', 'border-red-400');
+                        btn.classList.add('bg-red-100', 'text-red-700', 'border-red-400', 'shadow-sm');
                     }
                 } else {
                     btn.classList.add('bg-slate-50', 'text-slate-500', 'border-slate-200', 'hover:bg-slate-100');
@@ -497,12 +701,12 @@
                 if (idx === currentQuestion) {
                     btn.classList.add('ring-2', 'ring-offset-2', 'ring-blue-500');
                 }
-            });
+            }
         }
 
         function updateAnsweredCount() {
             const count = userAnswers.filter(a => a !== null).length;
-            document.getElementById('answered-count').innerText = `${count}/${questions.length}`;
+            document.getElementById('answered-count').innerText = `${count}/40`;
         }
 
         function startTimer() {
@@ -512,7 +716,7 @@
                 timeLeft--;
                 if (timeLeft <= 0) {
                     clearInterval(timerInterval);
-                    submitQuiz(true); // true indicates forced submission due to timeout
+                    submitQuiz(true); 
                 } else {
                     updateTimerDisplay();
                 }
@@ -525,7 +729,6 @@
             const timerEl = document.getElementById('timer-text');
             timerEl.innerText = `${m}:${s}`;
             
-            // Warning style if < 5 minutes
             const headerTimer = document.getElementById('header-timer');
             if (timeLeft < 300) {
                 headerTimer.classList.remove('bg-blue-950/50', 'border-blue-700/50');
@@ -539,7 +742,6 @@
         function promptSubmit() {
             const unanswered = userAnswers.filter(a => a === null).length;
             const modal = document.getElementById('confirm-modal');
-            const box = document.getElementById('confirm-box');
             
             if (unanswered > 0) {
                 document.getElementById('confirm-msg').innerHTML = `Anda masih mempunyai <strong>${unanswered} soalan</strong> yang belum dijawab. Pasti ingin menghantar sekarang?`;
@@ -548,18 +750,13 @@
             }
             
             modal.classList.remove('hidden');
-            // Allow small delay for display block to apply before transition
-            setTimeout(() => {
-                modal.classList.add('modal-active');
-            }, 10);
+            setTimeout(() => modal.classList.add('modal-active'), 10);
         }
 
         function closeConfirm() {
             const modal = document.getElementById('confirm-modal');
             modal.classList.remove('modal-active');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 300); // match duration
+            setTimeout(() => modal.classList.add('hidden'), 300);
         }
 
         function submitQuiz(isTimeout = false) {
@@ -573,21 +770,21 @@
         }
 
         function calculateResults() {
-            let correctAm = 0, correctSains = 0, correctMath = 0;
+            let correctAm = 0, correctSains = 0, correctMath = 0, correctEng = 0;
             
-            questions.forEach((q, idx) => {
-                if (userAnswers[idx] === q.ans) {
+            currentActiveSet.forEach((q, idx) => {
+                if (userAnswers[idx] === q.data.a) {
                     if (idx < CAT_AM.end) correctAm++;
                     else if (idx < CAT_SAINS.end) correctSains++;
-                    else correctMath++;
+                    else if (idx < CAT_MATH.end) correctMath++;
+                    else correctEng++;
                 }
             });
             
-            const totalCorrect = correctAm + correctSains + correctMath;
-            const totalQs = questions.length;
-            const percentage = Math.round((totalCorrect / totalQs) * 100);
+            const totalCorrect = correctAm + correctSains + correctMath + correctEng;
+            const percentage = Math.round((totalCorrect / 40) * 100);
             
-            // Overall
+            document.getElementById('result-set-name').innerText = `Set ${currentSetIndex + 1}`;
             document.getElementById('score-text').innerText = totalCorrect;
             document.getElementById('score-percentage').innerText = `${percentage}%`;
             
@@ -603,19 +800,18 @@
                 iconEl.className = "fa-solid fa-face-frown text-slate-400";
             }
             
-            // Breakdown
-            const totalAm = CAT_AM.end;
-            const totalSains = CAT_SAINS.end - CAT_AM.end;
-            const totalMath = CAT_MATH.end - CAT_SAINS.end;
+            // Breakdown (10 questions per category)
+            document.getElementById('score-am').innerText = `${correctAm}/10`;
+            document.getElementById('bar-am').style.width = `${(correctAm/10)*100}%`;
             
-            document.getElementById('score-am').innerText = `${correctAm}/${totalAm}`;
-            document.getElementById('bar-am').style.width = `${(correctAm/totalAm)*100}%`;
+            document.getElementById('score-sc').innerText = `${correctSains}/10`;
+            document.getElementById('bar-sc').style.width = `${(correctSains/10)*100}%`;
             
-            document.getElementById('score-sc').innerText = `${correctSains}/${totalSains}`;
-            document.getElementById('bar-sc').style.width = `${(correctSains/totalSains)*100}%`;
+            document.getElementById('score-mt').innerText = `${correctMath}/10`;
+            document.getElementById('bar-mt').style.width = `${(correctMath/10)*100}%`;
             
-            document.getElementById('score-mt').innerText = `${correctMath}/${totalMath}`;
-            document.getElementById('bar-mt').style.width = `${(correctMath/totalMath)*100}%`;
+            document.getElementById('score-en').innerText = `${correctEng}/10`;
+            document.getElementById('bar-en').style.width = `${(correctEng/10)*100}%`;
         }
 
         function startReview() {
@@ -624,7 +820,6 @@
             
             document.getElementById('review-badge').style.display = 'block';
             
-            // Change submit button to home button
             const btnSubmit = document.getElementById('btn-submit-main');
             btnSubmit.innerHTML = '<i class="fa-solid fa-house"></i> Kembali ke Muka Depan';
             btnSubmit.className = "w-full py-4 rounded-xl font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors flex items-center justify-center gap-2";
@@ -636,14 +831,61 @@
             window.scrollTo(0,0);
         }
 
-        function resetQuiz() {
-            startQuiz();
-        }
-
         function goHome() {
             clearInterval(timerInterval);
             document.getElementById('header-timer').classList.add('hidden');
+            document.getElementById('header-subtitle').innerText = "Modul Lengkap";
             showScreen('screen-home');
+        }
+
+        function cetakSoalan() {
+            const printArea = document.getElementById('print-area');
+            let totalCorrect = 0;
+            currentActiveSet.forEach((q, idx) => {
+                if (userAnswers[idx] === q.data.a) totalCorrect++;
+            });
+
+            let html = `
+                <div style="text-align: center; margin-bottom: 2rem; font-family: sans-serif;">
+                    <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">Ujian PKSK - Set ${currentSetIndex + 1}</h1>
+                    <h2 style="font-size: 18px; color: #475569;">Markah Keseluruhan: ${totalCorrect} / 40 (${Math.round((totalCorrect/40)*100)}%)</h2>
+                    <p style="font-size: 14px; color: #64748b; margin-top: 5px;">*Tanda (✓) menunjukkan jawapan yang betul, (✗) menunjukkan jawapan salah.</p>
+                </div>
+            `;
+
+            currentActiveSet.forEach((q, idx) => {
+                const data = q.data;
+                const userAns = userAnswers[idx];
+                const correctAns = data.a;
+                
+                html += `
+                    <div class="print-card" style="font-family: sans-serif;">
+                        <p style="font-weight: bold; margin-bottom: 12px; font-size: 15px;">${idx + 1}. ${data.q}</p>
+                        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px;">
+                `;
+
+                data.o.forEach((opt, optIdx) => {
+                    let mark = "&nbsp;&nbsp;&nbsp;";
+                    let styleClass = "";
+                    
+                    if (optIdx === correctAns) {
+                        mark = "✓";
+                        styleClass = "print-correct";
+                    } else if (optIdx === userAns && userAns !== correctAns) {
+                        mark = "✗";
+                        styleClass = "print-wrong";
+                    }
+
+                    html += `<div class="${styleClass}" style="margin-bottom: 4px;">${mark} ${String.fromCharCode(65 + optIdx)}. ${opt}</div>`;
+                });
+
+                html += `</div></div>`;
+            });
+
+            printArea.innerHTML = html;
+            
+            // Trigger the browser's print dialog
+            window.print();
         }
 
         // Prevent accidental closing
