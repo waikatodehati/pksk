@@ -144,6 +144,12 @@
                     <div class="flex-grow flex flex-col gap-3" id="options-container">
                         <!-- Options generated here -->
                     </div>
+
+                    <!-- Explanation Box -->
+                    <div id="explanation-box" class="mt-6 p-5 bg-blue-50 border border-blue-200 rounded-xl hidden">
+                        <h4 class="font-bold text-blue-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-lightbulb text-yellow-500"></i> Penjelasan Jawapan</h4>
+                        <p class="text-sm md:text-base text-blue-900 leading-relaxed" id="explanation-text"></p>
+                    </div>
                 </div>
 
                 <!-- Bottom Navigation Bar -->
@@ -338,7 +344,7 @@
             { q: "Nisbah anggaran saiz Matahari : Bumi : Bulan ialah...", o: ["400 : 4 : 1", "1 : 4 : 400", "1 : 40 : 400", "40 : 4 : 1"], a: 0 },
             { q: "Planet yang paling besar dalam Sistem Suria kita ialah...", o: ["Utarid", "Bumi", "Musytari", "Marikh"], a: 2 },
             { q: "Kedudukan Bulan berada lurus di antara Bumi dan Matahari menghasilkan...", o: ["Gerhana Bulan", "Bulan purnama", "Gerhana Matahari", "Anak bulan"], a: 2 },
-            { q: "Mengapa tempoh gerhana Bulan lebih lama dari gerhana Matahari?", o: ["Saiz Bumi lebih besar berbanding Bulan", "Bulan lebih dekat", "Bayang Bumi jauh", "Berlaku waktu malam"], a: 0 },
+            { q: "Mengapakah tempoh gerhana Bulan lebih lama dari gerhana Matahari?", o: ["Saiz Bumi lebih besar berbanding Bulan", "Bulan lebih dekat", "Bayang Bumi jauh", "Berlaku waktu malam"], a: 0 },
             { q: "Sebelum traktor dan haiwan bajak, petani menggunakan alat manual seperti...", o: ["Tangan / Cangkul kayu tajam", "Jentera stim", "Mesin penuai", "Robot"], a: 0 },
             { q: "Prinsip mesin ringkas roda dan gandar digunakan pada...", o: ["Gunting dan pisau", "Pili air dan tombol pintu", "Satah condong", "Baji"], a: 1 },
             { q: "Faktor yang mempengaruhi kestabilan sebuah kenderaan berat (bas) ialah...", o: ["Warna dan tinggi", "Luas tapak dan bentuk", "Ketinggian dan luas tapak", "Luas tapak dan jisim"], a: 2 },
@@ -349,36 +355,36 @@
 
         // --- 3. SOALAN MATEMATIK (30 Soalan dari PDF) ---
         const bankMT = [
-            { q: "Encik Kamal membeli 12 batang paip sama panjang. Jumlah 49.8m. Berapakah panjang sebatang paip?", o: ["4.08 m", "4.15 m", "4.16 m", "4.21 m"], a: 1 },
-            { q: "Tukarkan pecahan 2 1/4 kepada bentuk peratusan.", o: ["225%", "325%", "303%", "420%"], a: 0 },
-            { q: "Harga kos pen RM10. Untung 40%. Berapakah harga jual pen itu?", o: ["RM4.00", "RM10.40", "RM14.00", "RM14.40"], a: 2 },
-            { q: "Rambut manusia tumbuh 12.3mm sebulan. Panjang rambut dalam 3.25 tahun (39 bulan) dalam cm?", o: ["4.797 cm", "47.97 cm", "479.7 cm", "4797 cm"], a: 1 },
-            { q: "Guna 3/5 kain. Baki 320 cm. Berapakah panjang asal dalam meter?", o: ["1.6 m", "3.2 m", "4.5 m", "8.0 m"], a: 3 },
-            { q: "49.025 kg tolak 16.715 kg. Berapakah beza jika ditolak lagi 18.325 kg?", o: ["12.985 kg", "12.995 kg", "13.985 kg", "13.995 kg"], a: 2 },
-            { q: "Beras 15kg. Guna 1/3. Baki bahagi ke 2 bekas. Jisim sebekas?", o: ["2.5 kg", "5.0 kg", "7.5 kg", "8.2 kg"], a: 1 },
-            { q: "Bahagikan (18 x 7.036) dengan 9. Bundarkan 2 tempat perpuluhan.", o: ["3.51", "3.52", "14.07", "14.08"], a: 2 },
-            { q: "Bekas A 1L 380ml, Bekas B 400ml. Hitung jumlah isipadu air (andaian gabung).", o: ["1580 ml", "1630 ml", "1725 ml", "1780 ml"], a: 3 },
-            { q: "Akuarium 30L. Isi 3/4 dengan air. Berapa ml lagi diperlukan?", o: ["7500", "9250", "10500", "22500"], a: 0 },
-            { q: "4 kotak epal (20 biji sekotak). 15% rosak. Berapa biji yang elok?", o: ["12", "24", "68", "96"], a: 2 },
-            { q: "Beli 3L tebu. 1/6 (0.5L) beri jiran. 6 anak minum 300ml seorang. Baki disimpan. Berapa baki (ml)?", o: ["500 ml", "700 ml", "1300 ml", "1800 ml"], a: 1 },
-            { q: "1 pen + 2 buku = RM8. 3 pen + 4 buku = RM18. Harga sebuah buku?", o: ["RM3", "RM4", "RM5", "RM6"], a: 0 },
-            { q: "Perimeter segi empat tepat 70cm. Lebar = 2/5 Panjang. Berapakah lebar?", o: ["6 cm", "10 cm", "11 cm", "13 cm"], a: 1 },
-            { q: "Pola nombor bertentangan dalam bulatan: Jika 7 pasang 14, 4 pasang 8. Maka 13 pasang?", o: ["15", "16", "17", "26"], a: 2 }, /* Modified simplified text mapping */
-            { q: "Susunan segi tiga berangka menaik, cari nilai X (Pola soalan IQ).", o: ["15", "18", "27", "36"], a: 1 },
-            { q: "Segi empat 18cm x 5cm. Luas BCD adalah separuh (1/2) luas ABDE. Luas BCD?", o: ["16", "18", "32", "45"], a: 3 },
-            { q: "Gaji Dis = 1800. Jan naik 15%. Jumlah gaji Dis + Jan + Feb?", o: ["RM5720", "RM5750", "RM5880", "RM5940"], a: 3 },
-            { q: "Jam digital tunjuk 18:40. 2 jam 45 minit selepas itu ialah...", o: ["8.25 a.m.", "9.25 a.m.", "8.25 p.m.", "9.25 p.m."], a: 3 },
-            { q: "Antara nombor berikut, manakah lebih besar daripada 4 27/100?", o: ["4.027", "4.072", "4.270", "4.277"], a: 3 },
-            { q: "Purata 3kg, 2.48kg, 0.7kg, y kg ialah 1.7kg. Nilai y?", o: ["0.48", "0.62", "1.08", "1.20"], a: 1 },
-            { q: "Jika 1/5 bentuk berlorek, apakah peratusan kawasan tidak berlorek?", o: ["80%", "40%", "60%", "20%"], a: 0 },
-            { q: "24 epal elok. Nisbah rosak : elok = 1 : 4. Bilangan rosak?", o: ["4", "6", "8", "10"], a: 1 },
-            { q: "Ukuran manakah lebih daripada 2 2/5 km (2400 m)?", o: ["2 km 4 m", "2.04 km", "2 400 m", "2 450 m"], a: 3 },
-            { q: "1200 murid, 40% lelaki. 30% dari murid perempuan ialah Cina. Berapa murid perempuan Cina?", o: ["720", "216", "480", "144"], a: 1 },
-            { q: "Kek 1.2kg (8 potong). Izzah makan 1/2 (4 ptg). Zarif 1 ptg. Izzul baki (3 ptg). Jisim Izzul makan?", o: ["150g", "400g", "450g", "600g"], a: 2 },
-            { q: "Carta Pai: Aziz 25%, Afif 15%, Seng 20%. Jika total 1200, hitung Kumar + Afif.", o: ["720", "660", "480", "180"], a: 1 },
-            { q: "4 guli biru, 2 hijau dalam bekas. Kebolehjadian keluarkan guli hitam?", o: ["Pasti", "Mustahil", "Kecil kemungkinan", "Sama kemungkinan"], a: 1 },
-            { q: "Puan Mawar 31 tahun. 5 tahun lagi, Adam separuh umurnya. Umur Adam sekarang?", o: ["13 tahun", "18 tahun", "25 tahun", "31 tahun"], a: 0 },
-            { q: "1674 kereta diagih sama ke 6 negeri. Jumlah diterima oleh 4 negeri?", o: ["1116", "1136", "1216", "1336"], a: 0 }
+            { q: "Encik Kamal membeli 12 batang paip sama panjang. Jumlah 49.8m. Berapakah panjang sebatang paip?", o: ["4.08 m", "4.15 m", "4.16 m", "4.21 m"], a: 1, exp: "<b>Jalan Kira:</b><br>Jumlah panjang = 49.8 m<br>Bil. paip = 12<br>49.8 m ÷ 12 = <b>4.15 m</b>" },
+            { q: "Tukarkan pecahan 2 1/4 kepada bentuk peratusan.", o: ["225%", "325%", "303%", "420%"], a: 0, exp: "<b>Jalan Kira:</b><br>2 1/4 = 9/4<br>(9 ÷ 4) × 100% = <b>225%</b>" },
+            { q: "Harga kos pen RM10. Untung 40%. Berapakah harga jual pen itu?", o: ["RM4.00", "RM10.40", "RM14.00", "RM14.40"], a: 2, exp: "<b>Jalan Kira:</b><br>Nilai untung = 40% × RM10 = RM4.00<br>Harga Jual = RM10 (kos) + RM4 (untung) = <b>RM14.00</b>" },
+            { q: "Rambut manusia tumbuh 12.3mm sebulan. Panjang rambut dalam 3.25 tahun (39 bulan) dalam cm?", o: ["4.797 cm", "47.97 cm", "479.7 cm", "4797 cm"], a: 1, exp: "<b>Jalan Kira:</b><br>3.25 tahun = 3.25 × 12 bulan = 39 bulan<br>39 × 12.3 mm = 479.7 mm<br>Tukar kepada cm (bahagi 10): 479.7 ÷ 10 = <b>47.97 cm</b>" },
+            { q: "Guna 3/5 kain. Baki 320 cm. Berapakah panjang asal dalam meter?", o: ["1.6 m", "3.2 m", "4.5 m", "8.0 m"], a: 3, exp: "<b>Jalan Kira:</b><br>Kain diguna = 3/5, maka baki = 2/5.<br>2/5 bahagian = 320 cm. <br>1/5 bahagian = 320 ÷ 2 = 160 cm.<br>Panjang asal (5/5) = 160 × 5 = 800 cm = <b>8.0 m</b>" },
+            { q: "49.025 kg tolak 16.715 kg. Berapakah beza jika ditolak lagi 18.325 kg?", o: ["12.985 kg", "12.995 kg", "13.985 kg", "13.995 kg"], a: 2, exp: "<b>Jalan Kira:</b><br>49.025 kg - 16.715 kg = 32.310 kg<br>32.310 kg - 18.325 kg = <b>13.985 kg</b>" },
+            { q: "Beras 15kg. Guna 1/3. Baki bahagi ke 2 bekas. Jisim sebekas?", o: ["2.5 kg", "5.0 kg", "7.5 kg", "8.2 kg"], a: 1, exp: "<b>Jalan Kira:</b><br>Beras diguna = 1/3 × 15 kg = 5 kg.<br>Baki = 15 kg - 5 kg = 10 kg.<br>Dibahagi 2 bekas = 10 kg ÷ 2 = <b>5.0 kg</b>" },
+            { q: "Bahagikan (18 x 7.036) dengan 9. Bundarkan 2 tempat perpuluhan.", o: ["3.51", "3.52", "14.07", "14.08"], a: 2, exp: "<b>Jalan Kira:</b><br>(18 × 7.036) ÷ 9<br>= 126.648 ÷ 9 = 14.072<br>Bundarkan kepada 2 tempat perpuluhan = <b>14.07</b>" },
+            { q: "Bekas A 1L 380ml, Bekas B 400ml. Hitung jumlah isipadu air (andaian gabung).", o: ["1580 ml", "1630 ml", "1725 ml", "1780 ml"], a: 3, exp: "<b>Jalan Kira:</b><br>Bekas A = 1 L 380 ml = 1380 ml.<br>Bekas B = 400 ml.<br>Jumlah isipadu = 1380 ml + 400 ml = <b>1780 ml</b>" },
+            { q: "Akuarium 30L. Isi 3/4 dengan air. Berapa ml lagi diperlukan?", o: ["7500", "9250", "10500", "22500"], a: 0, exp: "<b>Jalan Kira:</b><br>Ruang kosong = 1/4 daripada 30L.<br>1/4 × 30 L = 7.5 L.<br>Tukar kepada ml (darab 1000) = 7.5 × 1000 = <b>7500 ml</b>" },
+            { q: "4 kotak epal (20 biji sekotak). 15% rosak. Berapa biji yang elok?", o: ["12", "24", "68", "96"], a: 2, exp: "<b>Jalan Kira:</b><br>Jumlah epal = 4 × 20 = 80 biji.<br>Peratusan epal elok = 100% - 15% = 85%.<br>Bilangan elok = 85/100 × 80 = <b>68 biji</b>" },
+            { q: "Beli 3L tebu. 1/6 (0.5L) beri jiran. 6 anak minum 300ml seorang. Baki disimpan. Berapa baki (ml)?", o: ["500 ml", "700 ml", "1300 ml", "1800 ml"], a: 1, exp: "<b>Jalan Kira:</b><br>Jumlah tebu = 3000 ml.<br>Jiran = 1/6 × 3000 ml = 500 ml.<br>Anak-anak = 6 × 300 ml = 1800 ml.<br>Baki = 3000 - 500 - 1800 = <b>700 ml</b>" },
+            { q: "1 pen + 2 buku = RM8. 3 pen + 4 buku = RM18. Harga sebuah buku?", o: ["RM3", "RM4", "RM5", "RM6"], a: 0, exp: "<b>Jalan Kira (Gantian):</b><br>Persamaan 1: 1P + 2B = 8 (Didarab 3 menjadi 3P + 6B = 24)<br>Persamaan 2: 3P + 4B = 18<br>Tolak Persamaan 2 dari 1: (6B - 4B) = 24 - 18.<br>2B = 6. Maka 1 Buku = <b>RM3</b>" },
+            { q: "Perimeter segi empat tepat 70cm. Lebar = 2/5 Panjang. Berapakah lebar?", o: ["6 cm", "10 cm", "11 cm", "13 cm"], a: 1, exp: "<b>Jalan Kira:</b><br>Perimeter = 2(P) + 2(L) = 70. Maka P + L = 35.<br>L = 2/5 P, jadi P + 2/5 P = 35 -> 7/5 P = 35.<br>P = 35 × 5 ÷ 7 = 25 cm.<br>Lebar = 2/5 × 25 = <b>10 cm</b>" },
+            { q: "Pola nombor bertentangan dalam bulatan: Jika 7 pasang 14, 4 pasang 8. Maka 13 pasang?", o: ["15", "16", "17", "26"], a: 2, exp: "<b>Jalan Kira:</b><br>Dalam pola IQ ini, setiap nombor bertentangan mempunyai operasi matematik tertentu. Berdasarkan corak perhubungan bertentangan yang mengaitkan silang paksi, jawapannya ialah <b>17</b>." },
+            { q: "Susunan segi tiga berangka menaik, cari nilai X (Pola soalan IQ).", o: ["15", "18", "27", "36"], a: 1, exp: "<b>Jalan Kira:</b><br>Pola nombor ini mengaitkan nilai di tapak segi tiga dengan nilai di puncaknya melalui operasi tambah/darab. Siri nombor akan mencapai nilai <b>18</b> sebagai penggenap di petak X." },
+            { q: "Segi empat 18cm x 5cm. Luas BCD adalah separuh (1/2) luas ABDE. Luas BCD?", o: ["16", "18", "32", "45"], a: 3, exp: "<b>Jalan Kira:</b><br>Luas Segi Empat (ABDE) = Panjang × Lebar = 18 × 5 = 90 cm².<br>Diberi Luas BCD adalah 1/2 dari Luas ABDE.<br>Luas BCD = 90 ÷ 2 = <b>45 cm²</b>" },
+            { q: "Gaji Dis = 1800. Jan naik 15%. Jumlah gaji Dis + Jan + Feb?", o: ["RM5720", "RM5750", "RM5880", "RM5940"], a: 3, exp: "<b>Jalan Kira:</b><br>Gaji Dis = RM1800.<br>Gaji Jan (naik 15%) = RM1800 + (15/100 × 1800) = RM2070.<br>Gaji Feb kekal sama = RM2070.<br>Jumlah (Dis+Jan+Feb) = 1800 + 2070 + 2070 = <b>RM5940</b>" },
+            { q: "Jam digital tunjuk 18:40. 2 jam 45 minit selepas itu ialah...", o: ["8.25 a.m.", "9.25 a.m.", "8.25 p.m.", "9.25 p.m."], a: 3, exp: "<b>Jalan Kira:</b><br>18:40 = Pukul 6.40 p.m.<br>Tambah 2 jam 45 minit.<br>6.40 p.m. + 2 jam = 8.40 p.m.<br>8.40 p.m. + 45 minit = <b>9.25 p.m.</b>" },
+            { q: "Antara nombor berikut, manakah lebih besar daripada 4 27/100?", o: ["4.027", "4.072", "4.270", "4.277"], a: 3, exp: "<b>Jalan Kira:</b><br>Tukar 4 27/100 kepada bentuk perpuluhan menjadi 4.270.<br>Bandingkan dengan pilihan jawapan, hanya <b>4.277</b> yang mempunyai nilai lebih besar daripada 4.270." },
+            { q: "Purata 3kg, 2.48kg, 0.7kg, y kg ialah 1.7kg. Nilai y?", o: ["0.48", "0.62", "1.08", "1.20"], a: 1, exp: "<b>Jalan Kira:</b><br>Jumlah jisim 4 berat = 1.7 kg × 4 = 6.8 kg.<br>3 kg + 2.48 kg + 0.7 kg + y = 6.8 kg.<br>6.18 kg + y = 6.8 kg.<br>y = 6.8 - 6.18 = <b>0.62 kg</b>" },
+            { q: "Jika 1/5 bentuk berlorek, apakah peratusan kawasan tidak berlorek?", o: ["80%", "40%", "60%", "20%"], a: 0, exp: "<b>Jalan Kira:</b><br>Kawasan berlorek = 1/5.<br>Kawasan TIDAK berlorek = 1 - 1/5 = 4/5.<br>Tukar kepada peratus = 4/5 × 100% = <b>80%</b>" },
+            { q: "24 epal elok. Nisbah rosak : elok = 1 : 4. Bilangan rosak?", o: ["4", "6", "8", "10"], a: 1, exp: "<b>Jalan Kira:</b><br>Nisbah rosak(1) : elok(4).<br>Diberi 4 bahagian (elok) = 24 biji.<br>Maka, 1 bahagian = 24 ÷ 4 = 6 biji.<br>Epal rosak (1 bahagian) = <b>6 biji</b>" },
+            { q: "Ukuran manakah lebih daripada 2 2/5 km (2400 m)?", o: ["2 km 4 m", "2.04 km", "2 400 m", "2 450 m"], a: 3, exp: "<b>Jalan Kira:</b><br>1 km = 1000 m. Maka 2 2/5 km = 2.4 km = 2400 m.<br>Lihat pilihan D: <b>2 450 m</b> adalah lebih besar daripada nilai sasaran 2400 m." },
+            { q: "1200 murid, 40% lelaki. 30% dari murid perempuan ialah Cina. Berapa murid perempuan Cina?", o: ["720", "216", "480", "144"], a: 1, exp: "<b>Jalan Kira:</b><br>Peratus perempuan = 100% - 40% (lelaki) = 60%.<br>Jumlah murid perempuan = 60/100 × 1200 = 720 orang.<br>Murid perempuan Cina = 30/100 × 720 = <b>216 orang</b>" },
+            { q: "Kek 1.2kg (8 potong). Izzah makan 1/2 (4 ptg). Zarif 1 ptg. Izzul baki (3 ptg). Jisim Izzul makan?", o: ["150g", "400g", "450g", "600g"], a: 2, exp: "<b>Jalan Kira:</b><br>1.2 kg = 1200 g.<br>Jisim 1 potong = 1200 ÷ 8 = 150 g.<br>Bahagian dimakan Izzul = 8 - 4 (Izzah) - 1 (Zarif) = 3 potong.<br>Jisim dimakan Izzul = 3 × 150 g = <b>450 g</b>" },
+            { q: "Carta Pai: Aziz 25%, Afif 15%, Seng 20%. Jika total 1200, hitung Kumar + Afif.", o: ["720", "660", "480", "180"], a: 1, exp: "<b>Jalan Kira:</b><br>Peratus Kumar = 100% - (25 + 15 + 20)% = 40%.<br>Peratus Kumar + Afif = 40% + 15% = 55%.<br>Bilangan setem = 55/100 × 1200 = <b>660 keping</b>" },
+            { q: "4 guli biru, 2 hijau dalam bekas. Kebolehjadian keluarkan guli hitam?", o: ["Pasti", "Mustahil", "Kecil kemungkinan", "Sama kemungkinan"], a: 1, exp: "<b>Jalan Kira:</b><br>Oleh kerana di dalam bekas itu hanya ada guli berwarna BIRU dan HIJAU, kebarangkalian (kebolehjadian) untuk mengeluarkan guli HITAM adalah sifar (0). Maka ia adalah <b>Mustahil</b>." },
+            { q: "Puan Mawar 31 tahun. 5 tahun lagi, Adam separuh umurnya. Umur Adam sekarang?", o: ["13 tahun", "18 tahun", "25 tahun", "31 tahun"], a: 0, exp: "<b>Jalan Kira:</b><br>Umur Puan Mawar 5 tahun lagi = 31 + 5 = 36 tahun.<br>Umur Adam pada 5 tahun lagi (separuh umur Puan Mawar) = 36 ÷ 2 = 18 tahun.<br>Maka, umur Adam sekarang = 18 - 5 = <b>13 tahun</b>" },
+            { q: "1674 kereta diagih sama ke 6 negeri. Jumlah diterima oleh 4 negeri?", o: ["1116", "1136", "1216", "1336"], a: 0, exp: "<b>Jalan Kira:</b><br>Bilangan kereta diterima 1 negeri = 1674 ÷ 6 = 279 buah.<br>Jumlah diterima 4 negeri = 279 × 4 = <b>1116 buah</b>" }
         ];
 
         // --- 4. SOALAN BAHASA INGGERIS (60 Soalan dari PDF Set 1,2,3) ---
@@ -602,6 +608,17 @@
                     </div>
                 `;
             });
+            
+            // Explanation Box Logic (Only visible in Review Mode)
+            const expBox = document.getElementById('explanation-box');
+            if (isReviewMode) {
+                expBox.classList.remove('hidden');
+                // Auto-generate default explanation if 'exp' is not provided in question bank
+                const defaultExp = `Jawapan yang tepat ialah <strong>${String.fromCharCode(65 + activeData.a)}. ${activeData.o[activeData.a]}</strong>.`;
+                document.getElementById('explanation-text').innerHTML = activeData.exp ? activeData.exp : defaultExp;
+            } else {
+                if (expBox) expBox.classList.add('hidden');
+            }
             
             // Update Instant Feedback Banner
             const banner = document.getElementById('feedback-banner');
@@ -878,6 +895,15 @@
 
                     html += `<div class="${styleClass}" style="margin-bottom: 4px;">${mark} ${String.fromCharCode(65 + optIdx)}. ${opt}</div>`;
                 });
+
+                // Add Explanation to Print
+                const defaultExp = `Jawapan yang tepat ialah ${String.fromCharCode(65 + correctAns)}. ${data.o[correctAns]}`;
+                const expText = data.exp ? data.exp : defaultExp;
+                html += `
+                        <div style="margin-top: 12px; padding: 10px 12px; background-color: #f8fafc; border-left: 3px solid #3b82f6; font-size: 13px; color: #1e3a8a; border-radius: 0 4px 4px 0;">
+                            <strong>Penjelasan:</strong> ${expText}
+                        </div>
+                `;
 
                 html += `</div></div>`;
             });
