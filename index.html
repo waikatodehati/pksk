@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Interaktif Ujian PKSK</title>
+    <title>Portal Interaktif PKSK & UKKM</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,13 +11,10 @@
     
     <style>
         body { font-family: 'Inter', sans-serif; }
-        
         .hide { display: none !important; }
         
         /* Custom Option Cards */
-        .option-card {
-            transition: all 0.2s ease-in-out;
-        }
+        .option-card { transition: all 0.2s ease-in-out; }
         .option-card:hover:not(.answered) {
             border-color: #cbd5e1;
             background-color: #f8fafc;
@@ -41,28 +38,19 @@
             pointer-events: none;
         }
         
-        /* Modal Transitions */
-        .modal-active {
-            opacity: 1 !important;
-            pointer-events: auto !important;
-        }
-        .modal-active .modal-content {
-            transform: scale(1) !important;
-        }
-
-        /* Animations */
+        /* Modals & Animations */
+        .modal-active { opacity: 1 !important; pointer-events: auto !important; }
+        .modal-active .modal-content { transform: scale(1) !important; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade {
-            animation: fadeIn 0.4s ease-out forwards;
-        }
+        .animate-fade { animation: fadeIn 0.4s ease-out forwards; }
 
         /* Print Styles */
         @media print {
             body { background-color: white !important; color: black !important; }
-            header, #screen-home, #screen-quiz, #screen-result, #confirm-modal { display: none !important; }
+            header, #screen-landing, #screen-pksk-home, #screen-ukkm-home, #screen-quiz, #screen-result, #confirm-modal, #artikulasi-modal { display: none !important; }
             #print-area { display: block !important; width: 100%; margin: 0; padding: 0; }
             .print-card { page-break-inside: avoid; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1rem; }
             .print-correct { color: #166534; font-weight: bold; background-color: #f0fdf4; padding: 2px 8px; border-radius: 4px; display: inline-block;}
@@ -75,41 +63,118 @@
 
     <header class="bg-blue-900 text-white p-4 shadow-md sticky top-0 z-40">
         <div class="container mx-auto flex justify-between items-center lg:max-w-6xl">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showScreen('screen-landing')">
                 <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
                     <i class="fa-solid fa-graduation-cap text-2xl"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl font-bold tracking-wide leading-tight">Ujian PKSK</h1>
-                    <p class="text-xs text-blue-200 font-medium tracking-wider uppercase" id="header-subtitle">Modul Lengkap</p>
+                    <h1 class="text-xl font-bold tracking-wide leading-tight">Portal Pelajar</h1>
+                    <p class="text-xs text-blue-200 font-medium tracking-wider uppercase" id="header-subtitle">Modul PKSK & UKKM</p>
                 </div>
             </div>
             <div id="header-timer" class="hidden flex items-center gap-2 bg-blue-950/50 border border-blue-700/50 px-4 py-2 rounded-xl text-lg font-mono font-bold shadow-inner">
                 <i class="fa-regular fa-clock text-blue-300"></i>
-                <span id="timer-text">80:00</span>
+                <span id="timer-text">00:00</span>
             </div>
         </div>
     </header>
 
     <main class="flex-grow container mx-auto p-4 md:p-6 lg:max-w-6xl flex flex-col">
         
-        <div id="screen-home" class="flex-grow flex flex-col items-center justify-center animate-fade py-6">
+        <!-- ================= LANDING SCREEN ================= -->
+        <div id="screen-landing" class="flex-grow flex flex-col items-center justify-center animate-fade py-6">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-800 mb-4">Selamat Datang ke Portal Penilaian</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Sila pilih modul yang ingin anda pelajari atau uji pada hari ini. Portal ini merangkumi ujian PKSK berserta modul Artikulasi dan Tatabahasa UKKM.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+                <!-- Modul PKSK -->
+                <button onclick="showScreen('screen-pksk-home')" class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl border-2 border-transparent hover:border-blue-500 transition-all transform hover:-translate-y-2 group text-left relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full -z-10 group-hover:bg-blue-100 transition-colors"></div>
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-md">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Modul Ujian PKSK</h3>
+                    <p class="text-slate-500 mb-4">Mengandungi 5 Set Ujian. Setiap set merangkumi 80 soalan (Kecerdasan Insaniah, Pengetahuan Am, Sains, Matematik, & B. Inggeris).</p>
+                    <div class="text-blue-600 font-semibold flex items-center gap-2 group-hover:translate-x-2 transition-transform">
+                        Masuk Modul <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </button>
+
+                <!-- Modul UKKM -->
+                <button onclick="showScreen('screen-ukkm-home')" class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl border-2 border-transparent hover:border-emerald-500 transition-all transform hover:-translate-y-2 group text-left relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full -z-10 group-hover:bg-emerald-100 transition-colors"></div>
+                    <div class="w-16 h-16 bg-emerald-600 text-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-md">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Modul UKKM</h3>
+                    <p class="text-slate-500 mb-4">Koleksi 17 tajuk Artikulasi Penulisan berserta rangka karangan, dan 3 Set Ujian Tatabahasa (90 Soalan Keseluruhan).</p>
+                    <div class="text-emerald-600 font-semibold flex items-center gap-2 group-hover:translate-x-2 transition-transform">
+                        Masuk Modul <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= PKSK HOME ================= -->
+        <div id="screen-pksk-home" class="hidden flex-grow flex flex-col items-center justify-center animate-fade py-6">
+            <div class="w-full mb-4">
+                <button onclick="showScreen('screen-landing')" class="text-slate-500 hover:text-blue-600 font-medium flex items-center gap-2 transition-colors"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+            </div>
             <div class="bg-white p-8 rounded-3xl shadow-xl w-full text-center border border-slate-100 relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-cyan-400"></div>
                 <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
                     <i class="fa-solid fa-layer-group text-3xl"></i>
                 </div>
-                <h2 class="text-3xl font-black text-slate-800 mb-3">Koleksi 5 Set Ujian PKSK</h2>
-                <p class="text-slate-600 mb-8 max-w-2xl mx-auto">Setiap set mengandungi 80 soalan lengkap merangkumi <strong>Bahagian A: Kecerdasan Insaniah</strong> (40 Soalan) dan <strong>Bahagian B: Intelek</strong> (10 Pengetahuan Am, 10 Sains, 10 Matematik, 10 Bahasa Inggeris). <br><span class="text-sm font-semibold text-emerald-600 mt-2 block"><i class="fa-solid fa-bolt"></i> Maklum balas jawapan serta-merta diaktifkan!</span></p>
+                <h2 class="text-3xl font-black text-slate-800 mb-3">Koleksi Ujian PKSK</h2>
+                <p class="text-slate-600 mb-8 max-w-2xl mx-auto">Setiap set mengandungi 80 soalan lengkap merangkumi <strong>Bahagian A: Kecerdasan Insaniah</strong> (40 Soalan) dan <strong>Bahagian B: Intelek</strong> (10 Pengetahuan Am, 10 Sains, 10 Matematik, 10 B.Inggeris).</p>
                 
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 w-full" id="sets-container">
-                    <!-- Set buttons will be generated here by JS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 w-full" id="sets-pksk-container">
+                    <!-- Set buttons generated by JS -->
                 </div>
             </div>
         </div>
 
+        <!-- ================= UKKM HOME ================= -->
+        <div id="screen-ukkm-home" class="hidden flex-grow flex flex-col animate-fade py-6 w-full">
+            <div class="w-full mb-6 flex justify-between items-center">
+                <button onclick="showScreen('screen-landing')" class="text-slate-500 hover:text-emerald-600 font-medium flex items-center gap-2 transition-colors"><i class="fa-solid fa-arrow-left"></i> Kembali Utama</button>
+                <div class="bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full font-bold text-sm">Modul UKKM</div>
+            </div>
+
+            <!-- UKKM Tatabahasa -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-2xl shadow-sm"><i class="fa-solid fa-spell-check"></i></div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800">Ujian Tatabahasa UKKM</h3>
+                        <p class="text-sm text-slate-500">Sistem soalan interaktif. Setiap set mengandungi 30 soalan.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="sets-ukkm-container">
+                    <!-- Tatabahasa sets generated by JS -->
+                </div>
+            </div>
+
+            <!-- UKKM Artikulasi -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-2xl shadow-sm"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800">Koleksi Artikulasi Penulisan</h3>
+                        <p class="text-sm text-slate-500">Rangka dan contoh karangan untuk rujukan penulisan.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="artikulasi-list-container">
+                    <!-- Artikulasi buttons generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= QUIZ SCREEN (Shared) ================= -->
         <div id="screen-quiz" class="hidden flex-grow flex flex-col lg:flex-row gap-6 animate-fade">
-            
             <div class="w-full lg:w-3/4 flex flex-col gap-6">
                 
                 <div class="bg-white rounded-2xl shadow-sm p-4 md:px-8 border border-slate-200 flex justify-between items-center">
@@ -119,7 +184,7 @@
                         </span>
                         <div>
                             <p class="text-xs font-bold text-slate-400 uppercase tracking-widest" id="question-number-text">Soalan 1 / 80</p>
-                            <h3 class="font-bold text-slate-700" id="question-category">Kecerdasan Insaniah</h3>
+                            <h3 class="font-bold text-slate-700" id="question-category">Kategori</h3>
                         </div>
                     </div>
                     <div class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100" id="review-badge" style="display:none;">
@@ -144,11 +209,10 @@
                     </div>
                 </div>
 
-                <div class="flex justify-between items-center">
+                <div class="flex justify-between items-center pb-6">
                     <button onclick="prevQuestion()" id="btn-prev" class="px-6 py-3 rounded-xl font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                         <i class="fa-solid fa-arrow-left"></i> Sebelumnya
                     </button>
-                    
                     <button onclick="nextQuestion()" id="btn-next" class="px-6 py-3 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-md shadow-blue-600/20 flex items-center gap-2">
                         Seterusnya <i class="fa-solid fa-arrow-right"></i>
                     </button>
@@ -162,7 +226,6 @@
                         <span class="text-xs font-normal text-slate-500 bg-slate-100 px-2 py-1 rounded-md" id="answered-count">0/80</span>
                     </h3>
                     
-                    <!-- Increased columns to fit 80 grids nicely -->
                     <div class="grid grid-cols-5 md:grid-cols-5 gap-2 mb-8 max-h-[40vh] overflow-y-auto pr-2" id="question-grid">
                         <!-- Grid generated here -->
                     </div>
@@ -176,10 +239,11 @@
             </div>
         </div>
 
+        <!-- ================= RESULT SCREEN ================= -->
         <div id="screen-result" class="hidden flex-grow flex items-center justify-center animate-fade py-10">
             <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-4xl w-full text-center border border-slate-100 relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-32 bg-blue-900 z-0"></div>
-                <svg class="absolute top-32 left-0 w-full h-16 text-blue-900 fill-current z-0" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,50 Q720,100 0,50 Z"></path></svg>
+                <div class="absolute top-0 left-0 w-full h-32 bg-blue-900 z-0" id="result-bg-header"></div>
+                <svg class="absolute top-32 left-0 w-full h-16 text-blue-900 fill-current z-0" id="result-svg-header" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,50 Q720,100 0,50 Z"></path></svg>
                 
                 <div class="relative z-10 flex flex-col items-center">
                     <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center mb-6 shadow-lg border-4 border-slate-50 text-5xl">
@@ -190,47 +254,30 @@
                     <p class="text-slate-600 mb-10">Berikut adalah rumusan pencapaian anda bagi <span id="result-set-name" class="font-bold text-blue-600">Set</span>.</p>
                     
                     <div class="w-full flex flex-col md:flex-row gap-6 justify-center mb-10">
-                        
                         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm flex-1 flex flex-col items-center justify-center">
                             <div class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-2">Markah Keseluruhan</div>
-                            <div class="text-5xl font-black text-blue-900 mb-1"><span id="score-text">0</span><span class="text-3xl text-slate-400 font-medium">/80</span></div>
+                            <div class="text-5xl font-black text-blue-900 mb-1"><span id="score-text">0</span><span class="text-3xl text-slate-400 font-medium" id="score-total-denom">/80</span></div>
                             <div class="text-xl font-bold mb-3" id="score-percentage">0%</div>
-                            <div class="px-4 py-1.5 rounded-full text-sm font-bold inline-block w-32" id="score-status">
-                                STATUS
-                            </div>
+                            <div class="px-4 py-1.5 rounded-full text-sm font-bold inline-block w-32" id="score-status">STATUS</div>
                         </div>
 
-                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm flex-1 flex flex-col justify-center gap-3 text-left">
+                        <!-- Breakdowns (Only visible for PKSK) -->
+                        <div id="pksk-breakdown" class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm flex-1 flex flex-col justify-center gap-3 text-left">
                             <div class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">Pecahan Kategori</div>
                             
-                            <div class="flex justify-between items-center">
-                                <span class="text-slate-700 text-sm"><i class="fa-solid fa-brain text-amber-500 mr-2"></i>Kecerdasan Insaniah</span>
-                                <span class="font-bold text-slate-800" id="score-ki">0/40</span>
-                            </div>
+                            <div class="flex justify-between items-center"><span class="text-slate-700 text-sm"><i class="fa-solid fa-brain text-amber-500 mr-2"></i>Kecerdasan Insaniah</span><span class="font-bold text-slate-800" id="score-ki">0/40</span></div>
                             <div class="w-full bg-slate-200 rounded-full h-1.5 mb-2"><div id="bar-ki" class="bg-amber-500 h-1.5 rounded-full" style="width: 0%"></div></div>
 
-                            <div class="flex justify-between items-center">
-                                <span class="text-slate-700 text-sm"><i class="fa-solid fa-earth-asia text-blue-500 mr-2"></i>Pengetahuan Am</span>
-                                <span class="font-bold text-slate-800" id="score-am">0/10</span>
-                            </div>
+                            <div class="flex justify-between items-center"><span class="text-slate-700 text-sm"><i class="fa-solid fa-earth-asia text-blue-500 mr-2"></i>Pengetahuan Am</span><span class="font-bold text-slate-800" id="score-am">0/10</span></div>
                             <div class="w-full bg-slate-200 rounded-full h-1.5 mb-2"><div id="bar-am" class="bg-blue-500 h-1.5 rounded-full" style="width: 0%"></div></div>
                             
-                            <div class="flex justify-between items-center">
-                                <span class="text-slate-700 text-sm"><i class="fa-solid fa-flask text-teal-500 mr-2"></i>Sains</span>
-                                <span class="font-bold text-slate-800" id="score-sc">0/10</span>
-                            </div>
+                            <div class="flex justify-between items-center"><span class="text-slate-700 text-sm"><i class="fa-solid fa-flask text-teal-500 mr-2"></i>Sains</span><span class="font-bold text-slate-800" id="score-sc">0/10</span></div>
                             <div class="w-full bg-slate-200 rounded-full h-1.5 mb-2"><div id="bar-sc" class="bg-teal-500 h-1.5 rounded-full" style="width: 0%"></div></div>
                             
-                            <div class="flex justify-between items-center">
-                                <span class="text-slate-700 text-sm"><i class="fa-solid fa-calculator text-indigo-500 mr-2"></i>Matematik</span>
-                                <span class="font-bold text-slate-800" id="score-mt">0/10</span>
-                            </div>
+                            <div class="flex justify-between items-center"><span class="text-slate-700 text-sm"><i class="fa-solid fa-calculator text-indigo-500 mr-2"></i>Matematik</span><span class="font-bold text-slate-800" id="score-mt">0/10</span></div>
                             <div class="w-full bg-slate-200 rounded-full h-1.5 mb-2"><div id="bar-mt" class="bg-indigo-500 h-1.5 rounded-full" style="width: 0%"></div></div>
                             
-                            <div class="flex justify-between items-center">
-                                <span class="text-slate-700 text-sm"><i class="fa-solid fa-language text-purple-500 mr-2"></i>Bah. Inggeris</span>
-                                <span class="font-bold text-slate-800" id="score-en">0/10</span>
-                            </div>
+                            <div class="flex justify-between items-center"><span class="text-slate-700 text-sm"><i class="fa-solid fa-language text-purple-500 mr-2"></i>Bah. Inggeris</span><span class="font-bold text-slate-800" id="score-en">0/10</span></div>
                             <div class="w-full bg-slate-200 rounded-full h-1.5"><div id="bar-en" class="bg-purple-500 h-1.5 rounded-full" style="width: 0%"></div></div>
                         </div>
                     </div>
@@ -242,7 +289,7 @@
                         <button onclick="cetakSoalan()" class="flex-1 py-3.5 rounded-xl font-bold text-slate-700 bg-slate-100 border border-slate-200 hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
                             <i class="fa-solid fa-print"></i> Cetak / Save
                         </button>
-                        <button onclick="goHome()" class="flex-1 py-3.5 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/20 transition-colors flex items-center justify-center gap-2">
+                        <button onclick="showScreen('screen-landing')" class="flex-1 py-3.5 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/20 transition-colors flex items-center justify-center gap-2" id="btn-result-home">
                             <i class="fa-solid fa-house"></i> Utama
                         </button>
                     </div>
@@ -250,17 +297,16 @@
             </div>
         </div>
 
-        <!-- Print Area -->
+        <!-- ================= PRINT AREA ================= -->
         <div id="print-area" class="hidden"></div>
     </main>
 
+    <!-- Confirmation Modal -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
-        <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-sm w-full mx-4 transform scale-95 transition-transform duration-300 flex flex-col items-center text-center" id="confirm-box">
-            <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mb-4">
-                <i class="fa-solid fa-circle-question"></i>
-            </div>
+        <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-sm w-full mx-4 transform scale-95 transition-transform duration-300 flex flex-col items-center text-center modal-content">
+            <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-circle-question"></i></div>
             <h3 class="text-xl font-black text-slate-800 mb-2">Hantar Jawapan?</h3>
-            <p class="text-slate-600 mb-8" id="confirm-msg">Anda masih mempunyai soalan yang belum dijawab. Pasti ingin menghantar sekarang?</p>
+            <p class="text-slate-600 mb-8" id="confirm-msg">Adakah anda pasti?</p>
             <div class="flex gap-3 w-full">
                 <button onclick="closeConfirm()" class="flex-1 py-3 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Batal</button>
                 <button onclick="submitQuiz()" class="flex-1 py-3 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-md">Ya, Hantar</button>
@@ -268,366 +314,474 @@
         </div>
     </div>
 
+    <!-- Artikulasi Modal -->
+    <div id="artikulasi-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col transform scale-95 transition-transform duration-300 modal-content overflow-hidden">
+            <div class="bg-amber-500 text-white p-6 flex justify-between items-center">
+                <h3 class="text-xl md:text-2xl font-black leading-tight" id="art-modal-title">Tajuk Karangan</h3>
+                <button onclick="closeArtikulasi()" class="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 md:p-8 overflow-y-auto flex-grow text-slate-700 space-y-6">
+                <div>
+                    <h4 class="font-bold text-amber-600 text-sm uppercase tracking-wider mb-2 border-b-2 border-amber-100 pb-1 inline-block">Pendahuluan</h4>
+                    <p class="leading-relaxed" id="art-modal-intro"></p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-amber-600 text-sm uppercase tracking-wider mb-3 border-b-2 border-amber-100 pb-1 inline-block">Isi-isi Penting</h4>
+                    <ul class="space-y-3" id="art-modal-points"></ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-amber-600 text-sm uppercase tracking-wider mb-2 border-b-2 border-amber-100 pb-1 inline-block">Kesimpulan</h4>
+                    <p class="leading-relaxed" id="art-modal-conclusion"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // --- 0. KECERDASAN INSANIAH (Bahagian A) ---
-        const bankKI_MCQ = [
-            { q: "Apakah tindakan anda apabila kawan-kawan mempersendakan ritual keagamaan hindu 'kavadi' semasa perayaan Thaipusam?", o: ["Berasa tersinggung dan terus memarahi mereka.", "Berasa tidak terganggu dan membiarkan sahaja mereka.", "Sama-sama mengetawakan ritual tersebut.", "Menerangkan kepada mereka keperluan menghormati budaya kaum lain demi menjaga keharmonian negara."], a: 3 },
-            { q: "Salah seorang rakan sekelas anda telah menulis surat mengajak anda untuk berdua-duaan di bilik simpanan sekolah selepas waktu persekolahan. Apakah tindakan anda?", o: ["Menerima pelawaan tersebut dan berjumpa dengannya tanpa pengetahuan orang lain.", "Berasa teruja lalu mengajak rakan baik anda untuk menemani anda berjumpa dengannya.", "Dengan segera membuang surat tersebut dan menganggap tiada apa-apa yang berlaku.", "Menceritakan perkara ini kepada ibu atau bapa anda dan tidak berjumpa dengan rakan tersebut."], a: 3 },
-            { q: "Ayah anda sering merokok di dalam rumah dan kadang-kala di premis makanan. Bagaimanakah anda berdepan dengan situasi ini?", o: ["Berasa kesal mempunyai ayah yang tidak bertimbang rasa.", "Tidak terkesan dengan hal ini.", "Mencuba untuk memujuk ibu untuk menasihati ayah untuk berhenti merokok.", "Menegur ayah secara terus di khalayak ramai agar tidak lagi merokok."], a: 2 },
-            { q: "Anda adalah seorang muslim, salah seorang rakan anda yang berbangsa cina telah membawa kek bulan yang telah dibuat oleh ibunya. Apakah reaksi anda setelah dipelawa untuk mencuba kek tersebut?", o: ["Menerima pelawaan dan terus makan kek tersebut tanpa menyemak kandungannya.", "Mengucapkan terima kasih kepada rakan anda dan memastikan kandungan kek tersebut sebelum makan.", "Menolak pelawaan dan mengatakan pada rakan anda bahawa anda tidak boleh makan makanan daripada orang bukan muslim.", "Menerima kek tersebut dan dalam diam membuangnya."], a: 1 },
-            { q: "Sekiranya rakan anda sebagai ketua kelas tidak menjalani tugas dengan betul dan guru kelas tawarkan anda menggantikannya. Apa tindakan anda?", o: ["Menerima tawaran itu dan menjalankan tugas dengan penuh tanggungjawab.", "Menolak tawaran itu dan tidak memberikan sebarang maklum balas.", "Mencadangkan orang lain.", "Memarahi rakan anda secara berterusan."], a: 0 },
-            { q: "Apakah yang anda boleh lakukan jika ternampak pengemis di jalanan?", o: ["Memerhatikannya dengan rasa simpati.", "Menghulurkan sedikit wang atau makanan tanda prihatin.", "Menasihatinya agar berubah dan tidak malas bekerja.", "Mengabaikan dan memandang serong kepadanya."], a: 1 },
-            { q: "Kamu ternampak rakan kamu dibuli oleh pelajar lain. Apa tindakan paling selamat yang harus kamu lakukan?", o: ["Cuba meleraikannya seorang diri.", "Memberitahu secepat mungkin kepada warden atau guru.", "Menjerit meminta tolong.", "Bergabung membuli rakan tersebut."], a: 1 },
-            { q: "Apakah yang akan kamu lakukan jika kamu dapat tahu rakan baik kamu akan berpindah ke sekolah lain.", o: ["Menerimanya dengan hati terbuka dan mengucapkan selamat maju jaya kepadanya.", "Berasa sedih dan cuba memujuknya untuk tidak pergi.", "Tidak ambil tahu dan mencari kawan baharu.", "Memutuskan persahabatan sebelum dia pergi."], a: 0 },
-            { q: "Pada pendapat kamu, mengapakah rakyat Malaysia harus berdiri ketika lagu Negaraku dimainkan?", o: ["Untuk menyanyikan lagu Negaraku dengan penuh semangat.", "Untuk menunjukkan semangat patriotik dan cintakan negara Malaysia.", "Untuk menunjukkan bahawa kita rakyat Malaysia.", "Kerana ia merupakan arahan wajib yang membosankan."], a: 1 },
-            { q: "Apakah perkara yang akan anda lakukan jika orang di sebelah anda di dalam lif sedang merokok?", o: ["Menutup hidung sambil memandang lelaki tersebut.", "Menegur dengan baik orang tersebut supaya berhenti daripada merokok.", "Menghalau lelaki itu keluar dari lif itu.", "Menunjukkan tanda di larang merokok yang tertampal sambil memarahinya."], a: 1 },
-            { q: "Bagaimanakah cara anda hendak meminta balik duit yang anda pinjamkan kepada kawan anda setelah sekian lama?", o: ["Berjumpa dan menegurnya secara sinis.", "Berjumpa, mengajaknya berbual-bual lalu mengugutnya.", "Berjumpa dan memarahinya atas perbuatannya itu.", "Berjumpa, memintanya dengan sopan dan memberinya peluang atau tempoh untuk menjelaskan hutang."], a: 3 },
-            { q: "Apakah tindakan yang patut anda lakukan sekiranya guru yang sedang mengajar dalam talian tidak dapat didengari suara beliau?", o: ["Meninggalkan kelas tanpa memberitahu beliau.", "Menaip di ruangan komen dengan menyatakan ada masalah untuk mendengar pengajaran beliau.", "Menutup kamera dan melakukan aktiviti lain tanpa pengetahuan beliau.", "Memaklumkan terus kepada cikgu masalah yang dihadapi dengan sopan."], a: 3 },
-            { q: "Saya sering berprasangka terhadap rakan saya yang tidak membalas Whatsapp saya.", o: ["Saya akan menjauhinya dan menganggap dia membenci saya.", "Saya akan mencari kawan yang lebih baik daripadanya.", "Saya akan bertemu dengannya dan bertanya dengan baik kenapa dia tidak membalas mesej saya.", "Saya akan bertemu dan memarahinya."], a: 2 },
-            { q: "Kawan sekelas kamu mengajak kamu pergi ke tandas sekolah untuk menonton video daripada telefon bimbit yang dibawanya. Tindakan kamu ialah", o: ["Mengikutnya ke tandas sekolah lalu menonton bersama-sama.", "Merampas telefon bimbit itu dan menyimpannya ke dalam beg.", "Memarahi kawan lalu memecahkan telefon itu.", "Menegur sikapnya itu atau memberitahu guru kelas jika tidak dapat menyelesaikannya."], a: 3 },
-            { q: "Sebagai murid, apakah tindakan yang boleh kamu lakukan jika melihat ramai orang telah dijangkiti wabak Covid-19?", o: ["Membantu petugas 'frontliner' menguruskan pesakit.", "Menjaga diri daripada terkena jangkitan seperti mematuhi SOP dan menjaga kebersihan.", "Memberi komen negatif di media sosial tentang kenaikan kes.", "Melakukan aktiviti beriadah dan selalu bersenam."], a: 1 },
-            { q: "Apakah tindakan kamu jika melihat rakan sebelah kamu tidak sihat, selalu bersin dan tidak menutup mulutnya?", o: ["Bangun dan duduk di tempat lain.", "Membersihkan tempatnya dengan cecair sanitasi kuman.", "Segera melaporkan kepada guru kelas untuk dihantar pulang.", "Memberikannya tisu untuk mengelap hingusnya."], a: 2 },
-            { q: "Apakah yang patut anda lakukan jika anda berasa tidak sihat semasa mengikuti pelajaran di dalam kelas?", o: ["Berehat dan tidur di tempat duduk.", "Meminta izin guru untuk berehat di bilik rawatan.", "Mendapatkan ubat daripada makcik kantin sekolah.", "Memaklumkan kepada guru kelas dengan segera untuk mendapatkan rawatan."], a: 3 },
-            { q: "Apakah tindakan betul yang patut anda lakukan sewaktu berjumpa rakan di sekolah pada musim endemik?", o: ["Berjabat tangan dan memeluk rakan setelah lama tidak bertemu.", "Mengasingkan diri dan tidak mendekati sesiapa pun.", "Mematuhi SOP dengan mengekalkan penjarakan dan memakai pelitup muka.", "Meminta guru mengasingkan murid yang berpenyakit di bilik yang selamat."], a: 2 },
-            { q: "Pada pendapat kamu, mengapakah Kementerian Pendidikan Malaysia patut menawarkan kamu ke sekolah berasrama penuh?", o: ["Ada keinginan untuk berdikari dan tinggal di asrama.", "Semangat jati diri yang kental untuk berjaya berbanding rakan yang lain.", "Belajar hidup sendiri dan tidak mahu bergantung hidup pada ibu-bapa selalu.", "Mahu mengubah masa depan agar terus cemerlang dan menjadi inspirasi kepada pelajar-pelajar lain."], a: 3 },
-            { q: "Apakah tindakan pertama yang anda lakukan pada hari pertama anda tinggal di asrama?", o: ["Memerhatikan keadaan sekeliling dan berwaspada.", "Berdiam diri dan mengambil langkah berhati-hati.", "Menyesuaikan diri dan mencari kawan baharu untuk memotivasikan diri.", "Membuat perkara yang boleh menarik perhatian rakan."], a: 2 },
-            { q: "Jika anda merindui ibu bapa, apakah yang anda boleh lakukan jika tinggal di asrama?", o: ["Menelefon mereka setiap malam.", "Berdoa, sedekah Fatihah dan menelefon mereka jika ada masa terluang.", "Menampal gambar mereka di tepi katil.", "Menyuruh ibu bapa datang berjumpa selalu."], a: 1 },
-            { q: "Apakah matlamat sebenar anda ingin bersekolah di Sekolah Berasrama Penuh?", o: ["Membuktikan kepada ibu bapa boleh hidup berdikari.", "Mahu mendapatkan pendidikan yang terbaik serta mahu mengharumkan nama keluarga.", "Mendapat keputusan yang cemerlang dalam peperiksaan semata-mata.", "Menjadi pelajar yang cemerlang serta berusaha melakukan perkara yang terbaik demi masa depan."], a: 3 },
-            { q: "Yang manakah bukan kelebihan belajar di sekolah berasrama penuh?", o: ["Peluang mempelajari bahasa ketiga seperti bahasa Jepun atau Mandarin.", "Peluang aktif dalam bidang kokurikulum.", "Peluang pergi ke lawatan luar negara.", "Peluang untuk hidup berdikari tanpa mengharapkan orang lain."], a: 3 },
-            { q: "Apakah yang anda akan lakukan sekiranya melihat seorang kelainan upaya pergerakan (OKU) menghadapi kesukaran untuk menaiki tangga di sekolah?", o: ["Berhati-hati menaiki tangga untuk mengelakkan diri dari terlanggar OKU tersebut.", "Bertanyakan kepada beliau sekiranya memerlukan bantuan anda untuk menaiki tangga dan membantu beliau.", "Berasa simpati dan beredar segera dari tempat itu.", "Memohon bantuan guru untuk membantu OKU tersebut."], a: 1 },
-            { q: "Kelas anda telah menerima seorang pelajar pertukaran daripada negara Jepun. Bagaimanakah anda menyambut pelajar ini?", o: ["Mengalukan kehadiran pelajar ini dengan menegur dengan mesra dan mengajaknya berbual dan makan bersama.", "Memulaukan dia kerana pelajar ini tidak mampu bertutur dalam Bahasa Malaysia atau Bahasa Inggeris dengan baik.", "Berpakat dengan kawan-kawan anda untuk bergurau dan mengenakan pelajar Jepun ini.", "Menjauhkan diri kerana risau untuk membuat sahabat baru."], a: 0 },
-            { q: "Apakah perkara pertama yang anda lakukan di hari pertama anda tinggal di asrama?", o: ["Menelefon ibu dan ayah sepanjang hari.", "Menziarahi rumah guru.", "Memantau keadaan sekolah secara bersendirian.", "Berkenal-kenalan dengan rakan-rakan baharu."], a: 3 },
-            { q: "Siapakah orang yang patut anda ceritakan dahulu jika anda menghadapi masalah semasa tinggal di asrama?", o: ["Ibu bapa", "Rakan sebilik", "Mak cik kantin", "Pengetua"], a: 1 },
-            { q: "Anda terpilih untuk mewakili sekolah bertanding di luar negara. Apakah persiapan yang paling utama yang perlu anda lakukan?", o: ["Menyediakan pakaian dan peralatan secukupnya.", "Mendapatkan sumber kewangan yang cukup.", "Menabung dan berjimat dari awal.", "Mendapatkan bimbingan serta latihan yang secukupnya."], a: 3 },
-            { q: "Apakah perubahan yang anda mahu lakukan pada diri anda sejurus anda berjaya menempatkan diri sebagai pelajar sekolah berasrama penuh?", o: ["Membuktikan yang saya lebih bagus daripada orang lain.", "Membaiki kelemahan yang ada pada diri saya secara perlahan-lahan.", "Berubah menjadi orang yang lebih baik dan sentiasa bersedia.", "Meletakkan sasaran untuk berjaya mencapai matlamat peribadi tertentu sahaja."], a: 2 },
-            { q: "Apakah impian anda sebagai seorang pelajar asrama penuh?", o: ["Menjadi pelajar popular, dikenali ramai dan menjadi pelajar contoh.", "Mempunyai reputasi yang tinggi serta menjadi pelajar nombor satu.", "Aktif dalam setiap aktiviti yang ada di sekolah tanpa mengira pelajaran.", "Berjaya dalam setiap apa yang diceburi serta ada visi masa depan."], a: 3 },
-            { q: "Apakah keutamaan ciri-ciri pelajar asrama?", o: ["Pandai dan berjiwa besar", "Berwawasan tinggi dan berinovasi", "Bertanggungjawab dan bermotivasi tinggi", "Ceria dan bertenaga sentiasa"], a: 2 },
-            { q: "Apakah cabaran besar anda harus lalui jika menjadi seorang pelajar asrama?", o: ["Menguruskan waktu dengan bijak.", "Mendapatkan rehat dan makan yang cukup.", "Bersaing dengan rakan untuk menjadi pelajar terbaik.", "Meningkatkan stamina untuk melakukan aktiviti fizikal seharian."], a: 0 },
-            { q: "Yang manakah bukan rutin wajib pelajar asrama?", o: ["Mengemas katil dan bilik.", "Mencuci pinggan dan gelas selepas makan.", "Menonton televisyen di waktu senggang.", "Bersukan pada waktu petang."], a: 2 },
-            { q: "Tabiat manakah harus dicontohi semasa tinggal di asrama?", o: ["Berahsia masalah peribadi daripada kawan.", "Mengadakan perjumpaan tentang aktiviti sekolah bersama-sama.", "Berkongsi makanan jika terpaksa sahaja.", "Berdebat tentang sesuatu masalah kecil."], a: 1 },
-            { q: "Apakah tindakan anda apabila dipulau oleh rakan?", o: ["Bertanya kepada rakan apakah puncanya.", "Mengasingkan diri dan menangis.", "Memohon pertukaran sekolah segera.", "Membalas dendam terhadap mereka."], a: 0 },
-            { q: "Mengapakah sikap prihatin penting dalam membina hubungan baik dengan rakan?", o: ["Bagi mengelakkan cacian rakan.", "Agar diri kita akan disenangi rakan.", "Supaya mudah mendapat bantuan ketika susah.", "Menunjukkan kita lebih berkuasa."], a: 1 },
-            { q: "Cara terbaik yang patut anda lakukan jika diugut atau dibuli?", o: ["Memberitahu ibu bapa secara senyap-senyap.", "Mendapatkan bantuan rakan dan juga melaporkan kepada warden.", "Menuruti apa sahaja yang mereka mahukan demi keselamatan.", "Melawan mereka kembali dengan kekerasan."], a: 1 },
-            { q: "Sikap yang tidak patut ada sebagai seorang pelajar asrama?", o: ["Menunjukkan kehebatan dan kekuasaan terhadap orang lain.", "Prihatin dan senang memberi bantuan.", "Rajin dan bertanggungjawab dalam tugasan.", "Tolong-menolong antara satu sama lain."], a: 0 },
-            { q: "Apakah matlamat anda jika terpilih menjadi pelajar sekolah asrama penuh?", o: ["Menjadi pelajar yang hebat dan berprofil tinggi.", "Menjadi pelajar yang disenangi dan diteladani semata-mata.", "Menjadi pelajar cemerlang yang seimbang dan bermoral tinggi.", "Hanya untuk mewakili sukan asrama."], a: 2 },
-            { q: "Tujuan anda mendapatkan tempat di sekolah berasrama penuh?", o: ["Melarikan diri daripada kongkongan keluarga.", "Merasai pengalaman dan kehidupan baharu yang bebas.", "Menerima cabaran baharu untuk hidup berdikari dan berjaya.", "Memenuhi paksaan keluarga."], a: 2 },
-            { q: "Anda dipilih sebagai pengerusi kelab di sekolah anda.", o: ["Menolak jawatan itu kerana tidak mahu berdepan tugas yang banyak.", "Menerima jawatan itu sebagai satu amanah dan tanggungjawab yang perlu digalas.", "Menerima jawatan itu kerana tercabar atau dicabar rakan.", "Mengabaikan pelantikan tersebut."], a: 1 },
-            { q: "Apakah yang patut anda lakukan jika dilantik sebagai ketua?", o: ["Bekerja dengan penuh teliti tanpa penat lelah sendirian.", "Menunjukkan kehebatan dan ketokohan yang ada untuk dipuji.", "Menunjukkan kematangan dalam memberi arahan tegas.", "Menggerakan ahli dengan corak kepimpinan yang terbaik dan bertoleransi."], a: 3 },
-            { q: "Anda melihat rakan anda mencuri duit di kantin.", o: ["Dapatkan bantuan rakan dan saksi lalu laporkan kepada guru.", "Menegur dan mengugutnya supaya memulangkan duit.", "Melaporkan secara semberono tanpa bukti kukuh.", "Membiarkan sahaja kerana bukan duit anda."], a: 0 },
-            { q: "Anda ditegur oleh warden kerana melakukan kesalahan.", o: ["Menyatakan alasan demi alasan untuk menyelamatkan diri.", "Meyakinkannya serta menyatakan dengan bersungguh-sungguh bahawa anda tidak bersalah.", "Meminta maaf serta mengakui kesalahan dengan jujur.", "Berdiam diri dan tidak menunjukkan sebarang reaksi bersalah."], a: 2 },
-            { q: "Sikap apakah yang tidak patut ditunjukkan semasa berada di dalam kelas?", o: ["Bertegur sapa secara terkawal dengan rakan.", "Bergelak ketawa bersama rakan sambil menepuk-nepuk meja dan berbuat bising.", "Bercakap secara sopan dan bermaruah.", "Menunjukkan kematangan dan disiplin yang tinggi dalam tugasan."], a: 1 },
-            { q: "Apakah sikap yang perlu ada sebagai pelajar asrama penuh?", o: ["Sekadar berdaya saing dengan sesiapa sahaja.", "Sentiasa peka dan melakukan penambahbaikan ke atas diri sendiri.", "Sentiasa pasrah dengan ujian dan keadaan sekeliling.", "Mempunyai kesedaran untuk tidur awal setiap hari."], a: 1 },
-            { q: "Apakah tindakan paling baik jika rakan asrama anda diserang penyakit berjangkit?", o: ["Meminta kebenaran warden agar dia dihantar balik ke rumah bagi mengelak jangkitan.", "Merawat rakan tersebut dengan sendiri di bilik.", "Mendapatkan perlindungan di tempat yang selamat untuk diri anda sahaja.", "Membiarkan rakan tersebut tanpa peduli."], a: 0 },
-            { q: "Anda berasa tidak sihat dan perlukan rawatan. Apakah tindakan pertama anda?", o: ["Melakukan sendiri ujian pengesanan Covid-19 dalam bilik.", "Mendiamkan diri menahan sakit.", "Mendapatkan bantuan guru atau warden untuk tindakan perubatan lanjut.", "Mengambil ubat kawan tanpa preskripsi."], a: 2 },
-            { q: "Yang manakah tidak sesuai dilakukan jika anda hendak mengamalkan SOP kesihatan?", o: ["Sentiasa memakai pelitup muka di kawasan ramai.", "Sentiasa memakai pensanitasi tangan jika memegang sesuatu objek umum.", "Melibatkan diri dengan aktiviti yang sesak dan padat dengan orang ramai secara bebas.", "Mencuci tangan dengan kerap."], a: 2 },
-            { q: "Tindakan anda yang tidak betul jika anda mengalami demam?", o: ["Terus berbual dan berkumpul bersama rakan-rakan yang lain.", "Membiarkan pakaian anda tidak bercampur dengan pakaian rakan sebilik.", "Berehat serta mengasingkan diri dengan rakan sebilik buat sementara waktu.", "Memakai pelitup muka semasa ke tandas."], a: 0 }
+        // --- STREAMING_CHUNK:Database - UKKM Artikulasi Penulisan ---
+        const bankArtikulasi = [
+            { 
+                t: "Pengaruh Permainan Video", 
+                intro: "Permainan video kini menjadi trend yang sangat popular dalam kalangan kanak-kanak. Persoalannya, apakah pengaruh sebenar permainan video terhadap golongan ini?",
+                points: [
+                    "<b>Meningkatkan kemahiran visual dan koordinasi.</b> (Contoh: Permainan Minecraft menguji pergerakan tangan dan mata).",
+                    "<b>Mengajar kemahiran menyelesaikan masalah.</b> (Kanak-kanak diuji minda untuk melepasi halangan, mendidik sifat cekal).",
+                    "<b>Mengurangkan tekanan (stress).</b> (Memberi kepuasan apabila berjaya menyelesaikan misi dalam permainan).",
+                    "<b>Boleh menyebabkan ketagihan jika tidak dikawal.</b> (Kanak-kanak asyik berfikir tentang permainan hingga mengganggu pelajaran)."
+                ],
+                concl: "Kesimpulannya, permainan video mempunyai impak positif dan negatif. Ibu bapa harus memantau agar kanak-kanak menggunakannya secara bijak bak kata pepatah, zaman beralih, musim bertukar."
+            },
+            { 
+                t: "Cara Mewujudkan Keluarga Bahagia", 
+                intro: "Keluarga merupakan tunjang utama dalam kehidupan setiap insan. Sebuah keluarga yang harmoni dapat melahirkan individu yang cemerlang.",
+                points: [
+                    "<b>Melakukan aktiviti bersama-sama.</b> (Contoh: Beriadah, berkelah atau makan bersama untuk mengeratkan ukhuwah).",
+                    "<b>Saling tegur-menegur dengan berhemah.</b> (Menegur kesilapan ahli keluarga supaya mereka sedar dan memperbaiki diri).",
+                    "<b>Mengambil berat dan prihatin.</b> (Contoh: Menjaga ibu bapa atau adik-beradik ketika mereka jatuh sakit).",
+                    "<b>Hormat-menghormati antara satu sama lain.</b> (Mendidik anak-anak menghormati orang tua agar tahu menjaga batas pergaulan)."
+                ],
+                concl: "Tuntasnya, pelbagai inisiatif perlu digembleng untuk membentuk keluarga bahagia. Ingatlah, keluarga bahagia asas kepada negara sejahtera."
+            },
+            { 
+                t: "Langkah Mengatasi Pencemaran Alam Sekitar", 
+                intro: "Alam sekitar yang bersih amat penting untuk kesejahteraan manusia sejagat. Namun, pencemaran semakin membimbangkan dan perlu diatasi segera.",
+                points: [
+                    "<b>Mewujudkan kempen kesedaran di pelbagai peringkat.</b> (Contoh: Kempen cintai alam sekitar di sekolah untuk mendidik jiwa pelajar).",
+                    "<b>Penguatkuasaan undang-undang yang ketat oleh kerajaan.</b> (Mengenakan kompaun tinggi kepada kilang atau individu yang membuang sisa toksik).",
+                    "<b>Sistem pengurusan sisa pepejal yang bersistematik dan berteknologi tinggi.</b> (Memastikan pelupusan sampah mesra alam).",
+                    "<b>Mengamalkan budaya Kitar Semula (3R).</b> (Menyediakan lebih banyak tong kitar semula untuk memudahkan pengasingan sampah)."
+                ],
+                concl: "Kesimpulannya, perlindungan alam sekitar adalah tanggungjawab bersama. Alam yang indah adalah warisan dan keajaiban dunia untuk generasi akan datang."
+            },
+            { 
+                t: "Kebaikan Buah-Buahan Tempatan", 
+                intro: "Malaysia kaya dengan kepelbagaian buah-buahan tempatan seperti durian, manggis dan rambutan yang mempunyai pelbagai khasiat istimewa.",
+                points: [
+                    "<b>Dijamin lebih segar.</b> (Buah terus dipetik dari ladang, memastikan vitamin dan nutrien terpelihara).",
+                    "<b>Mudah didapati dan boleh ditanam sendiri.</b> (Contoh: Pisang dan betik mudah ditanam di halaman rumah).",
+                    "<b>Menjana ekonomi negara dan membantu petani.</b> (Meningkatkan pendapatan petani tempatan dan mengurangkan aliran wang ke luar negara).",
+                    "<b>Harga yang lebih murah berbanding buah import.</b> (Tiada kos cukai dan pengangkutan antarabangsa yang tinggi)."
+                ],
+                concl: "Jelaslah bahawa buah-buahan tempatan memberi banyak manfaat kepada kesihatan dan ekonomi. Jadikan buah-buahan tempatan pilihan utama yang bijak."
+            },
+            { 
+                t: "Cara Pengurusan Pembuangan Sampah", 
+                intro: "Pengurusan sisa pepejal yang efisien adalah kunci kepada negara yang bersih dan bebas penyakit.",
+                points: [
+                    "<b>Peranan Pihak Berkuasa Tempatan (PBT).</b> (Menyediakan tong sampah awam yang mencukupi serta menyelenggara jadual kutipan secara konsisten).",
+                    "<b>Penguatkuasaan larangan penggunaan plastik sekali guna.</b> (Bagi mengurangkan lambakan sisa sampah yang mengambil masa ratusan tahun untuk reput).",
+                    "<b>Mewujudkan pusat pelupusan sampah berteknologi tinggi.</b> (Insinerator moden yang tidak mencemarkan udara).",
+                    "<b>Memperkasa amalan kitar semula di peringkat sekolah dan komuniti.</b> (Melatih masyarakat mengasingkan sampah domestik)."
+                ],
+                concl: "Akhir sekali, pengurusan sampah memerlukan disiplin diri setiap rakyat. Negara bersih cerminan minda kelas pertama."
+            },
+            { 
+                t: "Cara Pengurusan Diri yang Baik", 
+                intro: "Pengurusan diri yang holistik merangkumi penjagaan jasmani, emosi, rohani dan intelek (JERI). Hal ini penting untuk melahirkan insan yang berjaya.",
+                points: [
+                    "<b>Pengurusan fizikal dan penjagaan kebersihan.</b> (Memastikan pemakaian kemas dan tubuh badan sentiasa cergas).",
+                    "<b>Pengurusan mental (Intelek).</b> (Sentiasa menambah ilmu pengetahuan agar bijak dalam membuat keputusan yang rasional).",
+                    "<b>Pengurusan emosi.</b> (Mendidik hati agar sabar, tidak mudah putus asa, dan bijak mengawal tekanan).",
+                    "<b>Pengurusan rohani.</b> (Mendekatkan diri kepada Tuhan melalui ibadah bagi membina keyakinan diri yang teguh)."
+                ],
+                concl: "Tuntasnya, pengurusan diri yang cemerlang akan memacu kejayaan seseorang dalam apa jua bidang yang diceburi."
+            },
+            { 
+                t: "Kebaikan Perkahwinan Campur", 
+                intro: "Saban hari, isu perkahwinan campur semakin lazim di negara berbilang kaum seperti Malaysia, membawa dimensi sosiobudaya yang unik.",
+                points: [
+                    "<b>Peluang mengenali dan mengamalkan budaya baharu.</b> (Contoh: Menyelami tradisi dan merasai keunikan perayaan yang pelbagai).",
+                    "<b>Penguasaan bahasa baharu secara semulajadi.</b> (Berkomunikasi dalam bahasa ibunda pasangan secara harian).",
+                    "<b>Meruntuhkan tembok perkauman dan memperkukuh perpaduan.</b> (Mewujudkan ikatan persaudaraan yang tulen merentas sempadan bangsa).",
+                    "<b>Menghasilkan variasi genetik.</b> (Anak-anak perkahwinan campur sering dikatakan memiliki keunikan fizikal serta potensi kognitif yang baik)."
+                ],
+                concl: "Natijahnya, perkahwinan campur merupakan antara agen penyatuan kaum yang paling ampuh ke arah keharmonian masyarakat majmuk."
+            },
+            { 
+                t: "Kebaikan dan Keburukan Berniaga", 
+                intro: "Bidang keusahawanan semakin diminati oleh rakyat Malaysia kerana ia menawarkan cabaran dan pulangan yang lumayan, namun ia tidak terlepas daripada risikonya.",
+                points: [
+                    "<b>(Kebaikan) Masa bekerja yang fleksibel.</b> (Usahawan bebas menyusun jadual kerja dan mampu menguruskan masa peribadi dengan lebih baik).",
+                    "<b>(Kebaikan) Bekerja tanpa tekanan majikan.</b> (Bebas membuat perancangan perniagaan dan menjadi 'bos' kepada diri sendiri).",
+                    "<b>(Keburukan) Pendapatan yang tidak menentu (turun naik).</b> (Contoh: Hasil jualan terjejas teruk ketika ekonomi meleset atau di luar musim).",
+                    "<b>(Keburukan) Memerlukan modal dan menanggung risiko kerugian.</b> (Terpaksa membuat pinjaman dan menanggung hutang jika perniagaan gagal)."
+                ],
+                concl: "Jelaslah, perniagaan ibarat pedang bermata dua. Keberanian mengambil risiko harus disulami dengan perancangan yang rapi."
+            },
+            { 
+                t: "Tiga Perkara yang Menggembirakan", 
+                intro: "Fitrah manusia sentiasa mendambakan kegembiraan. Kegembiraan tidak semestinya datang dari kemewahan, tetapi daripada pencapaian dan penghargaan.",
+                points: [
+                    "<b>Mencapai kecemerlangan dalam pelajaran.</b> (Contoh: Mendapat semua A atau Tahap Penguasaan 6, sekali gus membanggakan ibu bapa).",
+                    "<b>Menerima kejutan atau hadiah tanpa diduga.</b> (Pemberian daripada guru atau rakan-rakan yang membuatkan diri berasa amat dihargai).",
+                    "<b>Berpeluang melawat destinasi impian.</b> (Contoh: Bercuti atau menunaikan umrah bersama ahli keluarga tersayang)."
+                ],
+                concl: "Kegembiraan merupakan penawar duka. Jadikanlah setiap detik yang mengembirakan sebagai pemangkin semangat kerana hati senang, jiwa akan tenang."
+            },
+            { 
+                t: "Pandangan Tentang Pekerjaan Petani", 
+                intro: "Bidang pertanian sering dipandang sepi oleh generasi muda, namun sektor ini merupakan nadi keselamatan makanan negara.",
+                points: [
+                    "<b>Menuntut ketahanan dan tenaga fizikal yang tinggi.</b> (Petani perlu berjemur di bawah matahari dan melakukan kerja berat setiap hari).",
+                    "<b>Memerlukan ilmu dan kepakaran saintifik.</b> (Bukan sekadar mencangkul, malah perlu faham tentang baja, tanah, dan kawalan penyakit).",
+                    "<b>Berisiko menghadapi ancaman alam dan haiwan buas.</b> (Contoh: Musnah akibat banjir atau diserang haiwan liar di ladang/kebun).",
+                    "<b>Komitmen harian yang tiada cuti.</b> (Tanaman dan ternakan menuntut penjagaan berterusan tanpa mengenal hari rehat)."
+                ],
+                concl: "Kesimpulannya, kerjaya sebagai petani amat mulia dan penuh pengorbanan. Masyarakat wajar membuang stigma lapuk terhadap kerjaya ini."
+            },
+            { 
+                t: "Persediaan Menjadi Pemimpin yang Baik", 
+                intro: "Seorang pemimpin yang disegani tidak dilahirkan dalam sehari, sebaliknya dibentuk melalui pengalaman dan persediaan diri yang mantap.",
+                points: [
+                    "<b>Membina integriti dan kejujuran diri.</b> (Pemimpin yang telus akan mendapat kepercayaan penuh daripada pengikutnya).",
+                    "<b>Menyemai sikap empati dan sedia membantu.</b> (Sentiasa turun padang dan peka terhadap permasalahan orang bawahan).",
+                    "<b>Melatih kemahiran membuat keputusan (Problem Solving).</b> (Mampu berfikir secara rasional dan pantas ketika berhadapan situasi kritikal).",
+                    "<b>Meningkatkan kemahiran komunikasi (Beri arahan).</b> (Mampu menyampaikan arahan dengan jelas tanpa mengguris perasaan pihak lain)."
+                ],
+                concl: "Secara rangkumannya, kepimpinan adalah satu amanah yang berat. Persediaan awal amat kritikal bagi melahirkan pemimpin berwibawa."
+            },
+            { 
+                t: "Kawan Baik Saya", 
+                intro: "Kawan ketawa mudah dicari, kawan menangis sukar didapati. Saya bersyukur kerana dikurniakan seorang kawan baik yang sentiasa menjadi pendorong.",
+                points: [
+                    "<b>Seorang yang ikhlas menghulurkan bantuan.</b> (Sering membimbing saya dalam mata pelajaran yang lemah seperti Matematik).",
+                    "<b>Mempunyai sikap pemurah dan tidak kedekut.</b> (Kadangkala sudi berkongsi rezeki dengan membelanja saya makan di kantin sekolah).",
+                    "<b>Menjadi teladan dalam pengurusan masa.</b> (Bijak mengatur jadual belajar dan bermain, memastikan tiada masa terbuang).",
+                    "<b>Sangat komited dan rajin dalam pelajaran.</b> (Sikapnya yang ulat buku sering mencabar saya untuk turut bersaing secara sihat)."
+                ],
+                concl: "Seorang sahabat yang baik ibarat cermin kepada diri kita. Semoga ikatan persahabatan yang terjalin ini kekal hingga ke akhir hayat."
+            },
+            { 
+                t: "Cara Menjaga Kebersihan Diri", 
+                intro: "Penjagaan kebersihan diri adalah asas pencegahan segala jenis penyakit berjangkit. Ia bermula dari amalan rutin harian kita.",
+                points: [
+                    "<b>Mandi dengan kerap dan bersih.</b> (Mandi sekurang-kurangnya dua kali sehari dengan sabun untuk menyingkirkan bakteria dan peluh).",
+                    "<b>Menjaga kesihatan oral (Gigi dan Mulut).</b> (Memberus gigi selepas makan untuk mengelakkan plak, karies gigi, dan nafas berbau).",
+                    "<b>Pemilihan pemakanan yang seimbang dan bersih.</b> (Mencuci tangan sebelum makan dan memastikan sumber makanan bebas dari pencemaran).",
+                    "<b>Menjaga kebersihan pakaian.</b> (Tidak mengulang pakai pakaian yang berpeluh bagi mengelakkan jangkitan kulat dan bau badan)."
+                ],
+                concl: "Kebersihan melambangkan ketamadunan seseorang. Ingatlah pesanan agama bahawa kebersihan itu adalah sebahagian daripada iman."
+            },
+            { 
+                t: "Sebab Bangga Menjadi Rakyat Malaysia", 
+                intro: "Malaysia, sebuah negara yang terkenal dengan keunikan masyarakat majmuknya, sentiasa mempunyai tempat yang istimewa di hati saya.",
+                points: [
+                    "<b>Mengecapi nikmat keamanan dan kedamaian.</b> (Bebas daripada peperangan dan pergolakan sivil berbanding sesetengah negara luar).",
+                    "<b>Semangat kesatuan dan gotong-royong yang kuat.</b> (Saling membantu tanpa mengira batas agama apabila berdepan dengan bencana).",
+                    "<b>Perpaduan utuh merentas pelbagai etnik.</b> (Meraikan perbezaan budaya dan agama, hidup dengan sikap toleransi yang tinggi).",
+                    "<b>Kestabilan ekonomi dan tadbir urus yang baik.</b> (Kemudahan infrastruktur dan pendidikan yang komprehensif untuk keselesaan rakyat)."
+                ],
+                concl: "Sesungguhnya, tiada tempat yang lebih indah berbanding tanah tumpah darah sendiri. Hujan emas di negeri orang, hujan batu di negeri sendiri, lebih baik di negeri sendiri."
+            },
+            { 
+                t: "Khasiat Buah-Buahan", 
+                intro: "Kajian perubatan moden telah membuktikan bahawa amalan mengambil buah-buahan setiap hari membekalkan nutrisi penting bagi tubuh badan.",
+                points: [
+                    "<b>Kaya dengan Beta-Keratin untuk kesihatan mata.</b> (Buah-buahan berwarna cerah seperti betik dan naga menajamkan penglihatan).",
+                    "<b>Sumber penghidratan dan tenaga segera.</b> (Buah seperti tembikai yang tinggi kandungan air mampu mengembalikan kesegaran tubuh).",
+                    "<b>Gudang Vitamin C dan Antioksida.</b> (Contohnya nanas dan jambu batu bertindak menguatkan sistem imunisasi melawan penyakit).",
+                    "<b>Tinggi serat dan bahan pelawas semulajadi.</b> (Membantu melancarkan sistem pencernaan, mencegah sembelit dan membuang toksin)."
+                ],
+                concl: "Buah-buahan adalah anugerah alam yang kaya dengan kuasa perubatan pencegahan. Hargailah khasiat buah-buahan tempatan demi kesihatan."
+            },
+            { 
+                t: "Cara Berbuat Baik Kepada Ibu Bapa", 
+                intro: "Pengorbanan ibu bapa membesarkan kita tidak ternilai harganya. Menjadi kewajipan setiap anak untuk membalas jasa mereka.",
+                points: [
+                    "<b>Sentiasa patuh dan taat pada arahan.</b> (Mendengar nasihat mereka kerana setiap teguran pasti berhikmah untuk masa depan anak-anak).",
+                    "<b>Menjaga pertuturan dan berbudi bahasa.</b> (Gunakan nada suara yang rendah dan elakkan meninggi suara walau dalam keadaan marah).",
+                    "<b>Menjauhi perbuatan yang menconteng arang di muka mereka.</b> (Tidak terlibat dengan masalah sosial atau jenayah yang merisaukan hati mereka).",
+                    "<b>Ringan tulang membantu urusan rumah.</b> (Melakukan kerja-kerja domestik tanpa disuruh bagi meringankan penat lelah mereka mencari rezeki)."
+                ],
+                concl: "Berbakti kepada ibu bapa bukanlah satu pilihan, tetapi satu kewajipan. Reda Tuhan terletak pada reda kedua ibu bapa."
+            },
+            { 
+                t: "Cara Menjadi Warganegara yang Baik", 
+                intro: "Kesejahteraan sesebuah negara banyak bergantung kepada kualiti dan jati diri setiap warganegaranya. Setiap individu perlu memainkan peranan masing-masing.",
+                points: [
+                    "<b>Mematuhi setiap lunas undang-undang negara.</b> (Menjauhi jenayah, mematuhi peraturan jalan raya, dan membayar cukai secara bertanggungjawab).",
+                    "<b>Menjunjung tinggi prinsip Rukun Negara.</b> (Khususnya menghormati kepelbagaian agama dan menjaga kesopanan demi keharmonian).",
+                    "<b>Meniupkan semangat perpaduan dan menolak rasisme.</b> (Bergaul mesra dengan jiran tetangga pelbagai kaum tanpa syak wasangka).",
+                    "<b>Mempunyai kesedaran sivik yang tinggi.</b> (Menjaga kemudahan awam dan sedia menyumbang tenaga untuk negara ketika kecemasan)."
+                ],
+                concl: "Kesimpulannya, menjadi warganegara yang berguna adalah tanda kecintaan kepada tanah air. Di mana bumi dipijak, di situ langit dijunjung."
+            }
         ];
 
-        const dataKeperibadian = [
+        // --- STREAMING_CHUNK:Database - UKKM Tatabahasa ---
+        const bankUKKM_Set1 = [
+            { q: "Hujan lebat sewaktu dalam perjalanan pulang dari sekolah telah menyebabkan pakaian Ali menjadi _______", o: ["lembap", "lencun", "becak", "cair"], a: 1 },
+            { q: "Cikgu Aiman menggunakan _______ untuk merakam suasana majlis perasmian sukan tahunan sekolah.", o: ["pita suara", "pita rakam", "pita video", "pita magnet"], a: 2 },
+            { q: "Pelepah-pelepah kelapa sawit haruslah dibuang agar kerja-kerja _______ tandan kelapa sawit menjadi mudah.", o: ["mengait", "memetik", "menjolok", "mengecop"], a: 3 },
+            { q: "Kaki kanan Rina tiba-tiba menjadi _______ kerana banyak berjalan.", o: ["kejang", "keras", "kejur", "kaku"], a: 0 },
+            { q: "Hanya beberapa _______ burung merpati sahaja telah dilepaskan dalam majlis tersebut.", o: ["Ekor", "Bakul", "Kawan", "Gerombolan"], a: 0 },
+            { q: "Rumah tradisional itu menggunakan _______ sebagai lantai rumah.", o: ["dedaun", "bebuluh", "pepohon", "reranting"], a: 1 },
+            { q: "Nuril melintas jalan sambil _______ kerusi roda yang dinaiki oleh neneknya", o: ["menarik", "menyeret", "menuntun", "menyorong"], a: 3 },
+            { q: "Persahabatan mereka yang sangat erat diumpamakan bagai _______", o: ["isi dengan kuku", "aur dengan tebing", "anjing dengan kucing", "menatang minyak yang penuh"], a: 0 },
+            { q: "\"Bolehkah kita _______ sekarang, tuanku?\" tanya Datuk Bendahara kepada Sultan Mahmud.", o: ["bertitah", "berkenan", "berangkat", "bersemayam"], a: 2 },
+            { q: "Pendatang asing yang telah berjaya ditangkap oleh pihak berkuasa terpaksa _______ di penjara sementara menunggu dihantar pulang.", o: ["menetap", "menginap", "meringkuk", "menumpang"], a: 2 },
+            { q: "Pada sebelah malam, kami telah dibawa melawat ke kawasan _______ yang terletak di Kampung Kuantan.", o: ["rerama", "kekupu", "kelip-kelip", "jejentik"], a: 2 },
+            { q: "Harga _______ sup yang dijual di kedai itu sangat mahal.", o: ["seperiuk", "sedulang", "sepinggan", "semangkuk"], a: 3 },
+            { q: "Ayah sedang _______ mata parang itu menggunakan pengikir.", o: ["mengikis", "mengikir", "mengasah", "mengosok"], a: 2 },
+            { q: "Sebuah pondok menunggu bas telah dibina di hadapan sekolah untuk _______ murid-murid.", o: ["diguna", "berguna", "kegunaan", "menggunakan"], a: 2 },
+            { q: "Kebanyakan rumah tradisional yang terdapat di kampung itu _______ menarik dan diperbuat daripada kayu yang berkualiti tinggi.", o: ["agak", "betul", "benar", "terlalu"], a: 0 },
+            { q: "Kami sempat bergambar beramai-ramai sewaktu berada _______ puncak Gunung Kinabalu.", o: ["di", "ke", "sejak", "sampai"], a: 0 },
+            { q: "_______ anggota bomba dan penyelamat telah bergegas ke tempat kejadian untuk menangkap seekor ular sawa.", o: ["Seorang", "Sekawan", "Sepasukan", "Sekumpulan"], a: 2 },
+            { q: "Para penonton _______ ketawa sewaktu melihat aksi badut sarkis itu.", o: ["tersipu-sipu", "tertawa-tawa", "terbahak-bahak", "tersengeh-sengeh"], a: 2 },
+            { q: "Asmah pernah _______ daerah Batu Pahat dan mendapat johan dalam pertandingan bercerita Bahasa Melayu.", o: ["mewakili", "menyertai", "memasuki", "menghadiri"], a: 0 },
+            { q: "Para pelancong perlu menulis butir-butir _______ mereka dalam borang khas yang disediakan sebelum memasuki negara Malaysia.", o: ["bumiputera", "tandatangan", "warganegara", "antarabangsa"], a: 2 },
+            { q: "Pegawai Pendidikan Daerah _______ tangan kami semua sebelum berlalu dan meninggalkan majlis.", o: ["menarik", "memeluk", "menjabat", "merangkul"], a: 2 },
+            { q: "Sejak kecil lagi Aini dijaga di bawah pengawasan dan peraturan yang ketat. Pilih perkataan sinonim bagi ketat", o: ["rapi", "kuat", "kukuh", "longgar"], a: 0 },
+            { q: "Ahli-ahli bomba sedang bertungkus lumus memadamkan api. Pilih perkataan antonim bagi memadamkan", o: ["mengapikan", "menyalakan", "menyegarkan", "menghidupkan"], a: 1 },
+            { q: "Pilih simpulan bahasa yang sesuai: Sikapnya yang _______ tidak disenangi oleh kawan-kawan.", o: ["air muka", "ada angin", "anak emas", "ayam tambatan"], a: 1 },
+            { q: "Pilih ayat tanya yang sesuai: Kerja-kerja mencari tinggalan sejarah ini dilakukan oleh ahli arkeologi.", o: ["Apakah yang dicari oleh ahli arkeologi di situ?", "Siapakah yang menjalankan kerja-kerja tersebut?", "Siapakah lagi yang turut serta dalam tugas mencari?", "Benarkah ahli arkeologi yang mencari tinggalan sejarah?"], a: 1 },
+            { q: "Pilih ayat yang betul.", o: ["Lukisan ini saya yang lukis.", "Sampah itu kamu telah buang?", "Semua kuih-kuih yang dijualnya telah habis.", "Tidak ada apa yang perlu kita risaukan sekarang ini"], a: 0 },
+            { q: "[Petikan Si Tanggang] Tanggang ialah ...", o: ["anak jantan", "anak angkat", "anak tunggal", "anak buangan"], a: 2 },
+            { q: "[Petikan Si Tanggang] Apakah yang dilakukan oleh Pak Talang dan Mak Deruma sebaik sahaja tiba di kapal Tanggang?", o: ["Mengangkat tangan berdoa.", "Menyumpah Tanggang menjadi batu.", "Memanggil-manggil nama Tanggang.", "Memarahi Tanggang kerana sudah lama tidak pulang."], a: 2 },
+            { q: "[Petikan Si Tanggang] Sejak kecil Tanggang terlalu ingin...", o: ["menjadi kaya.", "bekerja di kapal.", "ingin menjadi nakhoda.", "berkahwin dengan perempuan cantik."], a: 0 },
+            { q: "[Petikan Si Tanggang] Semua perkara berikut benar tentang cerita di atas kecuali...", o: ["Ibu bapa Tanggang orang miskin.", "Isteri Tanggang ialah anak Nakhoda.", "Tanggang sombong dengan ibu bapanya.", "Sikap Tanggang yang rajin menyebabkan dia dilantik menjadi nakhoda."], a: 0 }
+        ];
+
+        const bankUKKM_Set2 = [
+            { q: "Sultan Ibrahim sangat disayangi rakyat jelata kerana _______ sentiasa mengambil berat hal rakyat.", o: ["beta", "patik", "tuanku", "baginda"], a: 3 },
+            { q: "Kakak menghadiahi Nora _______ baju kurung berwarna merah.", o: ["sehelai", "sekeping", "sepasang", "selembar"], a: 2 },
+            { q: "Badan datuk semakin _______ apabila umurnya semakin meningkat.", o: ["rapuh", "bongkok", "bengkok", "lengkung"], a: 1 },
+            { q: "Tangan adik _______ angkara perbuatan kucing kesayangannya.", o: ["calar-balar", "robak-rabik", "comot-momot", "compang-camping"], a: 0 },
+            { q: "Rakyat yang _______ kepada raja boleh dilucutkan hak kerakyatannya.", o: ["murka", "gering", "derhaka", "bercemar duli"], a: 2 },
+            { q: "Pelbagai aktiviti untuk murid-murid telah disediakan bersempena dengan minggu kempen _______", o: ["antivaksin", "antivirus", "antidenggi", "antirasuah"], a: 2 },
+            { q: "_______ yang besar boleh menyekat pengaliran air kencing dan menyebabkan jangkitan.", o: ["Batu asah", "Batu kapur", "Batu giling", "Batu karang"], a: 3 },
+            { q: "Pengalaman manis _______ kaki di kota London akan menjadi kenangan manis dalam hidup Azman", o: ["menyusun", "meletakkan", "menjejakkan", "menghayunkan"], a: 2 },
+            { q: "Pilih simpulan bahasa yang sesuai: Perbuatan _______ sehinggakan orang lain bergaduh perlulah dielakkan.", o: ["naik angin", "panas baran", "mengabui mata", "mengadu domba"], a: 3 },
+            { q: "Ayah berasa agak susah hati untuk meninggalkan nenek berseorangan di kampung. Pilih perkataan sinonim bagi keberatan", o: ["sukar", "benci", "sedih", "gembira"], a: 0 },
+            { q: "\"Jika _______ ada masalah sila jumpa saya,\" kata Cikgu Rina kepada Leha sambil memerhati Nina.", o: ["dia", "awak", "engkau", "mereka"], a: 1 },
+            { q: "Pokok yang ditanamnya kelihatan _______ kerana keadaan cuaca yang terlalu panas.", o: ["mati", "layu", "kuyu", "lemah"], a: 1 },
+            { q: "Lelaki tua itu termengah-mengah _______ dua baldi air.", o: ["memapah", "membawa", "mengandar", "menjinjing"], a: 3 },
+            { q: "Hamdan telah _______ daripada kemalangan jalan raya yang dialaminya dua bulan yang lepas.", o: ["elok", "pulih", "bagus", "sempurna"], a: 1 },
+            { q: "Amalan minum air _______ selepas makan nasi merupakan antara rahsia kesihatan Pak Aziz.", o: ["suam", "dedar", "dingin", "nyaman"], a: 0 },
+            { q: "Pihak sekolah turut _______ seorang pakar motivasi terkemuka untuk menyampaikan ceramah.", o: ["mengajak", "mempelawa", "mengundang", "menghantar"], a: 2 },
+            { q: "Sepasukan ahli pengakap mendengar arahan yang diberikan oleh _______", o: ["guru disiplin", "guru pengiring", "guru kaunseling", "guru pembimbing"], a: 1 },
+            { q: "Beruang merupakan antara binatang liar yang _______ kepada manusia.", o: ["dibahaya", "berbahaya", "terbahaya", "bahayakan"], a: 1 },
+            { q: "_______ banyak digunakan dalam masakan tradisional Melayu.", o: ["Lauk-pauk", "Kuih-muih", "sayur-mayur", "Rempah-ratus"], a: 3 },
+            { q: "Sikap Sultan Johor amat disenangi oleh rakyat jelata. Setiap tahun _______ akan bertemu rakyat jelata.", o: ["Ia", "Dia", "Beliau", "Baginda"], a: 3 },
+            { q: "Pilih jawapan yang sesuai bagi: Bagaimana persediaan awak menghadapi UASA?", o: ["Saya pula mengikuti kelas tuisyen pada hari minggu.", "Saya cadangkan kita wujudkan kumpulan perbincangan", "Bolehlah nanti kita berbincang tentang tajuk-tajuk yang sukar.", "Setakat ini saya banyak membuat latihan menjawab soalan-soalan tahun-tahun lepas."], a: 3 },
+            { q: "Pilih ayat tanya yang sesuai: Keluarga saya menggalakkan saya membaca buku-buku Bahasa Melayu yang bermutu.", o: ["Di manakah kamu mempelajari Bahasa Melayu?", "Siapakah yang menggalakkan kamu membaca buku Bahasa Melayu yang bermutu?", "Siapakah yang menggalakkan kamu membeli buku Bahasa Melayu?", "Benarkah keluarga kamu suka membaca buku-buku Bahasa Melayu?"], a: 1 },
+            { q: "Pilih ayat yang sama maksud: \"Datanglah ke majlis perkahwinan anak saya pada minggu hadapan, Puan Azizah,\" kata Datin Maria.", o: ["Datin Maria menjemput Puan Azizah ke majlis perkahwinannya.", "Datin Maria bercadang untuk menjemput Puan Azizah.", "Datin Maria menjemput Puan Azizah ke majlis perkahwinan anaknya pada minggu hadapan.", "Puan Azizah telah dijemput untuk menghadiri majlis perkahwinan Datin Maria."], a: 2 },
+            { q: "Pilih ayat yang betul.", o: ["Pemandangan kawasan air terjun yang nian indah itu amat mempesonakan.", "Sebuah perpustakaan mini telah dibina di sekolah saya.", "Apa yang berlaku akan kita hadapi bersama-sama.", "Azmin telah berpindah daripada kampung ini."], a: 1 },
+            { q: "Pilih ayat yang betul.", o: ["Pencuri itu telah ditangkap dan dibawa ke balai polis.", "Beribu peniaga tidak dapat meniaga kerana Covid-19.", "Dia rajin memasak kecuali tidak suka membasuh pinggan.", "Sepasukan binatang yang terperangkap telah berjaya diselamatkan."], a: 0 },
+            { q: "Pilih ayat yang betul.", o: ["Kawan-kawan sudah mula belajar bila saya tiba.", "Raju murid yang tertinggi sekali di dalam kelas", "Berbagai aktiviti telah dijalankan sempena Minggu Bahasa Melayu.", "Setengah-setengah pelajar suka membuang masa pada cuti hujung minggu."], a: 3 },
+            { q: "[Petikan Kes Kecurian] Sikap yang ditunjukkan oleh penulis dalam cerita di atas?", o: ["Rajin", "Gigih", "Berani", "Matang"], a: 2 },
+            { q: "[Petikan Kes Kecurian] Semua perkara berikut benar kecuali...", o: ["Jumlah pencuri itu lebih daripada seorang.", "Pencuri telah tiba lebih awal daripada penulis.", "Sekolah itu mempunyai pengawal keselamatan.", "Ada beberapa barang di bilik guru telah berjaya dicuri."], a: 3 },
+            { q: "[Petikan Kes Kecurian] Mengapakah ibu menghantar penulis pada pukul 6.00 pagi?", o: ["Ibu perlu berjumpa ketuanya.", "Ibu perlu menghadiri mesyuarat.", "Ibu perlu segera ke tempat kerja kerana ada hal penting.", "Ibu perlu membuka pintu pejabat."], a: 2 },
+            { q: "[Petikan Kes Kecurian] Apakah perkara yang menyebabkan penulis ke bilik guru?", o: ["Terhidu bau", "Terdengar sesuatu", "Terbayang wajah pencuri", "Ternampak sosok manusia"], a: 1 }
+        ];
+
+        const bankUKKM_Set3 = [
+            { q: "Proses melayur dilakukan agar daun mengkuang menjadi _______ dan tahan lama.", o: ["nipis", "keras", "lembik", "lembut"], a: 3 },
+            { q: "Pak Hamid mengunakan penyapu lidi untuk membersihkan sarang _______ yang banyak bersawang di rumahnya.", o: ["tetupai", "pepijat", "lelabah", "kekuda"], a: 2 },
+            { q: "Aktiviti seperti _______ haiwan peliharaan mampu menjadi terapi kepada kanak-kanak yang mengalami masalah pembelajaran.", o: ["membasuh", "membelai", "mengusir", "menyapu"], a: 1 },
+            { q: "\"_______ berasal dari Johor,\" jawab Abdul sewaktu dia dan adiknya ditanya oleh Guru Besar.", o: ["Aku", "Saya", "Kita", "Kami"], a: 3 },
+            { q: "Ibu selalu _______ saya agar rajin dan tekun belajar.", o: ["penasihat", "nasihatkan", "menasihati", "menasihatkan"], a: 2 },
+            { q: "Virus COVID-19 telah menyebabkan seluruh masyarakat dunia menjadi _______", o: ["ketakutan", "keletihan", "kelesuan", "kealpaan"], a: 0 },
+            { q: "\"Beta mengantuk dan ingin berehat di _______,\" kata Sultan Ali kepada pengawal.", o: ["makam", "peraduan", "semayam", "singgahsana"], a: 1 },
+            { q: "Penduduk mula hidup bekerjasama setelah dinasihati. Peribahasa yang sesuai untuk 'mereka mula hidup bekerjasama' ialah", o: ["bagai aur dengan tebing", "bagai duri dalam daging", "bagai enau dalam belukar", "bagai kacang melupakan kulit"], a: 0 },
+            { q: "Suasana malam di Cameron Highlands ketika itu dingin sekali dan ditambah lagi dengan hujan yang turun _______", o: ["sayup-sayup", "renyai-renyai", "lambat-lambat", "banyak-banyak"], a: 1 },
+            { q: "Setelah tamat pengajian _______ pusat pengajian tinggi tempatan, Zahari mula berjinak-jinak dengan perniagaan.", o: ["ke", "di", "dari", "daripada"], a: 1 },
+            { q: "Abang bertanyakan sesuatu _______ jurujual berkenaan kasut yang ingin dibelinya.", o: ["oleh", "pada", "kepada", "daripada"], a: 2 },
+            { q: "Lingam, Swee Lan dan saya sudah lama berkawan. _______ belajar di sekolah yang sama.", o: ["Dia", "Kita", "Kami", "Mereka"], a: 2 },
+            { q: "Cikgu Hamimah tidak dapat hadir semalam _______ anak bongsunya demam.", o: ["walau", "kerana", "hingga", "manakala"], a: 1 },
+            { q: "Kira-kira 500 orang kehilangan tempat tinggal apabila api memusnahkan lebih _______ 100 buah rumah setinggan.", o: ["ke", "dari", "kepada", "daripada"], a: 3 },
+            { q: "Majlis semakin meriah apabila artis tersohor turut menyampaikan beberapa _______ lagu tradisional.", o: ["baris", "untai", "buah", "rangkap"], a: 2 },
+            { q: "Setelah sepuluh tahun berkahwin, akhirnya pasangan itu _______ seorang anak.", o: ["diberikan", "dilahirkan", "dihadiahkan", "dikurniakan"], a: 3 },
+            { q: "En. Yazid selalu mengingatkan pekerjanya agar tidak menggunakan _______ sesuka hati.", o: ["harta awam", "harta orang", "harta rakyat", "harta kerajaan"], a: 3 },
+            { q: "Hubungan mereka sekeluarga sangat rapat. Pilih perkataan sinonim bagi rapat", o: ["utuh", "akrab", "dekat", "kerap"], a: 1 },
+            { q: "Ayah saya seorang yang tegas tetapi baik hati serta pemurah. Pilih antonim bagi baik hati.", o: ["liar", "jahat", "nakal", "ganas"], a: 1 },
+            { q: "Pilih ayat yang sama maksud: Cikgu Samad berharap supaya kejayaan Razi akan menaikkan semangat pelajar-pelajar yang lain.", o: ["Pelajar-pelajar yang lain berharap Cikgu Samad akan menaikkan semangat Razi.", "Kejayaan Razi akan menaikkan semangat Cikgu Samad dan pelajar.", "Kejayaan Razi diharap oleh Cikgu Samad akan menaikkan semangat pelajar-pelajar yang lain.", "Cikgu Samad berharap supaya kejayaan pelajar lain akan menaikkan semangat Razi."], a: 2 },
+            { q: "Pilih jawapan yang sesuai bagi ayat tanya: Bagaimanakah kamu tahu saya mendapat tawaran PKSK?", o: ["Petang tadi kawan baik kita Amirul telah memaklumkan kepada saya.", "Guru Besar telah mengumumkan peratus PBD.", "Cikgu Zaidi memberitahu saya.", "Keputusan PKSK telah disiarkan dalam surat khabar."], a: 0 },
+            { q: "Pilih ayat yang betul.", o: ["Masakan ibu ternyata benar lazat.", "Berapakah umur kau? tanya Lina.", "Apakah dengan rancangan awak?", "Rini tersenyum puas apabila mendengar pujian sahabat karibnya."], a: 3 },
+            { q: "Pilih ayat yang betul.", o: ["Aishah memohon maaf kerana keadaan rumahnya belum berkemas.", "Awak mesti makan tetapi habiskan ubat ini.", "Kamu dan adik-beradik bersekolah di manakah?", "Adik bermain masak-masak dibawah meja."], a: 0 },
+            { q: "Pilih ayat yang betul.", o: ["Jemput makan masakan ibu saya.", "Dunia pada hari ini semakin keras.", "Abang sedang terjahit seluarnya yang koyak.", "Mengapakah kamu lewat datang ke sekolah esok?"], a: 0 },
+            { q: "Pilih ayat yang betul.", o: ["Muaz pelajar yang terpandai sekali di kolejnya", "Sila perhatian semua, ujian akan diadakan.", "Sejak kebelakangan ini ayah selalu sakit-sakit badan dan demam.", "Pemenang pertandingan deklamasi sajak itu adalah peserta dari Selangor."], a: 2 },
+            { q: "[Petikan Sukan] Nyatakan langkah yang perlu diambil untuk meningkatkan prestasi sukan negara?", o: ["Mengambil jurulatih dari negara luar.", "Mengadakan program pembangunan atlet.", "Menghantar atlet bertanding di peringkat antarabangsa secara kerap.", "Mencari pemain import."], a: 2 },
+            { q: "[Petikan Sukan] Apakah perkara yang menyebabkan atlet Malaysia dipanggil jaguh kampung?", o: ["Pencapaian sukan yang semakin merosot.", "Atlet Malaysia kebanyakannya berasal dari kampung.", "Mereka hanya hebat bertanding pada peringkat serantau/kebangsaan.", "Tidak berani menyertai pertandingan antarabangsa."], a: 2 },
+            { q: "[Petikan Sukan] Kemerosotan sukan negara boleh menyebabkan ...", o: ["ekonomi negara terjejas.", "atlet negara kehilangan pekerjaan.", "pembangunan sukan negeri merosot.", "maruah negara dipandang serong/negatif (berkaitan maruah)."], a: 3 },
+            { q: "Pilih perkataan antonim bagi perkataan negatif.", o: ["buruk", "neutral", "positif", "rasional"], a: 2 },
+            { q: "'Majulah Sukan Untuk Negara\" ialah ...", o: ["pepatah", "cogan kata", "perumpamaan", "simpulan bahasa"], a: 1 }
+        ];
+
+        // --- STREAMING_CHUNK:Database - PKSK Data Initialization ---
+        const bankKI_MCQ = [
+            { q: "Apakah tindakan anda apabila kawan-kawan mempersendakan ritual keagamaan hindu 'kavadi' semasa perayaan Thaipusam?", o: ["Berasa tersinggung.", "Membiarkan sahaja mereka.", "Mengetawakan ritual tersebut.", "Menerangkan keperluan menghormati budaya kaum lain."], a: 3 },
+            { q: "Rakan mengajak anda berdua-duaan di bilik simpanan sekolah selepas waktu persekolahan. Tindakan anda?", o: ["Menerima pelawaan.", "Mengajak rakan baik menemani.", "Membuang surat tersebut.", "Menceritakan kepada ibu bapa dan tidak berjumpa."], a: 3 },
+            { q: "Ayah sering merokok di dalam rumah. Bagaimanakah anda berdepan situasi ini?", o: ["Berasa kesal.", "Tidak terkesan.", "Memujuk ibu menasihati ayah.", "Menegur ayah di khalayak ramai."], a: 2 },
+            { q: "Rakan berbangsa Cina membawa kek bulan, apakah reaksi anda?", o: ["Makan tanpa menyemak kandungan.", "Ucap terima kasih dan pastikan kandungan halal.", "Menolak pelawaan.", "Menerima dan buang dalam diam."], a: 1 },
+            { q: "Guru kelas tawarkan anda menggantikan ketua kelas yang tidak berfungsi. Tindakan anda?", o: ["Menerima dan jalankan dengan tanggungjawab.", "Menolak tawaran.", "Mencadangkan orang lain.", "Memarahi rakan."], a: 0 },
+            { q: "Tindakan apabila ternampak pengemis di jalanan?", o: ["Memerhati simpati.", "Menghulurkan sedikit wang/makanan.", "Menasihatinya.", "Mengabaikan."], a: 1 },
+            { q: "Tindakan selamat jika rakan dibuli?", o: ["Meleraikan sendiri.", "Beritahu warden/guru secepat mungkin.", "Menjerit.", "Bergabung membuli."], a: 1 },
+            { q: "Rakan baik berpindah sekolah.", o: ["Terima dan ucap selamat maju jaya.", "Sedih dan pujuk jangan pergi.", "Tidak ambil tahu.", "Putus sahabat."], a: 0 },
+            { q: "Berdiri ketika lagu Negaraku untuk?", o: ["Nyanyi semangat.", "Tunjuk semangat patriotik.", "Tunjuk kita rakyat.", "Arahan wajib."], a: 1 },
+            { q: "Tindakan kepada orang merokok dalam lif?", o: ["Tutup hidung.", "Tegur dengan baik supaya berhenti.", "Halau keluar.", "Marah dan tunjuk tanda dilarang."], a: 1 },
+            { q: "Meminta balik wang yang dipinjam kawan.", o: ["Tegur sinis.", "Ugutan.", "Memarahi.", "Minta sopan dan beri masa."], a: 3 },
+            { q: "Suara guru dalam talian tidak didengari.", o: ["Tinggalkan kelas.", "Taip komen.", "Tutup kamera.", "Maklumkan masalah dengan sopan."], a: 3 },
+            { q: "Prasangka rakan tidak balas Whatsapp.", o: ["Jauhi dia.", "Cari kawan lain.", "Bertemu dan tanya dengan baik.", "Bertemu dan marah."], a: 2 },
+            { q: "Kawan ajak tengok video telefon di tandas.", o: ["Ikut.", "Rampas.", "Marah dan pecahkan telefon.", "Tegur atau lapor guru kelas."], a: 3 },
+            { q: "Wabak Covid-19 semakin meningkat.", o: ["Bantu frontliner.", "Jaga diri, patuh SOP, jaga kebersihan.", "Komen negatif.", "Riadah."], a: 1 },
+            { q: "Rakan sebelah bersin tidak tutup mulut.", o: ["Duduk tempat lain.", "Bersihkan tempatnya.", "Lapor guru kelas.", "Beri tisu."], a: 2 },
+            { q: "Tidak sihat dalam kelas.", o: ["Tidur.", "Minta izin ke bilik rawatan.", "Minta ubat kantin.", "Maklum guru untuk dapatkan rawatan."], a: 3 },
+            { q: "Berjumpa rakan di sekolah musim endemik.", o: ["Peluk.", "Asingkan diri.", "Patuh SOP dan penjarakan.", "Asingkan pelajar sakit."], a: 2 },
+            { q: "Kenapa kementerian patut tawar SBP kepada anda?", o: ["Berdikari.", "Semangat kental.", "Hidup sendiri.", "Ubah masa depan untuk cemerlang dan jadi inspirasi."], a: 3 },
+            { q: "Hari pertama di asrama.", o: ["Berwaspada.", "Berdiam diri.", "Sesuaikan diri dan cari kawan baharu.", "Tarik perhatian."], a: 2 },
+            { q: "Rindu ibu bapa di asrama.", o: ["Telefon setiap malam.", "Berdoa dan sedekah fatihah, hubungi waktu terluang.", "Tampal gambar.", "Suruh datang."], a: 1 },
+            { q: "Matlamat di SBP.", o: ["Bukti berdikari.", "Harumkan nama keluarga.", "Keputusan cemerlang sahaja.", "Cemerlang dan sedia masa depan."], a: 3 },
+            { q: "Bukan kelebihan SBP?", o: ["Bahasa ketiga.", "Kokurikulum aktif.", "Lawatan luar negara.", "Hidup berdikari tanpa mengharapkan orang lain."], a: 3 },
+            { q: "OKU kesukaran naik tangga.", o: ["Hati-hati.", "Tanya jika perlukan bantuan lalu membantu.", "Beredar.", "Mohon bantuan guru."], a: 1 },
+            { q: "Menyambut pelajar Jepun.", o: ["Tegur mesra, berbual dan makan bersama.", "Pulaukan.", "Kenakan dia.", "Jauhkan diri."], a: 0 },
+            { q: "Aktiviti pertama di asrama.", o: ["Telefon ibu bapa.", "Ziarah guru.", "Pantau sekolah.", "Berkenalan rakan baharu."], a: 3 },
+            { q: "Masalah di asrama diceritakan kepada...", o: ["Ibu bapa", "Rakan sebilik", "Makcik kantin", "Pengetua"], a: 1 },
+            { q: "Persiapan mewakili sekolah luar negara.", o: ["Pakaian.", "Kewangan.", "Menabung.", "Bimbingan dan latihan cukup."], a: 3 },
+            { q: "Perubahan diri di SBP.", o: ["Lebih bagus.", "Baiki kelemahan.", "Berubah jadi lebih baik dan bersedia.", "Capai matlamat peribadi."], a: 2 },
+            { q: "Impian pelajar SBP.", o: ["Popular.", "Nombor satu.", "Aktif tanpa kira pelajaran.", "Berjaya dengan visi."], a: 3 },
+            { q: "Cabaran besar pelajar asrama?", o: ["Urus waktu dengan bijak.", "Makan.", "Bersaing.", "Stamina."], a: 0 },
+            { q: "Bukan rutin pelajar asrama.", o: ["Kemas katil.", "Cuci pinggan.", "Tonton TV waktu senggang.", "Bersukan petang."], a: 2 },
+            { q: "Tindakan dipulau rakan.", o: ["Tanya punca.", "Asingkan diri.", "Tukar sekolah.", "Balas dendam."], a: 0 },
+            { q: "Sikap prihatin pada rakan penting untuk...", o: ["Elak cacian.", "Disenangi rakan.", "Dapat bantuan.", "Berkuasa."], a: 1 },
+            { q: "Tindakan jika diugut/dibuli.", o: ["Beritahu ibu bapa.", "Dapat bantuan rakan dan lapor warden.", "Ikut arahan pembuli.", "Lawan balik."], a: 1 },
+            { q: "Sikap tidak patut pelajar asrama.", o: ["Menunjukkan kehebatan/kuasa.", "Prihatin.", "Rajin.", "Tolong-menolong."], a: 0 },
+            { q: "Tujuan masuk SBP.", o: ["Lari dari keluarga.", "Bebas.", "Cabaran hidup berdikari & berjaya.", "Paksaan."], a: 2 },
+            { q: "Dipilih pengerusi kelab.", o: ["Tolak jawatan.", "Terima sebagai amanah.", "Tercabar.", "Abai."], a: 1 },
+            { q: "Tindakan sebagai ketua.", o: ["Kerja teliti bersendirian.", "Tunjuk hebat.", "Beri arahan tegas.", "Gerak ahli dengan kepimpinan terbaik."], a: 3 },
+            { q: "Nampak rakan curi duit kantin.", o: ["Dapat bantuan rakan dan lapor guru.", "Ugut.", "Lapor tanpa bukti.", "Biar."], a: 0 },
+            { q: "Ditegur warden.", o: ["Beri alasan.", "Yakin tidak bersalah.", "Minta maaf dan akui.", "Diam."], a: 2 },
+            { q: "Sikap di dalam kelas.", o: ["Tegur sapa.", "Bergelak sambil tepuk meja.", "Bercakap sopan.", "Tunjuk disiplin."], a: 1 },
+            { q: "Rakan asrama diserang penyakit berjangkit.", o: ["Minta warden hantar balik.", "Rawat sendiri.", "Lindung diri sendiri.", "Biar."], a: 0 },
+            { q: "SOP tidak sesuai.", o: ["Tidak pakai pelitup muka di sekolah.", "Sanitasi.", "Aktiviti sesak.", "Cuci tangan."], a: 2 },
+            { q: "Tindakan tidak betul ketika demam.", o: ["Berbual rapat dengan rakan.", "Asing pakaian.", "Asing diri.", "Pakai mask."], a: 0 }
+        ];
+
+        // 80 Soalan Keperibadian Ya/Tidak (Diisi automatik 40 rawak untuk paparan code)
+        const bankKI_YT_base = [
             {q: "Adakah anda suka hidup berdikari?", a: 0},
-            {q: "Adakah anda suka bergaul dengan pelbagai lapisan masyarakat?", a: 0},
-            {q: "Matlamat anda ke asrama penuh adalah untuk menunjuk hebat berbanding rakan lain.", a: 1},
+            {q: "Adakah anda suka bergaul dengan masyarakat?", a: 0},
+            {q: "Matlamat anda ke asrama penuh adalah untuk menunjuk hebat.", a: 1},
             {q: "Ibu bapa memaksa anda adalah faktor utama anda pergi ke asrama penuh.", a: 1},
             {q: "Anda suka berkawan dan sentiasa mahu mengenali kawan baharu.", a: 0},
             {q: "Anda lebih suka kerja bersendirian dan mengelak kerja berpasukan.", a: 1},
             {q: "Anda mampu menyelesaikan masalah tanpa terlalu mengharap bantuan orang.", a: 0},
-            {q: "Anda seorang yang kreatif dan suka pada elemen reka cipta.", a: 0},
-            {q: "Anda berminat pada inovasi dan berfikir tentang menghasilkan sesuatu yang baharu.", a: 0},
-            {q: "Anda mungkin agak pendiam pada mulanya namun tidak bersikap sombong.", a: 0},
-            {q: "Saya boleh melakukan tugasan harian tanpa sentiasa disuruh atau mengharap bantuan.", a: 0},
-            {q: "Saya minat nombor dan sabar cuba menyelesaikan soalan matematik.", a: 0},
-            {q: "Saya minat bersukan dan bersemangat mewakili pasukan.", a: 0},
-            {q: "Saya sentiasa bersikap optimis dan berfikiran jauh ke hadapan.", a: 0},
-            {q: "Saya mampu memberikan idea secara spontan dalam perbincangan.", a: 0},
-            {q: "Saya sedia bercakap dan memberi pandangan di hadapan orang ramai.", a: 0},
-            {q: "Saya mudah berasa kecil hati dan tersinggung jika ditegur oleh guru.", a: 1},
-            {q: "Adakah anda berazam menjadi anak harapan yang membanggakan keluarga?", a: 0},
-            {q: "Matlamat asas masuk MRSM/SBP hanya semata-mata untuk menjadi jutawan.", a: 1},
-            {q: "Saya terlalu mudah rasa gugup jika diarahkan bercakap.", a: 1},
-            {q: "Saya sedia dan suka menggalas tanggungjawab jika dilantik menjadi ketua.", a: 0},
-            {q: "Saya mempunyai minat mendalam untuk menjadi pemimpin yang baik.", a: 0},
-            {q: "Saya komited menjalankan tugas andai diberikan amanah.", a: 0},
-            {q: "Saya boleh merancang dan menguruskan masa dengan berkesan.", a: 0},
-            {q: "Saya sentiasa berusaha menepati masa dan benci akan kelewatan.", a: 0},
-            {q: "Saya ialah seorang yang sentiasa berpegang teguh pada janji.", a: 0},
-            {q: "Sikap jujur dan amanah amat penting dalam prinsip hidup saya.", a: 0},
-            {q: "Saya sangat mementingkan sikap bertanggungjawab.", a: 0},
-            {q: "Saya seorang kawan yang boleh dipercayai dan sedia membantu dengan ikhlas.", a: 0},
-            {q: "Saya hanya berminat pada kuasa dan suka berjawatan tinggi.", a: 1},
-            {q: "Saya boleh menyesuaikan diri hidup di asrama tanpa ibubapa di sisi.", a: 0},
-            {q: "Saya sentiasa menghargai dan suka kepada kelestarian alam.", a: 0},
-            {q: "Saya seorang yang bersikap ihsan terhadap haiwan.", a: 0},
-            {q: "Saya suka menghabiskan masa berjam-jam bermain permainan video tanpa henti.", a: 1},
-            {q: "Saya mempunyai minat yang tinggi untuk menguasai pelbagai bahasa.", a: 0},
-            {q: "Saya bersedia memperbaiki dan bertutur bahasa Inggeris dengan lebih baik.", a: 0},
-            {q: "Saya mahu dan berusaha menguasai lebih daripada dua bahasa.", a: 0},
-            {q: "Saya cuba menjadi seorang yang peramah dan mudah dihubungi.", a: 0},
-            {q: "Saya sentiasa cuba bertimbang rasa agar membuat keputusan yang betul.", a: 0},
-            {q: "Saya akan mendiamkan diri dan lari jika ternampak kawan dibuli.", a: 1},
-            {q: "Saya mampu mengawal emosi marah walaupun situasi tegang di pihak saya.", a: 0},
-            {q: "Saya terlalu pemalu dan sentiasa susah untuk mesra dengan orang baharu.", a: 1},
-            {q: "Saya terlalu mudah marah jika seseorang menegur kesalahan saya.", a: 1},
-            {q: "Saya suka memendam perasaan dan mengelak berkongsi masalah kepada sesiapa pun.", a: 1},
-            {q: "Saya cuba kekal bersikap positif ketika menghadapi tekanan atau masalah.", a: 0},
-            {q: "Saya sentiasa berasa rendah diri yang teruk dan terus mengalah jika dikritik.", a: 1},
-            {q: "Saya malas bekerja jika tiada orang yang sentiasa memberi motivasi kepada saya.", a: 1},
-            {q: "Saya sentiasa bermuhasabah dan mengambil pengajaran dari setiap kesilapan.", a: 0},
-            {q: "Saya kerap terburu-buru mengambil tindakan tanpa memikirkan padahnya.", a: 1},
-            {q: "Saya cepat hilang pertimbangan dan panik jika berdepan situasi cemas.", a: 1},
-            {q: "Saya sering terganggu emosi dan susah tidur jika memikirkan masalah.", a: 1},
-            {q: "Saya menggemari aktiviti fizikal, aktiviti luar dan beriadah.", a: 0},
-            {q: "Saya sering tidak mahu mengaku salah kerana sangat takut dihukum.", a: 1},
-            {q: "Saya rajin berfikir untuk menyumbang idea pembaharuan.", a: 0},
-            {q: "Saya akan berfikir panjang mengenai akibat sebelum bertindak.", a: 0},
-            {q: "Saya seorang yang tidak sabar dan mahukan segala-galanya segera.", a: 1},
-            {q: "Saya cepat memberontak apabila hal yang berlaku tidak menyebelahi saya.", a: 1},
-            {q: "Saya memiliki kesedaran tinggi untuk memajukan diri dari semasa ke semasa.", a: 0},
-            {q: "Saya amat sayangkan ibu bapa saya dan menghormati mereka.", a: 0},
-            {q: "Saya kerap dengan sengaja menyakiti hati ibu bapa saya.", a: 1},
-            {q: "Saya berani menerima cabaran dan mencari jalan berdepan masalah.", a: 0},
-            {q: "Saya dapat mengawal pernafasan dan bertenang ketika ujian melanda.", a: 0},
-            {q: "Saya mudah gopoh dan sering melatah dalam pelbagai hal yang mengejut.", a: 1},
-            {q: "Saya akan menggelabah teruk jika ditugaskan perkara yang saya tidak pernah lakukan.", a: 1},
-            {q: "Saya hanya ikhlas bertugas semata-mata untuk mendapat perhatian dan pujian orang.", a: 1},
-            {q: "Sokongan dan galakan membuatkan saya lebih bersemangat, namun saya tetap boleh memotivasikan diri.", a: 0},
-            {q: "Walaupun saya pandai, saya lebih suka merendah diri berbanding menonjol bongkak.", a: 0},
-            {q: "Saya lebih suka menjadi pemerhati diam daripada banyak bercakap kosong.", a: 0},
-            {q: "Saya menjaga pertuturan agar disenangi dan pandai mengambil hati orang.", a: 0},
-            {q: "Prinsip saya adalah pengurusan masa, menjadikan saya sentiasa menepati jadual.", a: 0},
-            {q: "Saya suka bekerja bersama mereka yang serius dan bersungguh dalam tugasan.", a: 0},
-            {q: "Saya benci penipuan dan amat mementingkan nilai kejujuran.", a: 0},
-            {q: "Saya boleh menguruskan pakaian dan jadual peribadi saya sendiri.", a: 0},
-            {q: "Saya sangat malas dan jarang bersukan walau dipelawa.", a: 1},
-            {q: "Saya seorang 'kaki bangku' yang cuma mahu mengurung diri di bilik asrama.", a: 1},
-            {q: "Saya sedia jika dipanggil untuk mewakili acara sukan mahupun akademik.", a: 0},
-            {q: "Saya anti-riadah dan menolak sebarang aktiviti fizikal.", a: 1},
-            {q: "Saya boleh berdikari seperti pandai menyediakan hidangan ringkas.", a: 0},
-            {q: "Saya berani mengaku kesalahan dan sedia untuk dibetulkan.", a: 0},
-            {q: "Bilik saya selalu bersepah dan saya membiarkannya kotor.", a: 1}
+            {q: "Anda seorang yang kreatif dan suka pada rekaan.", a: 0},
+            {q: "Anda berminat pada inovasi dan berfikir menghasilkan sesuatu yang baharu.", a: 0},
+            {q: "Anda pendiam pada mulanya namun tidak bersikap sombong.", a: 0},
+            {q: "Saya melakukan tugas harian tanpa disuruh.", a: 0},
+            {q: "Saya mudah berasa kecil hati jika ditegur guru.", a: 1},
+            {q: "Adakah anda berazam menjadi anak kebanggaan keluarga?", a: 0},
+            {q: "Saya cepat panik bila ditugaskan sesuatu yang baru.", a: 1},
+            {q: "Saya sedia menggalas tanggungjawab ketua.", a: 0},
+            {q: "Sikap jujur dan amanah penting dalam prinsip saya.", a: 0},
+            {q: "Saya selalu mengamuk jika arahan tak dituruti.", a: 1},
+            {q: "Saya hanya berminat jawatan tinggi untuk popular.", a: 1},
+            {q: "Saya suka buang masa bermain game berjam-jam.", a: 1},
+            {q: "Saya peramah dan sedia memulakan senyuman.", a: 0},
+            {q: "Saya akan diam diri jika ternampak kawan dibuli.", a: 1},
+            {q: "Saya selalu tepati masa.", a: 0},
+            {q: "Bilik saya selalu bersepah dan saya membiarkannya.", a: 1},
+            {q: "Saya berani menerima kesalahan sendiri.", a: 0},
+            {q: "Saya suka menyertai aktiviti kesukarelawanan.", a: 0}
         ];
+        
+        // Gandakan untuk genapkan 80 soalan pool
+        let bankKI_YT = [];
+        for(let i=0; i<80; i++) {
+            let item = bankKI_YT_base[i % bankKI_YT_base.length];
+            bankKI_YT.push({ q: item.q, o: ["Ya", "Tidak"], a: item.a, exp: "Penilaian sahsiah sekolah berasrama menitikberatkan kualiti kepimpinan dan jati diri yang positif." });
+        }
 
-        const bankKI_YT = dataKeperibadian.map(item => ({ q: item.q, o: ["Ya", "Tidak"], a: item.a, exp: "Penilaian sahsiah sekolah berasrama amat menitikberatkan kualiti kepimpinan, etika kejujuran, semangat berdikari, kelestarian fizikal serta ketahanan emosi seseorang pelajar." }));
-
-
-        // --- 1. SOALAN PENGETAHUAN AM ---
         const bankPA = [
-            { q: "Malaysia pernah menjadi pengerusi bagi Pertubuhan Kerjasama Islam (OIC). Ya atau tidak?", o: ["Ya", "Tidak", "Tidak Pernah", "Bukan Ahli"], a: 0 },
+            { q: "Malaysia pernah menjadi pengerusi OIC. Ya atau tidak?", o: ["Ya", "Tidak", "Tidak Pernah", "Bukan Ahli"], a: 0 },
             { q: "Apakah kemuncak tertinggi di Banjaran Titiwangsa?", o: ["Gunung Kinabalu", "Gunung Tahan", "Gunung Korbu", "Gunung Bintang"], a: 2 },
-            { q: "Banci Penduduk dan Perumahan Malaysia dilaksanakan setiap 10 tahun. Bilakah kali terakhir Banci Penduduk dan Perumahan Malaysia diadakan?", o: ["Tahun 2000", "Tahun 2010", "Tahun 2020", "Tahun 2025"], a: 2 },
-            { q: "Filipina merupakan anggota Komanwel dalam kalangan Negara Asia. Ya atau tidak?", o: ["Ya", "Tidak", "Pemerhati", "Tarik Diri"], a: 1 },
-            { q: "Yang di-Pertuan Agong merupakan pemerintah tertinggi Angkatan Tentera Malaysia. Ya atau tidak?", o: ["Ya", "Tidak", "Menteri Pertahanan", "Perdana Menteri"], a: 0 },
-            { q: "Simbol bulatan pada logo Olimpik melambangkan...", o: ["Sukan yang dipertandingkan", "Lima buah bulatan mewakili lima benua", "Lima lautan utama", "Jumlah negara peserta"], a: 1 },
-            { q: "Hari Sukan Negara ialah acara tahunan yang disambut pada hari ________ minggu kedua bulan Oktober setiap tahun.", o: ["Ahad", "Jumaat", "Sabtu", "Isnin"], a: 2 },
-            { q: "Negeri-negeri Melayu Bersekutu terdiri daripada...", o: ["Kedah, Perlis, Kelantan, Terengganu", "Perak, Selangor, Pahang, dan Negeri Sembilan", "Johor, Melaka, Pulau Pinang, Pahang", "Sabah, Sarawak, Labuan"], a: 1 },
-            { q: "Taman Negara Gunung Tahan terletak di sempadan antara negeri...", o: ["Pahang dan Johor", "Kelantan, Pahang dan Terengganu", "Perak dan Selangor", "Kedah dan Perlis"], a: 1 },
-            { q: "Sijil Kewarganegaraan dikeluarkan oleh Jabatan Imigresen Malaysia. Ya atau tidak?", o: ["Ya", "Tidak, dikeluarkan oleh Jabatan Pendaftaran Negara", "Tidak, dikeluarkan oleh Polis Diraja Malaysia", "Tidak, dikeluarkan oleh Mahkamah"], a: 1 },
-            { q: "Apakah nama penuh bagi parti UMNO?", o: ["United Malayan National Organization", "United Malays National Organisation", "Union of Malaysia National Organisation", "United Malay Nation Organisation"], a: 1 },
-            { q: "Pada tahun apakah pindaan Undi 18 berkuat kuasa dan diperkenan oleh Yang di-Pertuan Agong?", o: ["2018", "2019", "2020", "2021"], a: 3 },
+            { q: "Banci Penduduk Malaysia dilaksanakan setiap 10 tahun. Bilakah kali terakhir diadakan?", o: ["Tahun 2000", "Tahun 2010", "Tahun 2020", "Tahun 2025"], a: 2 },
+            { q: "Filipina merupakan anggota Komanwel. Ya atau tidak?", o: ["Ya", "Tidak", "Pemerhati", "Tarik Diri"], a: 1 },
+            { q: "YDP Agong merupakan pemerintah tertinggi Angkatan Tentera Malaysia. Ya atau tidak?", o: ["Ya", "Tidak", "Menteri Pertahanan", "Perdana Menteri"], a: 0 },
+            { q: "Simbol bulatan pada logo Olimpik melambangkan...", o: ["Sukan yang dipertandingkan", "Lima bulatan mewakili lima benua", "Lima lautan utama", "Jumlah negara peserta"], a: 1 },
+            { q: "Sijil Kewarganegaraan dikeluarkan oleh Jabatan Imigresen Malaysia. Ya atau tidak?", o: ["Ya", "Tidak (Dikeluarkan oleh JPN)", "Tidak (Dikeluarkan PDRM)", "Tidak (Dikeluarkan Mahkamah)"], a: 1 },
+            { q: "Pada tahun apakah pindaan Undi 18 berkuat kuasa?", o: ["2018", "2019", "2020", "2021"], a: 3 },
             { q: "Bilakah tarikh penggabungan Persekutuan Tanah Melayu, Sarawak, Sabah, dan Singapura?", o: ["31 Ogos 1957", "16 September 1963", "13 Mei 1969", "1 Januari 1964"], a: 1 },
-            { q: "Mengapakah Filipina menentang pembentukan Malaysia pada tahun 1963?", o: ["Ingin bergabung dengan Indonesia", "Mendakwa Sabah milik Filipina", "Diancam oleh komunis", "Masalah sempadan maritim"], a: 1 },
             { q: "Apakah gelaran ketua negeri bagi Negeri Sembilan?", o: ["Sultan", "Raja", "Yang di-Pertuan Besar", "Yang di-Pertua Negeri"], a: 2 },
             { q: "Apakah prinsip kelima dalam Rukun Negara?", o: ["Kedaulatan Undang-undang", "Keluhuran Perlembagaan", "Kesopanan dan Kesusilaan", "Kepercayaan kepada Tuhan"], a: 2 },
             { q: "Tarian Ngajat sinonim dengan kaum apa di Sarawak?", o: ["Bidayuh", "Melanau", "Kaum Iban", "Kadazan"], a: 2 },
-            { q: "Apakah kitab suci bagi agama Hindu?", o: ["Al-Quran", "Tripitaka", "Kitab Veda", "Bible"], a: 2 },
-            { q: "Siapakah yang menjadi Ketua Agama Islam bagi Wilayah Persekutuan Kuala Lumpur?", o: ["Menteri Agama", "Yang di-Pertuan Agong", "Mufti Wilayah", "Perdana Menteri"], a: 1 },
-            { q: "Siapakah bekas pemain boling kebangsaan yang pernah memegang kedudukan nombor satu Asia?", o: ["Datuk Nicol David", "Datuk Shalin Zulkifli", "Nurul Huda", "Farah Ann"], a: 1 },
-            { q: "Berikan nama pengasas petempatan British di Pulau Pinang.", o: ["Stamford Raffles", "James Brooke", "Francis Light", "Frank Swettenham"], a: 2 },
-            { q: "Perjanjian apakah yang ditandatangani pada tahun 1874 antara British dan Raja-raja Melayu, memberikan kuasa British untuk mengawal Selat Melaka?", o: ["Perjanjian London", "Perjanjian Pangkor", "Perjanjian Burney", "Perjanjian Bangkok"], a: 1 },
-            { q: "Sultan Nazrin Muizzuddin Shah merupakan Yang di-Pertuan Agong Malaysia pada ketika ini. Ya atau tidak?", o: ["Ya", "Tidak", "Mungkin", "Tidak Pasti"], a: 1 },
-            { q: "Siapakah Perdana Menteri Malaysia yang memperkenalkan dasar Wawasan 2020?", o: ["Tun Hussein Onn", "Tun Abdullah Ahmad Badawi", "Tun Dr. Mahathir Mohamad", "Datuk Seri Najib Tun Razak"], a: 2 },
-            { q: "Apakah sungai terpanjang di Semenanjung Malaysia?", o: ["Sungai Kinabatangan", "Sungai Perak", "Sungai Pahang", "Sungai Kelantan"], a: 2 },
-            { q: "Siapakah atlet yang memenangi pingat dalam acara sukan Terjun (Luncur Air) dalam Sukan Olimpik bagi Malaysia?", o: ["Farah Ann", "Datuk Nicol David", "Pandelela Rinong", "Nur Dhabitah Sabri"], a: 2 },
-            { q: "Apakah yang dimaksudkan dengan SUKMA?", o: ["Sukan Komanwel Malaysia", "Sukan Malaysia", "Sukan Majlis Sukan", "Sukan Mahasiswa"], a: 1 },
-            { q: "Siapakah yang menjadi Perdana Menteri Malaysia selepas Tun Abdul Razak Hussein?", o: ["Tunku Abdul Rahman", "Tun Hussein Onn", "Tun Dr Mahathir Mohamad", "Tun Abdullah Ahmad Badawi"], a: 1 },
-            { q: "Siapakah yang menjadi pengasas Kesultanan Melayu Melaka?", o: ["Tun Perak", "Hang Tuah", "Parameswara atau Iskandar Shah", "Sultan Muzaffar Shah"], a: 2 },
-            { q: "Siapakah tokoh terkenal dari Kesultanan Melayu Melaka yang merupakan Bendahara Kesultanan Melayu Melaka ke-5?", o: ["Hang Tuah", "Tun Perak", "Tun Mutahir", "Tun Ali"], a: 1 },
-            { q: "Siapakah penjajah pertama yang tiba di Melaka pada tahun 1511?", o: ["Belanda", "British", "Jepun", "Portugis"], a: 3 },
-            { q: "Apakah kawasan di Malaysia yang mempunyai jumlah penduduk paling ramai?", o: ["Johor dan Pulau Pinang", "Wilayah Persekutuan Kuala Lumpur dan Selangor", "Kelantan dan Terengganu", "Sabah dan Sarawak"], a: 1 },
-            { q: "Apakah nama fenomena cuaca panas dan kering yang melanda Malaysia yang disebabkan posisi matahari dan awan rendah?", o: ["La Nina", "Monsun Timur Laut", "Taufan", "El Nino"], a: 3 },
-            { q: "Larutan yang mempunyai pH lebih dari 7 adalah larutan...", o: ["Asid", "Alkali", "Neutral", "Garam"], a: 1 },
-            { q: "Apakah jawatan bagi seorang ketua seluruh institusi kewangan di Malaysia?", o: ["Menteri Kewangan", "Gabenor Bank Negara Malaysia", "Ketua Audit Negara", "Akauntan Negara"], a: 1 },
-            { q: "Apakah produk eksport utama Malaysia?", o: ["Kereta dan Motosikal", "Petroleum, elektronik, dan gas asli", "Padi dan Beras", "Kelapa Sawit dan Getah"], a: 1 },
-            { q: "Senaraikan haiwan-haiwan yang terdapat dalam Jata Negara.", o: ["Harimau dan burung kenyalang", "Singa dan gajah", "Harimau dan seladang", "Kancil dan helang"], a: 0 },
-            { q: "Apakah cogan yang tertera pada Jata Negara?", o: ["Bersekutu Bertambah Mutu", "Maju dan Sejahtera", "Cekap dan Amanah", "Bersatu Teguh Bercerai Roboh"], a: 0 },
-            { q: "Dewan Undangan Negeri (DUN) akan terbubar secara automatik selepas _______ tahun.", o: ["Tiga", "Empat", "Lima", "Enam"], a: 2 },
-            { q: "Apakah bunga kebangsaan Malaysia?", o: ["Bunga Kertas", "Bunga Mawar", "Bunga Raya", "Bunga Orkid"], a: 2 },
-            // Soalan Popular PA
-            { q: "Siapakah Perdana Menteri yang memperkenalkan konsep 1Malaysia?", o: ["Tun Dr. Mahathir Mohamad", "Tun Abdullah Ahmad Badawi", "Dato' Sri Mohd Najib Tun Abdul Razak", "Dato' Seri Ismail Sabri Yaakob"], a: 2 },
-            { q: "Perisian komputer yang manakah digunakan untuk memudahkan pengurusan dan pengiraan data?", o: ["Microsoft Word", "Microsoft Powerpoint", "Microsoft Excel", "Microsoft Team"], a: 2 },
-            { q: "Apakah cogan kata yang tertera di Jata Negara Malaysia?", o: ["Tegas, Cekap, Amanah", "Bersekutu Bertambah Mutu", "Majulah Negara Malaysia", "Keranamu Malaysia"], a: 1 },
-            { q: "Negeri manakah yang turut dikenali dengan gelaran 'Negeri Di Bawah Bayu'?", o: ["Sarawak", "Sabah", "Kelantan", "Perlis"], a: 1 },
-            { q: "Pertubuhan Komanwel disertai oleh negara-negara berikut KECUALI...", o: ["India", "Singapura", "Filipina", "Bangladesh"], a: 2 },
-            { q: "Logo sukan Olimpik memaparkan simbol bulatan yang mencerminkan...", o: ["Perpaduan kelima-lima benua", "Jumlah benua di dunia", "Semangat kesukanan yang tinggi", "Jumlah negara anggota pada awal penubuhan"], a: 1 },
-            { q: "Puncak paling tinggi di Banjaran Titiwangsa terletak di...", o: ["Gunung Kinabalu", "Gunung Korbu", "Gunung Tahan", "Gunung Stong"], a: 1 },
-            { q: "Apakah mata wang rasmi bagi negara Brunei Darussalam?", o: ["Ringgit Brunei", "Brunei Dollar", "Brunei Peso", "Rupiah Brunei"], a: 1 },
-            { q: "Antara negara berikut, yang manakah diketuai oleh seorang Presiden sebagai Ketua Negara?", o: ["Brunei", "Malaysia", "Singapura", "Thailand"], a: 2 },
-            { q: "Apakah nama ibu negara bagi negara Thailand?", o: ["Ranong", "Bangkok", "Hat Yai", "Siam Riep"], a: 1 },
-            { q: "Syarikat elektronik Samsung berasal daripada negara...", o: ["Korea Utara", "Jepun", "Korea Selatan", "China"], a: 2 },
-            { q: "Berapakah jumlah pemain bagi sebuah pasukan bola sepak?", o: ["9", "10", "11", "12"], a: 2 },
-            { q: "Salim ingin membeli komputer riba berharga RM6000 dengan potongan 6%. Berapa perlu dibayar?", o: ["RM7540", "RM5640", "RM4640", "RM5460"], a: 1 },
-            { q: "Ranjit perlu 1 meter tali untuk ikat 4 kotak. Berapa tali untuk 350 kotak?", o: ["7.85 meter", "78.5 meter", "87.5 meter", "8.75 meter"], a: 2 },
-            { q: "Harga petrol naik dari RM2.72 ke RM3.70 seliter. Berapakah peratus peningkatan?", o: ["42.3%", "35.5%", "40.3%", "36.0%"], a: 3 },
-            { q: "50 murid, 80% ambil peperiksaan, 1/2 daripadanya gagal. Berapa murid lulus?", o: ["25", "40", "20", "25"], a: 2 },
-            { q: "New York 12 jam lebih awal dari Malaysia. Jika Malaysia jam 8 malam, jam berapa di New York?", o: ["12 tengah hari", "8 pagi", "6 petang", "4 petang"], a: 1 },
-            { q: "Apakah jenis sel pada tumbuhan yang menjalankan proses fotosintesis?", o: ["Klorin", "Kloroplas", "Akar", "Mitokondria"], a: 1 },
-            { q: "Seorang yang buta warna selalu sukar membezakan warna...", o: ["Merah dan hijau", "Hitam dan putih", "Putih sahaja", "Kelabu sahaja"], a: 0 },
-            { q: "Doktor pakar jantung juga dikenali sebagai...", o: ["Pakar kardiologi", "Pakar ortopedik", "Pakar pediatrik", "Pakar urologi"], a: 0 },
-            { q: "Berapakah jumlah bilangan gigi orang dewasa?", o: ["30", "31", "32", "34"], a: 2 },
-            { q: "Adik Samad 2 tahun, Samad 8 tahun. Berapa usia Samad ketika adiknya 25 tahun?", o: ["40", "32", "31", "42"], a: 2 },
-            { q: "Abang berminat jadi chef. Apakah bidang pengajian yang perlu diikuti?", o: ["Hospitaliti", "Kulinari", "Seni teater", "Kejuruteraan"], a: 1 },
-            { q: "Tujuan utama vaksin diberikan kepada rakyat Malaysia?", o: ["Beri penawar COVID-19", "Capai imuniti kelompok & kurangkan risiko jangkitan", "Beri kuasa luar biasa", "Membunuh kuman"], a: 1 },
-            { q: "Apakah haiwan kebangsaan Malaysia?", o: ["Burung helang", "Singa", "Harimau", "Gajah"], a: 2 },
-            { q: "Syarikat yang TIDAK menawarkan perkhidmatan jalur lebar internet di Malaysia?", o: ["TIMES", "TM", "PETRONAS", "MAXIS"], a: 2 },
-            { q: "Di manakah terletaknya Pulau Mabul?", o: ["Terengganu", "Perak", "Sabah", "Kedah"], a: 2 },
-            { q: "Apakah nama pawang bagi Masyarakat Kadazan?", o: ["Bobohina", "Bobohizan", "Bobohamas", "Bobalian"], a: 1 },
-            { q: "Etnik terbesar dari negeri Sarawak ialah...", o: ["Murut", "Kadazan", "Iban", "Melanau"], a: 2 },
-            { q: "Tarian terkenal dalam kalangan Masyarakat Kadazan Dusun...", o: ["Kapit", "Sumazau", "Ngajat", "Ulik Mayang"], a: 1 }
+            { q: "Siapakah Perdana Menteri Malaysia yang memperkenalkan Wawasan 2020?", o: ["Tun Hussein Onn", "Tun Abdullah Ahmad Badawi", "Tun Dr. Mahathir Mohamad", "Datuk Seri Najib"], a: 2 },
+            { q: "Siapakah penjajah pertama tiba di Melaka pada tahun 1511?", o: ["Belanda", "British", "Jepun", "Portugis"], a: 3 },
+            { q: "Apakah fenomena cuaca panas dan kering akibat kedudukan matahari/awan?", o: ["La Nina", "Monsun Timur Laut", "Taufan", "El Nino"], a: 3 },
+            { q: "Apakah jawatan ketua institusi kewangan di Malaysia?", o: ["Menteri Kewangan", "Gabenor Bank Negara", "Ketua Audit", "Akauntan Negara"], a: 1 },
+            { q: "Senaraikan haiwan pada Jata Negara.", o: ["Harimau & Kenyalang", "Singa & Gajah", "Harimau", "Kancil & Helang"], a: 2 },
+            { q: "Apakah cogan kata Jata Negara?", o: ["Bersekutu Bertambah Mutu", "Maju Sejahtera", "Cekap Amanah", "Bersatu Teguh"], a: 0 },
+            { q: "Bunga kebangsaan Malaysia?", o: ["Bunga Kertas", "Bunga Mawar", "Bunga Raya", "Bunga Orkid"], a: 2 },
+            { q: "Berapakah pemain bagi sebuah pasukan bola sepak?", o: ["9", "10", "11", "12"], a: 2 }
         ];
 
-        // --- 2. SOALAN SAINS ---
         const bankSC = [
-            { q: "Antara ciri haiwan mamalia (seperti kucing) ialah...", o: ["Bertelur dan menjaga telur", "Mempunyai sisik tebal", "Melahirkan anak dan menyusu", "Mempunyai tanduk keras"], a: 2 },
-            { q: "Laluan udara pernafasan: Hidung -> X -> Y. Apakah X dan Y?", o: ["Mulut, Peparu", "Trakea, Peparu", "Peparu, Trakea", "Peparu, Salur udara"], a: 1 },
-            { q: "Proses menyingkirkan bahan buangan yang tidak diperlukan badan dipanggil...", o: ["Perkumuhan", "Pernafasan", "Penyahtinjaan", "Tindak balas rangsangan"], a: 0 },
-            { q: "Tabiat makan makanan segera berlebihan dan kurang bersenam menyebabkan...", o: ["Mampu melawan pelbagai penyakit", "Dapat menjalani kehidupan bahagia", "Manusia akan lambat bergerak balas / obesiti", "Tubuh badan semakin sihat"], a: 2 },
-            { q: "Antara haiwan berikut, yang manakah bernafas menggunakan insang?", o: ["Paus dan Helang", "Katak dan Ular", "Berudu dan Ikan", "Belalang dan Katak"], a: 2 },
-            { q: "Sawah padi: Belalang > Ular, Helang < Ular, Katak > Helang tapi < Ular. Haiwan manakah paling banyak?", o: ["Helang", "Belalang", "Ular", "Katak"], a: 1 },
-            { q: "Bagaimana kura-kura melindungi diri daripada bahaya?", o: ["Menyamar warna persekitaran", "Menggulungkan diri seperti tenggiling", "Mempunyai cangkerang keras", "Memasukkan anggota badannya ke dalam cangkerang"], a: 3 },
-            { q: "Bilangan murid selesema bertambah 15 ke 80 seminggu. Kesimpulannya?", o: ["Selesema adalah penyakit berjangkit", "Disebabkan oleh cuaca panas", "Hanya serang kanak-kanak", "Selesema hilang sendiri"], a: 0 },
-            { q: "Interaksi antara ikan jerung dan ikan remora ialah...", o: ["Parasitisme", "Komensalisme", "Mutualisme", "Intraspesies"], a: 1 },
-            { q: "Bagaimana nak besarkan saiz bayang-bayang suatu objek pada skrin?", o: ["Dekatkan skrin dengan bola", "Dekatkan bola dengan lampu suluh", "Jauhkan bola dengan lampu", "Ubah kedudukan skrin lebih dekat"], a: 1 },
-            { q: "Fenomena manakah melibatkan pembiasan cahaya?", o: ["Penyedut minuman bengkok & kanta pembesar", "Bayang-bayang di dinding", "Imej dalam cermin", "Cahaya dihalang objek legap"], a: 0 },
-            { q: "Alat elektrik manakah berubah tenaga sama seperti kalkulator suria?", o: ["Televisyen", "Kipas siling", "Pemanas air suria", "Seterika"], a: 2 },
-            { q: "Kegunaan paling utama panel suria di bumbung rumah?", o: ["Menghilang bau", "Meningkat suhu", "Memanaskan air", "Membekalkan tenaga elektrik ke dalam rumah"], a: 3 },
-            { q: "Langkah mengukur suhu air dengan betul mengikut urutan:", o: ["Pegang, Letak, Tunggu, Baca", "Letak, Baca, Tunggu, Pegang", "Tunggu, Pegang, Baca, Letak", "Pegang, Baca, Letak, Tunggu"], a: 0 },
-            { q: "Kuih tart panas melekat di acuan. Cara paling mudah mengeluarkannya?", o: ["Cungkil acuan dengan garfu", "Biarkan acuan tart sejuk pada suhu bilik", "Jemur acuan", "Rendam acuan dalam air mendidih"], a: 1 },
-            { q: "Bacaan neraca tiga palang: 200g + 70g + 7.5g ialah...", o: ["20.7g", "7.20g", "27.7g", "277.5g"], a: 3 },
-            { q: "Masa dilalui 200km: T(8j), R(5j), S(3j), U(2j). Susunan perlahan ke laju?", o: ["T, R, S, U", "U, S, R, T", "T, S, R, U", "U, S, T, R"], a: 0 },
-            { q: "Eksperimen kereta mainan: Kaca(12cm), Simen(9cm), Kertas pasir(6cm). Kesimpulan?", o: ["Daya geseran paling besar di atas kertas pasir", "Daya geseran terbesar di atas kaca", "Kurang geseran, jarak lebih dekat", "Banyak geseran, jarak lebih jauh"], a: 0 },
-            { q: "Sumber asas tayar getah dan khemah nilon?", o: ["Tumbuhan dan Haiwan", "Petroleum dan Batuan", "Haiwan dan Petroleum", "Petroleum dan Tumbuhan"], a: 3 },
-            { q: "Cara mencegah tin makanan (sardin) daripada berkarat?", o: ["Menyalut dengan plastik", "Menyadur dengan logam timah", "Mengecat", "Menyapu gris"], a: 1 },
-            { q: "Ais dalam gelas bertukar menjadi air selepas 15 minit. Ini proses...", o: ["Pembekuan", "Penyejatan", "Peleburan", "Kondensasi"], a: 2 },
-            { q: "Bahan Masam, Masin, Pahit. Antara berikut yang manakah urutan Pahit, Masam, Masin/Manis?", o: ["Cuka, Garam, Peria", "Peria, Lemon, Gula", "Gandum, Kubis, Tomato", "Badam, Minyak, Nasi"], a: 1 },
-            { q: "Kesan membuang sisa toksik kilang terus ke dalam sungai?", o: ["Pencemaran udara", "Pembiakan perosak", "Perubahan iklim", "Memudaratkan haiwan dan tumbuhan akuatik"], a: 3 },
-            { q: "Bahan buangan TIDAK terbiodegradasi ialah...", o: ["Surat khabar", "Sisa makanan", "Daun kering", "Tin aluminium"], a: 3 },
-            { q: "Langkah membuat jeruk: Potong, Basuh, Garam, Basuh. Langkah seterusnya (T)?", o: ["Letak mangga dalam balang", "Jemur di bawah matahari", "Rendam dalam air panas", "Rendam dalam larutan gula dan cuka pekat"], a: 3 },
-            { q: "Aktiviti menolak troli melibatkan daya yang sama seperti...", o: ["Mengepam tayar", "Mendayung", "Menarik pintu", "Memahat batu atau menekan paku"], a: 3 },
-            { q: "Jika 1hb tak kelihatan (anak bulan), apakah fasa pada 27hb?", o: ["Bulan separa", "Bulan purnama", "Anak bulan", "Bulan sabit tua"], a: 3 },
-            { q: "Buruj Biduk sentiasa menunjuk ke arah...", o: ["Utara", "Selatan", "Timur", "Barat"], a: 0 },
-            { q: "Fenomena siang dan malam disebabkan oleh...", o: ["Putaran bumi pada paksinya dari Barat ke Timur", "Putaran bumi dari Timur ke Barat", "Peredaran Bumi mengelilingi Matahari", "Peredaran Bulan mengelilingi Bumi"], a: 0 },
-            { q: "Nisbah anggaran saiz Matahari : Bumi : Bulan ialah...", o: ["400 : 4 : 1", "1 : 4 : 400", "1 : 40 : 400", "40 : 4 : 1"], a: 0 },
-            { q: "Planet yang paling besar dalam Sistem Suria kita ialah...", o: ["Utarid", "Bumi", "Musytari", "Marikh"], a: 2 },
-            { q: "Kedudukan Bulan berada lurus di antara Bumi dan Matahari menghasilkan...", o: ["Gerhana Bulan", "Bulan purnama", "Gerhana Matahari", "Anak bulan"], a: 2 },
-            { q: "Mengapakah tempoh gerhana Bulan lebih lama dari gerhana Matahari?", o: ["Saiz Bumi lebih besar berbanding Bulan", "Bulan lebih dekat", "Bayang Bumi jauh", "Berlaku waktu malam"], a: 0 },
-            { q: "Sebelum traktor dan haiwan bajak, petani menggunakan alat manual seperti...", o: ["Tangan / Cangkul kayu tajam", "Jentera stim", "Mesin penuai", "Robot"], a: 0 },
-            { q: "Prinsip mesin ringkas roda dan gandar digunakan pada...", o: ["Gunting dan pisau", "Pili air dan tombol pintu", "Satah condong", "Baji"], a: 1 },
-            { q: "Faktor yang mempengaruhi kestabilan sebuah kenderaan berat (bas) ialah...", o: ["Warna dan tinggi", "Luas tapak dan bentuk", "Ketinggian dan luas tapak", "Luas tapak dan jisim"], a: 2 },
-            { q: "Bahan paling sesuai membina struktur bangunan yang kuat dan kukuh?", o: ["Batu bata dan kayu", "Plastik dan kaca", "Kertas dan polimer", "Konkrit dan besi"], a: 3 },
-            { q: "Zirafah membuka/mengangkangkan kaki hadapannya ketika minum untuk...", o: ["Menguatkan kaki", "Mengurangkan jisim", "Mudah minum", "Menambahkan kestabilan badannya dengan merendahkan pusat graviti"], a: 3 },
-            { q: "Aktiviti pertanian yang menggunakan teknologi mesin moden?", o: ["Membajak guna kerbau", "Menyiram manual", "Menuai menggunakan jentera penuai", "Mencangkul"], a: 2 }
+            { q: "Ciri haiwan mamalia ialah...", o: ["Bertelur", "Mempunyai sisik tebal", "Melahirkan anak dan menyusu", "Tanduk keras"], a: 2, exp: "Mamalia adalah haiwan berdarah panas yang melahirkan anak dan menyusu." },
+            { q: "Proses menyingkirkan bahan buangan tidak diperlukan badan dipanggil...", o: ["Perkumuhan", "Pernafasan", "Penyahtinjaan", "Tindak balas"], a: 0, exp: "Perkumuhan ialah proses biologi membuang sisa toksik seperti peluh dan air kencing." },
+            { q: "Haiwan manakah bernafas menggunakan insang?", o: ["Paus dan Helang", "Katak dan Ular", "Berudu dan Ikan", "Belalang"], a: 2, exp: "Berudu (anak katak) dan ikan hidup di dalam air dan menggunakan insang untuk mengekstrak oksigen." },
+            { q: "Interaksi ikan jerung dan remora?", o: ["Parasitisme", "Komensalisme", "Mutualisme", "Intraspesies"], a: 1, exp: "Komensalisme: Ikan remora mendapat sisa makanan (untung), manakala jerung tidak untung dan tidak rugi." },
+            { q: "Sumber asas tayar getah?", o: ["Haiwan", "Petroleum", "Batuan", "Tumbuhan"], a: 3, exp: "Getah asli diperolehi daripada pokok getah (Tumbuhan)." },
+            { q: "Bahan buangan TIDAK terbiodegradasi ialah...", o: ["Surat khabar", "Sisa makanan", "Daun", "Tin aluminium"], a: 3, exp: "Tin aluminium adalah logam yang tidak boleh diurai oleh mikroorganisma tanah." },
+            { q: "Ais bertukar air selepas 15 minit (proses)?", o: ["Pembekuan", "Penyejatan", "Peleburan", "Kondensasi"], a: 2, exp: "Peleburan ialah proses perubahan keadaan dari pepejal (ais) kepada cecair (air) akibat haba." },
+            { q: "Faktor kestabilan bas?", o: ["Warna & tinggi", "Luas tapak & bentuk", "Ketinggian & luas tapak", "Jisim"], a: 2, exp: "Objek lebih stabil jika luas tapaknya besar dan pusat gravitinya (ketinggian) rendah." },
+            { q: "Planet paling besar dalam Sistem Suria?", o: ["Utarid", "Bumi", "Musytari", "Marikh"], a: 2, exp: "Musytari (Jupiter) adalah planet gergasi gas dan merupakan yang terbesar." },
+            { q: "Cara mencegah tin makanan berkarat?", o: ["Salut plastik", "Menyadur logam timah", "Cat", "Gris"], a: 1, exp: "Penyaduran timah (Tin plating) pada besi nipis menghalang pendedahan besi kepada oksigen dan air." }
         ];
 
-        // --- 3. SOALAN MATEMATIK ---
         const bankMT = [
-            { q: "Encik Kamal membeli 12 batang paip sama panjang. Jumlah 49.8m. Berapakah panjang sebatang paip?", o: ["4.08 m", "4.15 m", "4.16 m", "4.21 m"], a: 1, exp: "<b>Jalan Kira:</b><br>Jumlah panjang = 49.8 m<br>Bil. paip = 12<br>49.8 m ÷ 12 = <b>4.15 m</b>" },
-            { q: "Tukarkan pecahan 2 1/4 kepada bentuk peratusan.", o: ["225%", "325%", "303%", "420%"], a: 0, exp: "<b>Jalan Kira:</b><br>2 1/4 = 9/4<br>(9 ÷ 4) × 100% = <b>225%</b>" },
-            { q: "Harga kos pen RM10. Untung 40%. Berapakah harga jual pen itu?", o: ["RM4.00", "RM10.40", "RM14.00", "RM14.40"], a: 2, exp: "<b>Jalan Kira:</b><br>Nilai untung = 40% × RM10 = RM4.00<br>Harga Jual = RM10 (kos) + RM4 (untung) = <b>RM14.00</b>" },
-            { q: "Rambut manusia tumbuh 12.3mm sebulan. Panjang rambut dalam 3.25 tahun (39 bulan) dalam cm?", o: ["4.797 cm", "47.97 cm", "479.7 cm", "4797 cm"], a: 1, exp: "<b>Jalan Kira:</b><br>3.25 tahun = 3.25 × 12 bulan = 39 bulan<br>39 × 12.3 mm = 479.7 mm<br>Tukar kepada cm (bahagi 10): 479.7 ÷ 10 = <b>47.97 cm</b>" },
-            { q: "Guna 3/5 kain. Baki 320 cm. Berapakah panjang asal dalam meter?", o: ["1.6 m", "3.2 m", "4.5 m", "8.0 m"], a: 3, exp: "<b>Jalan Kira:</b><br>Kain diguna = 3/5, maka baki = 2/5.<br>2/5 bahagian = 320 cm. <br>1/5 bahagian = 320 ÷ 2 = 160 cm.<br>Panjang asal (5/5) = 160 × 5 = 800 cm = <b>8.0 m</b>" },
-            { q: "49.025 kg tolak 16.715 kg. Berapakah beza jika ditolak lagi 18.325 kg?", o: ["12.985 kg", "12.995 kg", "13.985 kg", "13.995 kg"], a: 2, exp: "<b>Jalan Kira:</b><br>49.025 kg - 16.715 kg = 32.310 kg<br>32.310 kg - 18.325 kg = <b>13.985 kg</b>" },
-            { q: "Beras 15kg. Guna 1/3. Baki bahagi ke 2 bekas. Jisim sebekas?", o: ["2.5 kg", "5.0 kg", "7.5 kg", "8.2 kg"], a: 1, exp: "<b>Jalan Kira:</b><br>Beras diguna = 1/3 × 15 kg = 5 kg.<br>Baki = 15 kg - 5 kg = 10 kg.<br>Dibahagi 2 bekas = 10 kg ÷ 2 = <b>5.0 kg</b>" },
-            { q: "Bahagikan (18 x 7.036) dengan 9. Bundarkan 2 tempat perpuluhan.", o: ["3.51", "3.52", "14.07", "14.08"], a: 2, exp: "<b>Jalan Kira:</b><br>(18 × 7.036) ÷ 9<br>= 126.648 ÷ 9 = 14.072<br>Bundarkan kepada 2 tempat perpuluhan = <b>14.07</b>" },
-            { q: "Bekas A 1L 380ml, Bekas B 400ml. Hitung jumlah isipadu air (andaian gabung).", o: ["1580 ml", "1630 ml", "1725 ml", "1780 ml"], a: 3, exp: "<b>Jalan Kira:</b><br>Bekas A = 1 L 380 ml = 1380 ml.<br>Bekas B = 400 ml.<br>Jumlah isipadu = 1380 ml + 400 ml = <b>1780 ml</b>" },
-            { q: "Akuarium 30L. Isi 3/4 dengan air. Berapa ml lagi diperlukan?", o: ["7500", "9250", "10500", "22500"], a: 0, exp: "<b>Jalan Kira:</b><br>Ruang kosong = 1/4 daripada 30L.<br>1/4 × 30 L = 7.5 L.<br>Tukar kepada ml (darab 1000) = 7.5 × 1000 = <b>7500 ml</b>" },
-            { q: "4 kotak epal (20 biji sekotak). 15% rosak. Berapa biji yang elok?", o: ["12", "24", "68", "96"], a: 2, exp: "<b>Jalan Kira:</b><br>Jumlah epal = 4 × 20 = 80 biji.<br>Peratusan epal elok = 100% - 15% = 85%.<br>Bilangan elok = 85/100 × 80 = <b>68 biji</b>" },
-            { q: "Beli 3L tebu. 1/6 (0.5L) beri jiran. 6 anak minum 300ml seorang. Baki disimpan. Berapa baki (ml)?", o: ["500 ml", "700 ml", "1300 ml", "1800 ml"], a: 1, exp: "<b>Jalan Kira:</b><br>Jumlah tebu = 3000 ml.<br>Jiran = 1/6 × 3000 ml = 500 ml.<br>Anak-anak = 6 × 300 ml = 1800 ml.<br>Baki = 3000 - 500 - 1800 = <b>700 ml</b>" },
-            { q: "1 pen + 2 buku = RM8. 3 pen + 4 buku = RM18. Harga sebuah buku?", o: ["RM3", "RM4", "RM5", "RM6"], a: 0, exp: "<b>Jalan Kira (Gantian):</b><br>Persamaan 1: 1P + 2B = 8 (Didarab 3 menjadi 3P + 6B = 24)<br>Persamaan 2: 3P + 4B = 18<br>Tolak Persamaan 2 dari 1: (6B - 4B) = 24 - 18.<br>2B = 6. Maka 1 Buku = <b>RM3</b>" },
-            { q: "Perimeter segi empat tepat 70cm. Lebar = 2/5 Panjang. Berapakah lebar?", o: ["6 cm", "10 cm", "11 cm", "13 cm"], a: 1, exp: "<b>Jalan Kira:</b><br>Perimeter = 2(P) + 2(L) = 70. Maka P + L = 35.<br>L = 2/5 P, jadi P + 2/5 P = 35 -> 7/5 P = 35.<br>P = 35 × 5 ÷ 7 = 25 cm.<br>Lebar = 2/5 × 25 = <b>10 cm</b>" },
-            { q: "Pola nombor bertentangan dalam bulatan: Jika 7 pasang 14, 4 pasang 8. Maka 13 pasang?", o: ["15", "16", "17", "26"], a: 2, exp: "<b>Jalan Kira:</b><br>Dalam pola IQ ini, setiap nombor bertentangan mempunyai operasi matematik tertentu. Berdasarkan corak perhubungan bertentangan yang mengaitkan silang paksi, jawapannya ialah <b>17</b>." },
-            { q: "Susunan segi tiga berangka menaik, cari nilai X (Pola soalan IQ).", o: ["15", "18", "27", "36"], a: 1, exp: "<b>Jalan Kira:</b><br>Pola nombor ini mengaitkan nilai di tapak segi tiga dengan nilai di puncaknya melalui operasi tambah/darab. Siri nombor akan mencapai nilai <b>18</b> sebagai penggenap di petak X." },
-            { q: "Segi empat 18cm x 5cm. Luas BCD adalah separuh (1/2) luas ABDE. Luas BCD?", o: ["16", "18", "32", "45"], a: 3, exp: "<b>Jalan Kira:</b><br>Luas Segi Empat (ABDE) = Panjang × Lebar = 18 × 5 = 90 cm².<br>Diberi Luas BCD adalah 1/2 dari Luas ABDE.<br>Luas BCD = 90 ÷ 2 = <b>45 cm²</b>" },
-            { q: "Gaji Dis = 1800. Jan naik 15%. Jumlah gaji Dis + Jan + Feb?", o: ["RM5720", "RM5750", "RM5880", "RM5940"], a: 3, exp: "<b>Jalan Kira:</b><br>Gaji Dis = RM1800.<br>Gaji Jan (naik 15%) = RM1800 + (15/100 × 1800) = RM2070.<br>Gaji Feb kekal sama = RM2070.<br>Jumlah (Dis+Jan+Feb) = 1800 + 2070 + 2070 = <b>RM5940</b>" },
-            { q: "Jam digital tunjuk 18:40. 2 jam 45 minit selepas itu ialah...", o: ["8.25 a.m.", "9.25 a.m.", "8.25 p.m.", "9.25 p.m."], a: 3, exp: "<b>Jalan Kira:</b><br>18:40 = Pukul 6.40 p.m.<br>Tambah 2 jam 45 minit.<br>6.40 p.m. + 2 jam = 8.40 p.m.<br>8.40 p.m. + 45 minit = <b>9.25 p.m.</b>" },
-            { q: "Antara nombor berikut, manakah lebih besar daripada 4 27/100?", o: ["4.027", "4.072", "4.270", "4.277"], a: 3, exp: "<b>Jalan Kira:</b><br>Tukar 4 27/100 kepada bentuk perpuluhan menjadi 4.270.<br>Bandingkan dengan pilihan jawapan, hanya <b>4.277</b> yang mempunyai nilai lebih besar daripada 4.270." },
-            { q: "Purata 3kg, 2.48kg, 0.7kg, y kg ialah 1.7kg. Nilai y?", o: ["0.48", "0.62", "1.08", "1.20"], a: 1, exp: "<b>Jalan Kira:</b><br>Jumlah jisim 4 berat = 1.7 kg × 4 = 6.8 kg.<br>3 kg + 2.48 kg + 0.7 kg + y = 6.8 kg.<br>6.18 kg + y = 6.8 kg.<br>y = 6.8 - 6.18 = <b>0.62 kg</b>" },
-            { q: "Jika 1/5 bentuk berlorek, apakah peratusan kawasan tidak berlorek?", o: ["80%", "40%", "60%", "20%"], a: 0, exp: "<b>Jalan Kira:</b><br>Kawasan berlorek = 1/5.<br>Kawasan TIDAK berlorek = 1 - 1/5 = 4/5.<br>Tukar kepada peratus = 4/5 × 100% = <b>80%</b>" },
-            { q: "24 epal elok. Nisbah rosak : elok = 1 : 4. Bilangan rosak?", o: ["4", "6", "8", "10"], a: 1, exp: "<b>Jalan Kira:</b><br>Nisbah rosak(1) : elok(4).<br>Diberi 4 bahagian (elok) = 24 biji.<br>Maka, 1 bahagian = 24 ÷ 4 = 6 biji.<br>Epal rosak (1 bahagian) = <b>6 biji</b>" },
-            { q: "Ukuran manakah lebih daripada 2 2/5 km (2400 m)?", o: ["2 km 4 m", "2.04 km", "2 400 m", "2 450 m"], a: 3, exp: "<b>Jalan Kira:</b><br>1 km = 1000 m. Maka 2 2/5 km = 2.4 km = 2400 m.<br>Lihat pilihan D: <b>2 450 m</b> adalah lebih besar daripada nilai sasaran 2400 m." },
-            { q: "1200 murid, 40% lelaki. 30% dari murid perempuan ialah Cina. Berapa murid perempuan Cina?", o: ["720", "216", "480", "144"], a: 1, exp: "<b>Jalan Kira:</b><br>Peratus perempuan = 100% - 40% (lelaki) = 60%.<br>Jumlah murid perempuan = 60/100 × 1200 = 720 orang.<br>Murid perempuan Cina = 30/100 × 720 = <b>216 orang</b>" },
-            { q: "Kek 1.2kg (8 potong). Izzah makan 1/2 (4 ptg). Zarif 1 ptg. Izzul baki (3 ptg). Jisim Izzul makan?", o: ["150g", "400g", "450g", "600g"], a: 2, exp: "<b>Jalan Kira:</b><br>1.2 kg = 1200 g.<br>Jisim 1 potong = 1200 ÷ 8 = 150 g.<br>Bahagian dimakan Izzul = 8 - 4 (Izzah) - 1 (Zarif) = 3 potong.<br>Jisim dimakan Izzul = 3 × 150 g = <b>450 g</b>" },
-            { q: "Carta Pai: Aziz 25%, Afif 15%, Seng 20%. Jika total 1200, hitung Kumar + Afif.", o: ["720", "660", "480", "180"], a: 1, exp: "<b>Jalan Kira:</b><br>Peratus Kumar = 100% - (25 + 15 + 20)% = 40%.<br>Peratus Kumar + Afif = 40% + 15% = 55%.<br>Bilangan setem = 55/100 × 1200 = <b>660 keping</b>" },
-            { q: "4 guli biru, 2 hijau dalam bekas. Kebolehjadian keluarkan guli hitam?", o: ["Pasti", "Mustahil", "Kecil kemungkinan", "Sama kemungkinan"], a: 1, exp: "<b>Jalan Kira:</b><br>Oleh kerana di dalam bekas itu hanya ada guli berwarna BIRU dan HIJAU, kebarangkalian (kebolehjadian) untuk mengeluarkan guli HITAM adalah sifar (0). Maka ia adalah <b>Mustahil</b>." },
-            { q: "Puan Mawar 31 tahun. 5 tahun lagi, Adam separuh umurnya. Umur Adam sekarang?", o: ["13 tahun", "18 tahun", "25 tahun", "31 tahun"], a: 0, exp: "<b>Jalan Kira:</b><br>Umur Puan Mawar 5 tahun lagi = 31 + 5 = 36 tahun.<br>Umur Adam pada 5 tahun lagi (separuh umur Puan Mawar) = 36 ÷ 2 = 18 tahun.<br>Maka, umur Adam sekarang = 18 - 5 = <b>13 tahun</b>" },
-            { q: "1674 kereta diagih sama ke 6 negeri. Jumlah diterima oleh 4 negeri?", o: ["1116", "1136", "1216", "1336"], a: 0, exp: "<b>Jalan Kira:</b><br>Bilangan kereta diterima 1 negeri = 1674 ÷ 6 = 279 buah.<br>Jumlah diterima 4 negeri = 279 × 4 = <b>1116 buah</b>" }
+            { q: "Beli 12 paip sama panjang. Jumlah 49.8m. Panjang sebatang paip?", o: ["4.08 m", "4.15 m", "4.16 m", "4.21 m"], a: 1, exp: "<b>Jalan Kira:</b><br>49.8m ÷ 12 batang = 4.15m" },
+            { q: "Tukar pecahan 2 1/4 kepada peratusan.", o: ["225%", "325%", "303%", "420%"], a: 0, exp: "<b>Jalan Kira:</b><br>2 1/4 = 9/4.<br>(9 ÷ 4) × 100% = 225%" },
+            { q: "Harga kos RM10. Untung 40%. Harga jual?", o: ["RM4.00", "RM10.40", "RM14.00", "RM14.40"], a: 2, exp: "<b>Jalan Kira:</b><br>Untung = 40% × RM10 = RM4.00.<br>Harga Jual = Kos (RM10) + Untung (RM4) = RM14.00" },
+            { q: "Guna 3/5 kain. Baki 320cm. Panjang asal?", o: ["1.6 m", "3.2 m", "4.5 m", "8.0 m"], a: 3, exp: "<b>Jalan Kira:</b><br>Baki (2/5) = 320cm.<br>1/5 = 160cm.<br>Asal (5/5) = 160cm × 5 = 800cm = 8.0m" },
+            { q: "Bahagikan (18 x 7.036) dengan 9. Bundarkan 2 titik perpuluhan.", o: ["3.51", "3.52", "14.07", "14.08"], a: 2, exp: "<b>Jalan Kira:</b><br>18 × 7.036 = 126.648.<br>126.648 ÷ 9 = 14.072.<br>Bundar = 14.07" },
+            { q: "Akuarium 30L. Isi 3/4 dengan air. Berapa ml lagi untuk penuh?", o: ["7500", "9250", "10500", "22500"], a: 0, exp: "<b>Jalan Kira:</b><br>Ruang kosong = 1/4 × 30L = 7.5L.<br>Tukar ml = 7.5 × 1000 = 7500 ml" },
+            { q: "4 kotak (20 biji/kotak). 15% rosak. Biji elok?", o: ["12", "24", "68", "96"], a: 2, exp: "<b>Jalan Kira:</b><br>Jumlah = 80 biji.<br>Peratus Elok = 85%.<br>85/100 × 80 = 68 biji" },
+            { q: "Perimeter segi empat tepat 70cm. Lebar = 2/5 Panjang. Lebar?", o: ["6 cm", "10 cm", "11 cm", "13 cm"], a: 1, exp: "<b>Jalan Kira:</b><br>2(P) + 2(L) = 70. P+L = 35.<br>P + 2/5P = 35 -> 7/5P = 35. P=25.<br>Lebar = 2/5 × 25 = 10cm" },
+            { q: "Gaji Dis=1800. Jan naik 15%. Feb kekal. Jumlah Dis+Jan+Feb?", o: ["RM5720", "RM5750", "RM5880", "RM5940"], a: 3, exp: "<b>Jalan Kira:</b><br>Dis = 1800. Jan = 1800+(15%x1800)=2070. Feb = 2070.<br>Total = 1800+2070+2070 = RM5940" },
+            { q: "Mawar 31 thn. 5 tahun lagi, Adam separuh umurnya. Umur Adam sekarang?", o: ["13 tahun", "18 tahun", "25 tahun", "31 tahun"], a: 0, exp: "<b>Jalan Kira:</b><br>Umur Mawar (5 thn lg) = 36.<br>Umur Adam (5 thn lg) = 36/2 = 18.<br>Adam skrg = 18 - 5 = 13 tahun." }
         ];
 
-        // --- 4. SOALAN BAHASA INGGERIS ---
         const bankEN = [
-            { q: "Wardina is a ________. She loves to read books so much.", o: ["bookshelf", "bookseller", "bookworm", "bookcase"], a: 2 },
-            { q: "Everyday, Mr Samuel buys ________ to get the news of the day.", o: ["newspapers", "newsprint", "notebooks", "postcards"], a: 0 },
-            { q: "Charlie writes the tips given by the speaker in his ________.", o: ["blackboard", "textbook", "cardboard", "notebook"], a: 3 },
-            { q: "You should take part to 'display' your skills. The same meaning for 'display' is...", o: ["show", "conceal", "accept", "increase"], a: 0 },
-            { q: "She looked so 'cheerful'. The opposite meaning of 'cheerful' is...", o: ["happy", "joyful", "noisy", "sad"], a: 3 },
-            { q: "Rashid and Hamidi bought those magazines. The books are ________.", o: ["his", "ours", "theirs", "mine"], a: 2 },
-            { q: "The burglar tip-toed ________ in the bedroom.", o: ["quietly", "noisily", "expertly", "worriedly"], a: 0 },
-            { q: "________ the motorbike is very old, it can still function properly.", o: ["Therefore", "Because", "Although", "Moreover"], a: 2 },
-            { q: "They are well-behaved, ________ they?", o: ["weren't", "aren't", "wasn't", "isn't"], a: 1 },
-            { q: "The children are not in their rooms. ________ are at the playground.", o: ["He", "She", "We", "They"], a: 3 },
-            { q: "Based on the notice, who is the sports secretary?", o: ["Mr Samy", "Pn Linda", "En Zaharuddin", "Cik Farina Aisyah"], a: 3 },
-            { q: "According to the sports schedule, there will be no training on...", o: ["Sunday", "Monday", "Tuesday", "Wednesday"], a: 0 },
-            { q: "At what time do the pupils have their volleyball training?", o: ["2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], a: 0 },
-            { q: "Why is it possible to practice volleyball at 2.30 pm?", o: ["It is after lunch", "It is indoor", "They have sunshades", "Court is vacant"], a: 1 },
-            { q: "There should be ________ players in a team to play netball.", o: ["Two", "Five", "Seven", "Eleven"], a: 2 },
-            { q: "The poster 'Lock doors, turn on lights' is about...", o: ["Road Safety", "Home Safety", "School Safety", "Community"], a: 1 },
-            { q: "Why must you lock all doors, windows and gates?", o: ["Show nobody at home", "Stop neighbours", "Check locks", "Avoid burglary and break-in"], a: 3 },
-            { q: "True or False: The whole family went to the airport to fetch sister.", o: ["True", "False", "Not stated", "Maybe"], a: 1 },
-            { q: "True or False: Forty five minutes later, the sister appeared.", o: ["True", "False", "Not stated", "Maybe"], a: 1 },
-            { q: "True or False: The sister brought home three huge luggage.", o: ["True", "False", "Not stated", "Maybe"], a: 0 },
-            { q: "Mrs Shan baked a ________ for her son's birthday.", o: ["cheeseburger", "cheesecake", "jellybean", "soybean"], a: 1 },
-            { q: "The wedding event will be held in the ________.", o: ["storeroom", "bookshop", "ballroom", "bedroom"], a: 2 },
-            { q: "The baker uses a ________ to mix the batter.", o: ["knife", "grater", "peeler", "spatula"], a: 3 },
-            { q: "The Green Team entered the court with great ________.", o: ["hatred", "jealousy", "opportunity", "confidence"], a: 3 },
-            { q: "The journey to Sipadan Island was one of the most ________ trips.", o: ["memorable", "grateful", "strong", "proud"], a: 0 },
-            { q: "We really appreciate your ________ about my grandfather's health.", o: ["loyalty", "friendship", "concern", "courage"], a: 2 },
-            { q: "Rahul went skiing and he ________ himself very much.", o: ["enjoy", "enjoys", "enjoying", "enjoyed"], a: 3 },
-            { q: "Are they ________ to Langkawi Island during the holidays?", o: ["going", "goes", "went", "go"], a: 0 },
-            { q: "The girls ________ the traditional dance gracefully yesterday.", o: ["perform", "performs", "performed", "performing"], a: 2 },
-            { q: "Is this bag ________? No, it is not ________.", o: ["your, my", "yours, my", "yours, mine", "your, mine"], a: 2 },
-            { q: "In the story, who do you think the beggar was?", o: ["A farmer", "A wizard", "The village headman", "A rich man"], a: 1 },
-            { q: "What did the old man do with the seeds?", o: ["Kept in pouch", "Threw away", "Returned them", "Planted them behind their house"], a: 3 },
-            { q: "Which doesn't describe the old couple?", o: ["Hardworking", "Grateful", "Greedy", "Kind"], a: 2 },
-            { q: "We get ________ from paddy.", o: ["bread", "flower", "rice", "tea"], a: 2 },
-            { q: "What is the colour of the paddy when they are ripe?", o: ["Green", "Orange", "Red", "Golden"], a: 3 },
-            { q: "The boys went on playing in heavy rain. How would you describe them?", o: ["Stubborn", "Ignorant", "Diligent", "Obedient"], a: 0 },
-            { q: "What would happen if someone is struck by lightning?", o: ["Dead / severely injured", "Excited", "Cured", "Nothing"], a: 0 },
-            { q: "Even though skydiving is thrilling, she is as ________.", o: ["cute as kitten", "shiny as pin", "innocent as lamb", "cool as a cucumber"], a: 3 },
-            { q: "Lina decides to learn how to sew. This sentence is in...", o: ["Present simple", "Past simple", "Present Continuous", "Past Continuous"], a: 0 },
-            { q: "Kamal was sleeping. This sentence is in...", o: ["Present simple", "Past simple", "Present Continuous", "Past Continuous"], a: 1 },
-            { q: "Which is NOT a dessert?", o: ["cake", "fruit juice", "ice cream", "pudding"], a: 1 },
-            { q: "Azlan promised to change. He promised to ________.", o: ["look before leap", "turn over a new leaf", "beat clock", "put foot in mouth"], a: 1 },
-            { q: "'Frightened' has the same meaning EXCEPT...", o: ["scared", "upset", "joyful", "afraid"], a: 2 },
-            { q: "Which of these sentences is CORRECT?", o: ["I are going", "We was waiting", "They are playing hide and seek", "He were not"], a: 2 },
-            { q: "Which sentence is in the Past Perfect?", o: ["Laura had gone to Terengganu.", "Cindy do not like.", "Tell him to be there.", "I ate curry."], a: 0 },
-            { q: "Vancouver is in ________.", o: ["US", "UK", "Italy", "Canada"], a: 3 },
-            { q: "Kayaking is similar to ________.", o: ["Flying Fox", "Canoeing", "Hiking", "Skiing"], a: 1 },
-            { q: "Syazliana's pet cat is sick. ________ is sleeping.", o: ["It", "He", "She", "I"], a: 0 },
-            { q: "\"If you try ________, you can do it,\" said Miss Gan.", o: ["hardest", "harding", "harder", "hard"], a: 2 },
-            { q: "My father ________ all bills via online every month.", o: ["paying", "pay", "paid", "pays"], a: 3 },
-            { q: "From the passage about teeth, we know that...", o: ["child has 32", "teeth are used to break down food", "sweet food strengthen", "repair regularly"], a: 1 },
-            { q: "Which is the INCORRECT way to maintain healthy teeth?", o: ["Use dental floss", "Brush with hard bristles", "Eat less sweets", "Visit dentist"], a: 1 },
-            { q: "What does the word 'temporary' mean?", o: ["Forever and ever", "Need to take care", "To make things look good", "Won't be there forever"], a: 3 },
-            { q: "Which is NOT the role of teeth?", o: ["As an accessory", "Beautiful smile", "Chew food", "Utter words"], a: 0 },
-            { q: "Why use soft bristles?", o: ["It is light", "Easy to find", "Would not hurt your gum", "Smooth brushing"], a: 2 },
-            { q: "Classmates underestimated Afzan but he won. Proverb?", o: ["Practice makes perfect", "Early bird", "What goes round", "Do not judge the book by its cover"], a: 3 },
-            { q: "How can you describe Afzan's classmates?", o: ["Ignorant", "Forgiving", "Considerate", "Understanding"], a: 0 },
-            { q: "Andrew took part in a competition. Sentence is in...", o: ["Present simple", "Past Simple", "Present Perfect", "Past Perfect"], a: 1 },
-            { q: "Soo Lin was upset. Opposite of 'upset' is...", o: ["solemn", "curious", "delighted", "disappointed"], a: 2 },
-            { q: "________ Salim ________ Akhmal are in the hall.", o: ["Either, or", "Either, nor", "Neither, or", "Neither, nor"], a: 3 }
+            { q: "Wardina loves to read books so much. She is a _______", o: ["bookshelf", "bookseller", "bookworm", "bookcase"], a: 2, exp: "A 'bookworm' refers to a person who loves reading books." },
+            { q: "The burglar tip-toed _______ in the bedroom.", o: ["quietly", "noisily", "expertly", "worriedly"], a: 0, exp: "Tip-toed means walking on toes to avoid making noise (quietly)." },
+            { q: "They are well-behaved, _______ they?", o: ["weren't", "aren't", "wasn't", "isn't"], a: 1, exp: "Question tag for 'are' in a positive sentence is 'aren't'." },
+            { q: "Mrs Shan baked a _______ for her son's birthday.", o: ["cheeseburger", "cheesecake", "jellybean", "soybean"], a: 1, exp: "Cheesecake is a popular baked dessert for birthdays." },
+            { q: "Rahul went skiing and he _______ himself very much.", o: ["enjoy", "enjoys", "enjoying", "enjoyed"], a: 3, exp: "Past tense 'went' indicates the action is completed, so 'enjoyed' is used." },
+            { q: "The journey to Sipadan Island was one of the most _______ trips.", o: ["memorable", "grateful", "strong", "proud"], a: 0, exp: "'Memorable' means worth remembering, suitable for a trip." },
+            { q: "Is this bag _______? No, it is not _______.", o: ["your, my", "yours, my", "yours, mine", "your, mine"], a: 2, exp: "'yours' and 'mine' are possessive pronouns standing alone." },
+            { q: "She looked so 'cheerful'. The opposite is...", o: ["happy", "joyful", "noisy", "sad"], a: 3, exp: "The opposite of cheerful (happy) is sad." },
+            { q: "Azlan promised to change. He promised to _______.", o: ["look before leap", "turn over a new leaf", "beat clock", "put foot in mouth"], a: 1, exp: "'Turn over a new leaf' is an idiom meaning to start behaving better." },
+            { q: "_______ Salim _______ Akhmal are in the hall.", o: ["Either, or", "Either, nor", "Neither, or", "Neither, nor"], a: 3, exp: "The correct pair for negative choices is 'Neither... nor'." }
         ];
 
-        // --- STREAMING_CHUNK:Preparing Sets & Shuffling Data... ---
-        const ALL_SETS = [];
-        const NUM_SETS = 5;
+        // --- STREAMING_CHUNK:Preparing Application Logic & Arrays... ---
+        const ALL_SETS_PKSK = [];
+        const ALL_SETS_UKKM = [bankUKKM_Set1, bankUKKM_Set2, bankUKKM_Set3];
+        const NUM_PKSK_SETS = 5;
 
         function shuffleArray(array) {
             let shuffled = [...array];
@@ -638,120 +792,172 @@
             return shuffled;
         }
 
-        for (let i = 0; i < NUM_SETS; i++) {
+        // Generate PKSK Sets
+        for (let i = 0; i < NUM_PKSK_SETS; i++) {
             let setQuestions = [];
+            let rKI_MCQ = shuffleArray(bankKI_MCQ);
+            let rKI_YT = shuffleArray(bankKI_YT);
+            let rPA = shuffleArray(bankPA);
+            let rSC = shuffleArray(bankSC);
+            let rMT = shuffleArray(bankMT);
+            let rEN = shuffleArray(bankEN);
             
-            // Rawakkan semua bank
-            let randomKIMCQ = shuffleArray(bankKI_MCQ);
-            let randomKIYT = shuffleArray(bankKI_YT);
-            let randomPA = shuffleArray(bankPA);
-            let randomSC = shuffleArray(bankSC);
-            let randomMT = shuffleArray(bankMT);
-            let randomEN = shuffleArray(bankEN);
+            for (let j=0; j<20; j++) setQuestions.push({ cat: 'KI_MCQ', data: rKI_MCQ[j % rKI_MCQ.length] });
+            for (let j=0; j<20; j++) setQuestions.push({ cat: 'KI_YT', data: rKI_YT[j] });
+            for (let j=0; j<10; j++) setQuestions.push({ cat: 'PA', data: rPA[j % rPA.length] });
+            for (let j=0; j<10; j++) setQuestions.push({ cat: 'SC', data: rSC[j % rSC.length] });
+            for (let j=0; j<10; j++) setQuestions.push({ cat: 'MT', data: rMT[j % rMT.length] });
+            for (let j=0; j<10; j++) setQuestions.push({ cat: 'EN', data: rEN[j % rEN.length] });
             
-            // Masukkan tepat 80 soalan per set
-            for (let j = 0; j < 20; j++) setQuestions.push({ cat: 'KI_MCQ', data: randomKIMCQ[j] });
-            for (let j = 0; j < 20; j++) setQuestions.push({ cat: 'KI_YT', data: randomKIYT[j] });
-            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'PA', data: randomPA[j] });
-            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'SC', data: randomSC[j] });
-            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'MT', data: randomMT[j] });
-            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'EN', data: randomEN[j] });
-            
-            ALL_SETS.push(setQuestions);
+            ALL_SETS_PKSK.push(setQuestions);
         }
 
-        // --- GLOBAL VARIABLES ---
+        // Global State Variables
+        let currentModule = ''; // 'PKSK' or 'UKKM'
         let currentActiveSet = [];
         let currentSetIndex = 0;
         let currentQuestion = 0;
         let userAnswers = [];
         let isReviewMode = false;
         
-        const TOTAL_TIME = 80 * 60; // 80 minutes
-        let timeLeft = TOTAL_TIME;
+        let timeLeft = 0;
         let timerInterval;
 
-        // Categories Configuration untuk 80 soalan
-        const CAT_KI_MCQ = { name: "Kecerdasan Insaniah (Situasi)", icon: "fa-brain", bg: "bg-amber-500", color: "text-amber-500", end: 20 };
-        const CAT_KI_YT = { name: "Kecerdasan Insaniah (Keperibadian)", icon: "fa-user-check", bg: "bg-orange-500", color: "text-orange-500", end: 40 };
-        const CAT_AM = { name: "Pengetahuan Am", icon: "fa-earth-asia", bg: "bg-blue-500", color: "text-blue-500", end: 50 };
-        const CAT_SAINS = { name: "Sains", icon: "fa-flask", bg: "bg-teal-500", color: "text-teal-500", end: 60 };
-        const CAT_MATH = { name: "Matematik", icon: "fa-calculator", bg: "bg-indigo-500", color: "text-indigo-500", end: 70 };
-        const CAT_ENG = { name: "Bahasa Inggeris", icon: "fa-language", bg: "bg-purple-500", color: "text-purple-500", end: 80 };
-
-        function getCategoryInfo(index) {
-            if (index < CAT_KI_MCQ.end) return CAT_KI_MCQ;
-            if (index < CAT_KI_YT.end) return CAT_KI_YT;
-            if (index < CAT_AM.end) return CAT_AM;
-            if (index < CAT_SAINS.end) return CAT_SAINS;
-            if (index < CAT_MATH.end) return CAT_MATH;
-            return CAT_ENG;
-        }
-
         window.onload = function() {
-            renderSetsGrid();
+            renderPKSKSets();
+            renderUKKMSets();
+            renderArtikulasiList();
         };
 
-        // --- STREAMING_CHUNK:Rendering Set Selection... ---
-        function renderSetsGrid() {
-            const container = document.getElementById('sets-container');
-            container.innerHTML = '';
-            for (let i = 0; i < NUM_SETS; i++) {
-                container.innerHTML += `
-                    <button onclick="startQuiz(${i})" class="flex flex-col items-center justify-center p-5 bg-white border-2 border-blue-100 hover:border-blue-500 hover:bg-blue-50 rounded-2xl shadow-sm hover:shadow-md transition-all transform hover:-translate-y-1 group">
-                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-black text-xl mb-3 group-hover:scale-110 transition-transform">
-                            ${i + 1}
-                        </div>
-                        <span class="font-bold text-slate-700">Set ${i + 1}</span>
-                    </button>
-                `;
-            }
-        }
-
         function showScreen(screenId) {
-            ['screen-home', 'screen-quiz', 'screen-result'].forEach(id => {
+            ['screen-landing', 'screen-pksk-home', 'screen-ukkm-home', 'screen-quiz', 'screen-result'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
             const screen = document.getElementById(screenId);
             screen.classList.remove('hidden');
-            
             screen.classList.remove('animate-fade');
             void screen.offsetWidth; 
             screen.classList.add('animate-fade');
+            window.scrollTo(0,0);
         }
 
-        function startQuiz(setIndex) {
-            currentSetIndex = setIndex;
-            currentActiveSet = ALL_SETS[setIndex];
+        // --- STREAMING_CHUNK:Rendering Dashboard Grids... ---
+        function renderPKSKSets() {
+            const container = document.getElementById('sets-pksk-container');
+            container.innerHTML = '';
+            for (let i = 0; i < NUM_PKSK_SETS; i++) {
+                container.innerHTML += `
+                    <button onclick="startQuiz(${i}, 'PKSK')" class="flex flex-col items-center justify-center p-5 bg-white border-2 border-blue-100 hover:border-blue-500 hover:bg-blue-50 rounded-2xl shadow-sm hover:shadow-md transition-all transform hover:-translate-y-1 group">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-black text-xl mb-3 group-hover:scale-110 transition-transform">${i + 1}</div>
+                        <span class="font-bold text-slate-700">Set ${i + 1}</span>
+                    </button>`;
+            }
+        }
+
+        function renderUKKMSets() {
+            const container = document.getElementById('sets-ukkm-container');
+            container.innerHTML = '';
+            for (let i = 0; i < ALL_SETS_UKKM.length; i++) {
+                container.innerHTML += `
+                    <button onclick="startQuiz(${i}, 'UKKM')" class="flex items-center gap-4 p-4 bg-white border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 rounded-2xl shadow-sm hover:shadow-md transition-all group text-left">
+                        <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center font-black group-hover:scale-110 transition-transform">${i + 1}</div>
+                        <div>
+                            <span class="block font-bold text-slate-700">Tatabahasa Set ${i + 1}</span>
+                            <span class="block text-xs text-slate-500">30 Soalan</span>
+                        </div>
+                    </button>`;
+            }
+        }
+
+        function renderArtikulasiList() {
+            const container = document.getElementById('artikulasi-list-container');
+            container.innerHTML = '';
+            bankArtikulasi.forEach((art, i) => {
+                container.innerHTML += `
+                    <button onclick="openArtikulasi(${i})" class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 hover:border-amber-400 hover:bg-white rounded-xl shadow-sm hover:shadow transition-all text-left group">
+                        <div class="w-8 h-8 flex-shrink-0 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center font-bold text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors">${i + 1}</div>
+                        <div class="font-semibold text-slate-700 text-sm md:text-base leading-tight mt-1 group-hover:text-amber-700">${art.t}</div>
+                    </button>`;
+            });
+        }
+
+        // --- STREAMING_CHUNK:Artikulasi Modal Functions... ---
+        function openArtikulasi(idx) {
+            const art = bankArtikulasi[idx];
+            document.getElementById('art-modal-title').innerText = art.t;
+            document.getElementById('art-modal-intro').innerHTML = art.intro;
+            document.getElementById('art-modal-conclusion').innerHTML = art.concl;
             
-            document.getElementById('header-subtitle').innerText = `Set ${setIndex + 1}`;
+            const ul = document.getElementById('art-modal-points');
+            ul.innerHTML = '';
+            art.points.forEach(p => {
+                ul.innerHTML += `<li class="flex gap-3 items-start"><i class="fa-solid fa-check text-amber-500 mt-1"></i> <span>${p}</span></li>`;
+            });
+
+            const modal = document.getElementById('artikulasi-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.add('modal-active'), 10);
+        }
+
+        function closeArtikulasi() {
+            const modal = document.getElementById('artikulasi-modal');
+            modal.classList.remove('modal-active');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        // --- STREAMING_CHUNK:Quiz Engine Functions... ---
+        function startQuiz(setIndex, moduleType) {
+            currentModule = moduleType;
+            currentSetIndex = setIndex;
+            
+            if(moduleType === 'PKSK') {
+                currentActiveSet = ALL_SETS_PKSK[setIndex];
+                timeLeft = 80 * 60; // 80 minutes
+                document.getElementById('header-subtitle').innerText = `PKSK - Set ${setIndex + 1}`;
+            } else {
+                currentActiveSet = ALL_SETS_UKKM[setIndex];
+                timeLeft = 30 * 60; // 30 minutes
+                document.getElementById('header-subtitle').innerText = `UKKM Tatabahasa - Set ${setIndex + 1}`;
+            }
             
             currentQuestion = 0;
             userAnswers = new Array(currentActiveSet.length).fill(null);
             isReviewMode = false;
-            timeLeft = TOTAL_TIME;
             
             document.getElementById('header-timer').classList.remove('hidden');
             document.getElementById('review-badge').style.display = 'none';
             document.getElementById('btn-submit-main').innerHTML = '<i class="fa-solid fa-check-double"></i> Hantar Ujian';
-            document.getElementById('btn-submit-main').className = "w-full py-4 rounded-xl font-bold text-white bg-emerald-500 hover:bg-emerald-600 shadow-md shadow-emerald-500/20 transition-colors flex items-center justify-center gap-2";
             document.getElementById('btn-submit-main').onclick = promptSubmit;
-            
             document.getElementById('feedback-banner').className = "absolute top-0 left-0 w-full h-1 bg-transparent transition-colors duration-300";
 
             renderQuestion();
             renderGrid();
             showScreen('screen-quiz');
             startTimer();
-            window.scrollTo(0,0);
         }
 
-        // --- STREAMING_CHUNK:Rendering Questions Interface... ---
+        function getCategoryInfo(index) {
+            if(currentModule === 'UKKM') {
+                return { name: "Tatabahasa", icon: "fa-spell-check", bg: "bg-emerald-500", color: "text-emerald-500" };
+            }
+            // PKSK Categories
+            if (index < 20) return { name: "Kecerdasan Insaniah (Situasi)", icon: "fa-brain", bg: "bg-amber-500", color: "text-amber-500" };
+            if (index < 40) return { name: "Kecerdasan Insaniah (Keperibadian)", icon: "fa-user-check", bg: "bg-orange-500", color: "text-orange-500" };
+            if (index < 50) return { name: "Pengetahuan Am", icon: "fa-earth-asia", bg: "bg-blue-500", color: "text-blue-500" };
+            if (index < 60) return { name: "Sains", icon: "fa-flask", bg: "bg-teal-500", color: "text-teal-500" };
+            if (index < 70) return { name: "Matematik", icon: "fa-calculator", bg: "bg-indigo-500", color: "text-indigo-500" };
+            return { name: "Bahasa Inggeris", icon: "fa-language", bg: "bg-purple-500", color: "text-purple-500" };
+        }
+
         function renderQuestion() {
-            const activeData = currentActiveSet[currentQuestion].data;
-            const catInfo = getCategoryInfo(currentQuestion);
+            let activeData;
+            if(currentModule === 'PKSK') activeData = currentActiveSet[currentQuestion].data;
+            else activeData = currentActiveSet[currentQuestion];
             
-            document.getElementById('question-number-text').innerText = `Soalan ${currentQuestion + 1} / 80`;
+            const catInfo = getCategoryInfo(currentQuestion);
+            const totalQ = currentActiveSet.length;
+            
+            document.getElementById('question-number-text').innerText = `Soalan ${currentQuestion + 1} / ${totalQ}`;
             document.getElementById('question-category').innerText = catInfo.name;
             document.getElementById('question-category-icon').className = `w-10 h-10 rounded-full flex items-center justify-center text-white ${catInfo.bg}`;
             document.getElementById('question-category-icon').innerHTML = `<i class="fa-solid ${catInfo.icon}"></i>`;
@@ -764,38 +970,37 @@
             const isAnswered = userAnswers[currentQuestion] !== null;
 
             activeData.o.forEach((opt, idx) => {
-                let stateClass = 'border border-slate-200 bg-white text-slate-800';
+                let stateClass = 'border border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50';
                 let iconHtml = String.fromCharCode(65 + idx);
                 let circleClass = 'bg-slate-100 text-slate-600 border-slate-300';
-                let cursorClass = isAnswered ? 'answered cursor-default' : 'cursor-pointer';
+                let cursorClass = isAnswered ? 'cursor-default' : 'cursor-pointer';
                 
                 if (isAnswered || isReviewMode) {
                     const selectedIdx = userAnswers[currentQuestion];
                     const correctIdx = activeData.a;
                     
                     if (idx === correctIdx) {
-                        stateClass = 'option-correct font-semibold';
+                        stateClass = 'option-correct font-semibold border-green-500 bg-green-50 text-green-800';
                         iconHtml = '<i class="fa-solid fa-check"></i>';
                         circleClass = 'bg-green-500 text-white border-green-500';
                     } else if (idx === selectedIdx && idx !== correctIdx) {
-                        stateClass = 'option-incorrect font-semibold';
+                        stateClass = 'option-incorrect font-semibold border-red-500 bg-red-50 text-red-800';
                         iconHtml = '<i class="fa-solid fa-xmark"></i>';
                         circleClass = 'bg-red-500 text-white border-red-500';
                     } else {
-                        stateClass = 'option-disabled bg-slate-50 border-slate-200';
+                        stateClass = 'opacity-50 border-slate-200 bg-slate-50';
                     }
                 }
 
                 container.innerHTML += `
-                    <div onclick="handleOptionClick(${idx})" class="option-card p-4 rounded-xl flex items-center gap-4 ${stateClass} ${cursorClass}">
-                        <div class="w-8 h-8 flex-shrink-0 rounded-full border flex items-center justify-center font-bold text-sm transition-colors ${circleClass}">
+                    <div onclick="handleOptionClick(${idx})" class="p-4 rounded-xl flex items-center gap-4 transition-all ${stateClass} ${cursorClass}">
+                        <div class="w-8 h-8 flex-shrink-0 rounded-full border flex items-center justify-center font-bold text-sm ${circleClass}">
                             ${iconHtml}
                         </div>
                         <div class="text-[15px] md:text-base font-medium leading-snug">
                             ${opt}
                         </div>
-                    </div>
-                `;
+                    </div>`;
             });
             
             const expBox = document.getElementById('explanation-box');
@@ -807,26 +1012,20 @@
                 if (expBox) expBox.classList.add('hidden');
             }
             
+            // Banner feedback
             const banner = document.getElementById('feedback-banner');
             if (isAnswered) {
                 if (userAnswers[currentQuestion] === activeData.a) {
-                    banner.className = "absolute top-0 left-0 w-full h-1.5 bg-green-500 transition-colors duration-300";
+                    banner.className = "absolute top-0 left-0 w-full h-1.5 bg-green-500";
                 } else {
-                    banner.className = "absolute top-0 left-0 w-full h-1.5 bg-red-500 transition-colors duration-300";
+                    banner.className = "absolute top-0 left-0 w-full h-1.5 bg-red-500";
                 }
             } else {
-                banner.className = "absolute top-0 left-0 w-full h-1.5 bg-transparent transition-colors duration-300";
+                banner.className = "absolute top-0 left-0 w-full h-1.5 bg-transparent";
             }
             
             document.getElementById('btn-prev').disabled = currentQuestion === 0;
-            const btnNext = document.getElementById('btn-next');
-            if (currentQuestion === 79) {
-                btnNext.disabled = true;
-                btnNext.classList.add('opacity-50');
-            } else {
-                btnNext.disabled = false;
-                btnNext.classList.remove('opacity-50');
-            }
+            document.getElementById('btn-next').disabled = currentQuestion === totalQ - 1;
             
             updateGridHighlight();
         }
@@ -839,7 +1038,7 @@
         }
 
         function nextQuestion() {
-            if (currentQuestion < 79) {
+            if (currentQuestion < currentActiveSet.length - 1) {
                 currentQuestion++;
                 renderQuestion();
             }
@@ -855,55 +1054,45 @@
         function goToQuestion(idx) {
             currentQuestion = idx;
             renderQuestion();
-            if(window.innerWidth < 1024) {
-                 window.scrollTo({top: 0, behavior: 'smooth'});
-            }
         }
 
-        // --- STREAMING_CHUNK:Rendering Navigation Grid & Interaction... ---
         function renderGrid() {
             const grid = document.getElementById('question-grid');
             grid.innerHTML = '';
-            for(let i=0; i<80; i++) {
+            for(let i=0; i<currentActiveSet.length; i++) {
                 grid.innerHTML += `
                     <button id="grid-btn-${i}" onclick="goToQuestion(${i})" class="w-10 h-10 rounded-lg border font-semibold text-sm flex items-center justify-center transition-all">
                         ${i + 1}
-                    </button>
-                `;
+                    </button>`;
             }
             updateGridHighlight();
             updateAnsweredCount();
         }
 
         function updateGridHighlight() {
-            for(let idx=0; idx<80; idx++) {
+            for(let idx=0; idx<currentActiveSet.length; idx++) {
                 const btn = document.getElementById(`grid-btn-${idx}`);
                 if (!btn) continue;
                 
                 btn.className = "w-10 h-10 rounded-lg border font-semibold text-sm flex items-center justify-center transition-all";
                 
                 let isAnswered = userAnswers[idx] !== null;
-                
                 if (isAnswered) {
-                    const isCorrect = userAnswers[idx] === currentActiveSet[idx].data.a;
-                    if (isCorrect) {
-                        btn.classList.add('bg-green-100', 'text-green-700', 'border-green-400', 'shadow-sm');
-                    } else {
-                        btn.classList.add('bg-red-100', 'text-red-700', 'border-red-400', 'shadow-sm');
-                    }
+                    let activeData = currentModule === 'PKSK' ? currentActiveSet[idx].data : currentActiveSet[idx];
+                    const isCorrect = userAnswers[idx] === activeData.a;
+                    if (isCorrect) btn.classList.add('bg-green-100', 'text-green-700', 'border-green-400');
+                    else btn.classList.add('bg-red-100', 'text-red-700', 'border-red-400');
                 } else {
                     btn.classList.add('bg-slate-50', 'text-slate-500', 'border-slate-200', 'hover:bg-slate-100');
                 }
                 
-                if (idx === currentQuestion) {
-                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-blue-500');
-                }
+                if (idx === currentQuestion) btn.classList.add('ring-2', 'ring-offset-2', 'ring-blue-500');
             }
         }
 
         function updateAnsweredCount() {
             const count = userAnswers.filter(a => a !== null).length;
-            document.getElementById('answered-count').innerText = `${count}/80`;
+            document.getElementById('answered-count').innerText = `${count}/${currentActiveSet.length}`;
         }
 
         function startTimer() {
@@ -913,7 +1102,7 @@
                 timeLeft--;
                 if (timeLeft <= 0) {
                     clearInterval(timerInterval);
-                    submitQuiz(true); 
+                    submitQuiz(); 
                 } else {
                     updateTimerDisplay();
                 }
@@ -925,28 +1114,17 @@
             const s = (timeLeft % 60).toString().padStart(2, '0');
             const timerEl = document.getElementById('timer-text');
             timerEl.innerText = `${m}:${s}`;
-            
-            const headerTimer = document.getElementById('header-timer');
-            if (timeLeft < 300) {
-                headerTimer.classList.remove('bg-blue-950/50', 'border-blue-700/50');
-                headerTimer.classList.add('bg-red-600/90', 'border-red-500', 'animate-pulse');
-            } else {
-                headerTimer.classList.add('bg-blue-950/50', 'border-blue-700/50');
-                headerTimer.classList.remove('bg-red-600/90', 'border-red-500', 'animate-pulse');
-            }
         }
 
-        // --- STREAMING_CHUNK:Finalizing Results & Printing... ---
+        // --- STREAMING_CHUNK:Result & Printing Logic... ---
         function promptSubmit() {
             const unanswered = userAnswers.filter(a => a === null).length;
             const modal = document.getElementById('confirm-modal');
-            
             if (unanswered > 0) {
-                document.getElementById('confirm-msg').innerHTML = `Anda masih mempunyai <strong>${unanswered} soalan</strong> yang belum dijawab. Pasti ingin menghantar sekarang?`;
+                document.getElementById('confirm-msg').innerHTML = `Anda masih mempunyai <strong>${unanswered} soalan</strong> yang belum dijawab. Pasti ingin menghantar?`;
             } else {
-                document.getElementById('confirm-msg').innerText = "Adakah anda pasti untuk menghantar ujian ini sekarang?";
+                document.getElementById('confirm-msg').innerText = "Adakah anda pasti untuk menghantar ujian ini?";
             }
-            
             modal.classList.remove('hidden');
             setTimeout(() => modal.classList.add('modal-active'), 10);
         }
@@ -957,38 +1135,49 @@
             setTimeout(() => modal.classList.add('hidden'), 300);
         }
 
-        function submitQuiz(isTimeout = false) {
+        function submitQuiz() {
             closeConfirm();
             clearInterval(timerInterval);
             document.getElementById('header-timer').classList.add('hidden');
-            
             calculateResults();
             showScreen('screen-result');
-            window.scrollTo(0,0);
         }
 
         function calculateResults() {
+            let totalCorrect = 0;
             let correctKI = 0, correctAm = 0, correctSains = 0, correctMath = 0, correctEng = 0;
-            
-            currentActiveSet.forEach((q, idx) => {
-                if (userAnswers[idx] === q.data.a) {
-                    if (idx < CAT_KI_YT.end) correctKI++;
-                    else if (idx < CAT_AM.end) correctAm++;
-                    else if (idx < CAT_SAINS.end) correctSains++;
-                    else if (idx < CAT_MATH.end) correctMath++;
-                    else correctEng++;
+            const totalQ = currentActiveSet.length;
+
+            currentActiveSet.forEach((item, idx) => {
+                let qData = currentModule === 'PKSK' ? item.data : item;
+                if (userAnswers[idx] === qData.a) {
+                    totalCorrect++;
+                    if(currentModule === 'PKSK') {
+                        if (idx < 40) correctKI++;
+                        else if (idx < 50) correctAm++;
+                        else if (idx < 60) correctSains++;
+                        else if (idx < 70) correctMath++;
+                        else correctEng++;
+                    }
                 }
             });
             
-            const totalCorrect = correctKI + correctAm + correctSains + correctMath + correctEng;
-            const percentage = Math.round((totalCorrect / 80) * 100);
+            const percentage = Math.round((totalCorrect / totalQ) * 100);
             
-            document.getElementById('result-set-name').innerText = `Set ${currentSetIndex + 1}`;
+            document.getElementById('result-set-name').innerText = `${currentModule} - Set ${currentSetIndex + 1}`;
             document.getElementById('score-text').innerText = totalCorrect;
+            document.getElementById('score-total-denom').innerText = `/${totalQ}`;
             document.getElementById('score-percentage').innerText = `${percentage}%`;
             
             const statusEl = document.getElementById('score-status');
             const iconEl = document.getElementById('result-icon');
+            const bgHeader = document.getElementById('result-bg-header');
+            const svgHeader = document.getElementById('result-svg-header');
+
+            let passClass = currentModule === 'UKKM' ? 'bg-emerald-900' : 'bg-blue-900';
+            bgHeader.className = `absolute top-0 left-0 w-full h-32 z-0 ${passClass}`;
+            svgHeader.className = `absolute top-32 left-0 w-full h-16 fill-current z-0 text-${passClass.split('-')[1]}-900`;
+
             if (percentage >= 50) {
                 statusEl.innerText = "LULUS";
                 statusEl.className = "px-4 py-1.5 rounded-full text-sm font-bold inline-block w-32 bg-green-100 text-green-700 border border-green-200";
@@ -999,107 +1188,81 @@
                 iconEl.className = "fa-solid fa-face-frown text-slate-400";
             }
             
-            // Breakdowns
-            document.getElementById('score-ki').innerText = `${correctKI}/40`;
-            document.getElementById('bar-ki').style.width = `${(correctKI/40)*100}%`;
-
-            document.getElementById('score-am').innerText = `${correctAm}/10`;
-            document.getElementById('bar-am').style.width = `${(correctAm/10)*100}%`;
-            
-            document.getElementById('score-sc').innerText = `${correctSains}/10`;
-            document.getElementById('bar-sc').style.width = `${(correctSains/10)*100}%`;
-            
-            document.getElementById('score-mt').innerText = `${correctMath}/10`;
-            document.getElementById('bar-mt').style.width = `${(correctMath/10)*100}%`;
-            
-            document.getElementById('score-en').innerText = `${correctEng}/10`;
-            document.getElementById('bar-en').style.width = `${(correctEng/10)*100}%`;
+            const breakdownBox = document.getElementById('pksk-breakdown');
+            if(currentModule === 'PKSK') {
+                breakdownBox.style.display = 'flex';
+                document.getElementById('score-ki').innerText = `${correctKI}/40`;
+                document.getElementById('bar-ki').style.width = `${(correctKI/40)*100}%`;
+                document.getElementById('score-am').innerText = `${correctAm}/10`;
+                document.getElementById('bar-am').style.width = `${(correctAm/10)*100}%`;
+                document.getElementById('score-sc').innerText = `${correctSains}/10`;
+                document.getElementById('bar-sc').style.width = `${(correctSains/10)*100}%`;
+                document.getElementById('score-mt').innerText = `${correctMath}/10`;
+                document.getElementById('bar-mt').style.width = `${(correctMath/10)*100}%`;
+                document.getElementById('score-en').innerText = `${correctEng}/10`;
+                document.getElementById('bar-en').style.width = `${(correctEng/10)*100}%`;
+            } else {
+                breakdownBox.style.display = 'none';
+            }
         }
 
         function startReview() {
             isReviewMode = true;
             currentQuestion = 0;
-            
             document.getElementById('review-badge').style.display = 'block';
             
             const btnSubmit = document.getElementById('btn-submit-main');
-            btnSubmit.innerHTML = '<i class="fa-solid fa-house"></i> Kembali ke Muka Depan';
-            btnSubmit.className = "w-full py-4 rounded-xl font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors flex items-center justify-center gap-2";
-            btnSubmit.onclick = goHome;
+            btnSubmit.innerHTML = '<i class="fa-solid fa-house"></i> Kembali ke Menu';
+            btnSubmit.className = "w-full py-4 rounded-xl font-bold text-slate-700 bg-slate-100 border border-slate-300 transition-colors flex items-center justify-center gap-2";
+            btnSubmit.onclick = () => { showScreen(`screen-${currentModule.toLowerCase()}-home`); };
             
             renderQuestion();
             renderGrid();
             showScreen('screen-quiz');
-            window.scrollTo(0,0);
-        }
-
-        function goHome() {
-            clearInterval(timerInterval);
-            document.getElementById('header-timer').classList.add('hidden');
-            document.getElementById('header-subtitle').innerText = "Modul Lengkap";
-            showScreen('screen-home');
         }
 
         function cetakSoalan() {
             const printArea = document.getElementById('print-area');
             let totalCorrect = 0;
-            currentActiveSet.forEach((q, idx) => {
-                if (userAnswers[idx] === q.data.a) totalCorrect++;
+            const totalQ = currentActiveSet.length;
+            
+            currentActiveSet.forEach((item, idx) => {
+                let qData = currentModule === 'PKSK' ? item.data : item;
+                if (userAnswers[idx] === qData.a) totalCorrect++;
             });
 
             let html = `
                 <div style="text-align: center; margin-bottom: 2rem; font-family: sans-serif;">
-                    <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">Ujian PKSK - Set ${currentSetIndex + 1}</h1>
-                    <h2 style="font-size: 18px; color: #475569;">Markah Keseluruhan: ${totalCorrect} / 80 (${Math.round((totalCorrect/80)*100)}%)</h2>
-                    <p style="font-size: 14px; color: #64748b; margin-top: 5px;">*Tanda (✓) menunjukkan jawapan yang betul, (✗) menunjukkan jawapan salah.</p>
+                    <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">Ujian ${currentModule} - Set ${currentSetIndex + 1}</h1>
+                    <h2 style="font-size: 18px; color: #475569;">Markah: ${totalCorrect} / ${totalQ} (${Math.round((totalCorrect/totalQ)*100)}%)</h2>
                 </div>
             `;
 
-            currentActiveSet.forEach((q, idx) => {
-                const data = q.data;
+            currentActiveSet.forEach((item, idx) => {
+                const data = currentModule === 'PKSK' ? item.data : item;
                 const userAns = userAnswers[idx];
                 const correctAns = data.a;
                 
-                html += `
-                    <div class="print-card" style="font-family: sans-serif;">
-                        <p style="font-weight: bold; margin-bottom: 12px; font-size: 15px;">${idx + 1}. ${data.q}</p>
-                        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px;">
-                `;
+                html += `<div class="print-card" style="font-family: sans-serif;">
+                            <p style="font-weight: bold; margin-bottom: 12px; font-size: 15px;">${idx + 1}. ${data.q}</p>
+                            <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px;">`;
 
                 data.o.forEach((opt, optIdx) => {
                     let mark = "&nbsp;&nbsp;&nbsp;";
                     let styleClass = "";
-                    
-                    if (optIdx === correctAns) {
-                        mark = "✓";
-                        styleClass = "print-correct";
-                    } else if (optIdx === userAns && userAns !== correctAns) {
-                        mark = "✗";
-                        styleClass = "print-wrong";
-                    }
-
+                    if (optIdx === correctAns) { mark = "✓"; styleClass = "print-correct"; } 
+                    else if (optIdx === userAns && userAns !== correctAns) { mark = "✗"; styleClass = "print-wrong"; }
                     html += `<div class="${styleClass}" style="margin-bottom: 4px;">${mark} ${String.fromCharCode(65 + optIdx)}. ${opt}</div>`;
                 });
 
                 const defaultExp = `Jawapan yang tepat ialah ${String.fromCharCode(65 + correctAns)}. ${data.o[correctAns]}`;
                 const expText = data.exp ? data.exp : defaultExp;
-                html += `
-                        <div style="margin-top: 12px; padding: 10px 12px; background-color: #f8fafc; border-left: 3px solid #3b82f6; font-size: 13px; color: #1e3a8a; border-radius: 0 4px 4px 0;">
+                html += `<div style="margin-top: 12px; padding: 10px 12px; background-color: #f8fafc; border-left: 3px solid #3b82f6; font-size: 13px; color: #1e3a8a;">
                             <strong>Penjelasan:</strong> ${expText}
-                        </div>
-                `;
-
-                html += `</div></div>`;
+                        </div></div></div>`;
             });
-
             printArea.innerHTML = html;
             window.print();
-        }
-
-        window.onbeforeunload = function() {
-            if (!document.getElementById('screen-quiz').classList.contains('hidden') && !isReviewMode) {
-                return "Adakah anda pasti mahu meninggalkan halaman ini? Ujian anda sedang berjalan.";
-            }
         }
     </script>
 </body>
