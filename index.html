@@ -86,45 +86,40 @@
             </div>
             <div id="header-timer" class="hidden flex items-center gap-2 bg-blue-950/50 border border-blue-700/50 px-4 py-2 rounded-xl text-lg font-mono font-bold shadow-inner">
                 <i class="fa-regular fa-clock text-blue-300"></i>
-                <span id="timer-text">40:00</span>
+                <span id="timer-text">80:00</span>
             </div>
         </div>
     </header>
 
     <main class="flex-grow container mx-auto p-4 md:p-6 lg:max-w-6xl flex flex-col">
         
-        <!-- HOME SCREEN -->
         <div id="screen-home" class="flex-grow flex flex-col items-center justify-center animate-fade py-6">
             <div class="bg-white p-8 rounded-3xl shadow-xl w-full text-center border border-slate-100 relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-cyan-400"></div>
                 <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
                     <i class="fa-solid fa-layer-group text-3xl"></i>
                 </div>
-                <h2 class="text-3xl font-black text-slate-800 mb-3">Koleksi 10 Set Ujian PKSK</h2>
-                <p class="text-slate-600 mb-8 max-w-2xl mx-auto">Setiap set mengandungi 40 soalan (10 Pengetahuan Am, 10 Sains, 10 Matematik, 10 Bahasa Inggeris). Soalan sebenar daripada modul telah diagihkan secara rawak ke dalam setiap set. <br><span class="text-sm font-semibold text-emerald-600 mt-2 block"><i class="fa-solid fa-bolt"></i> Maklum balas jawapan serta-merta diaktifkan!</span></p>
+                <h2 class="text-3xl font-black text-slate-800 mb-3">Koleksi 5 Set Ujian PKSK</h2>
+                <p class="text-slate-600 mb-8 max-w-2xl mx-auto">Setiap set mengandungi 80 soalan lengkap merangkumi <strong>Bahagian A: Kecerdasan Insaniah</strong> (40 Soalan) dan <strong>Bahagian B: Intelek</strong> (10 Pengetahuan Am, 10 Sains, 10 Matematik, 10 Bahasa Inggeris). <br><span class="text-sm font-semibold text-emerald-600 mt-2 block"><i class="fa-solid fa-bolt"></i> Maklum balas jawapan serta-merta diaktifkan!</span></p>
                 
-                <!-- 10 Sets Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 w-full" id="sets-container">
                     <!-- Set buttons will be generated here by JS -->
                 </div>
             </div>
         </div>
 
-        <!-- QUIZ SCREEN -->
         <div id="screen-quiz" class="hidden flex-grow flex flex-col lg:flex-row gap-6 animate-fade">
             
-            <!-- Left Panel: Question Content -->
             <div class="w-full lg:w-3/4 flex flex-col gap-6">
                 
-                <!-- Category Badge & Progress -->
                 <div class="bg-white rounded-2xl shadow-sm p-4 md:px-8 border border-slate-200 flex justify-between items-center">
                     <div class="flex items-center gap-3">
                         <span id="question-category-icon" class="w-10 h-10 rounded-full flex items-center justify-center text-white bg-blue-500">
                             <i class="fa-solid fa-book"></i>
                         </span>
                         <div>
-                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest" id="question-number-text">Soalan 1 / 40</p>
-                            <h3 class="font-bold text-slate-700" id="question-category">Pengetahuan Am</h3>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest" id="question-number-text">Soalan 1 / 80</p>
+                            <h3 class="font-bold text-slate-700" id="question-category">Kecerdasan Insaniah</h3>
                         </div>
                     </div>
                     <div class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100" id="review-badge" style="display:none;">
@@ -132,9 +127,7 @@
                     </div>
                 </div>
 
-                <!-- Question Card -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 flex-grow flex flex-col relative overflow-hidden">
-                    <!-- Instant feedback banner -->
                     <div id="feedback-banner" class="absolute top-0 left-0 w-full h-1 bg-transparent transition-colors duration-300"></div>
 
                     <h2 class="text-lg md:text-xl font-semibold text-slate-800 mb-8 leading-relaxed" id="question-text">
@@ -145,14 +138,12 @@
                         <!-- Options generated here -->
                     </div>
 
-                    <!-- Explanation Box -->
                     <div id="explanation-box" class="mt-6 p-5 bg-blue-50 border border-blue-200 rounded-xl hidden">
                         <h4 class="font-bold text-blue-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-lightbulb text-yellow-500"></i> Penjelasan Jawapan</h4>
                         <p class="text-sm md:text-base text-blue-900 leading-relaxed" id="explanation-text"></p>
                     </div>
                 </div>
 
-                <!-- Bottom Navigation Bar -->
                 <div class="flex justify-between items-center">
                     <button onclick="prevQuestion()" id="btn-prev" class="px-6 py-3 rounded-xl font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                         <i class="fa-solid fa-arrow-left"></i> Sebelumnya
@@ -164,15 +155,15 @@
                 </div>
             </div>
 
-            <!-- Right Panel: Navigation Grid -->
             <div class="w-full lg:w-1/4 flex flex-col gap-6">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sticky top-24">
                     <h3 class="font-bold text-slate-800 mb-4 flex items-center justify-between">
                         Navigasi Soalan
-                        <span class="text-xs font-normal text-slate-500 bg-slate-100 px-2 py-1 rounded-md" id="answered-count">0/40</span>
+                        <span class="text-xs font-normal text-slate-500 bg-slate-100 px-2 py-1 rounded-md" id="answered-count">0/80</span>
                     </h3>
                     
-                    <div class="grid grid-cols-5 gap-2 mb-8" id="question-grid">
+                    <!-- Increased columns to fit 80 grids nicely -->
+                    <div class="grid grid-cols-5 md:grid-cols-5 gap-2 mb-8 max-h-[40vh] overflow-y-auto pr-2" id="question-grid">
                         <!-- Grid generated here -->
                     </div>
                     
@@ -185,10 +176,8 @@
             </div>
         </div>
 
-        <!-- RESULT SCREEN -->
         <div id="screen-result" class="hidden flex-grow flex items-center justify-center animate-fade py-10">
-            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-3xl w-full text-center border border-slate-100 relative overflow-hidden">
-                <!-- Decorative background elements -->
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-4xl w-full text-center border border-slate-100 relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-32 bg-blue-900 z-0"></div>
                 <svg class="absolute top-32 left-0 w-full h-16 text-blue-900 fill-current z-0" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,50 Q720,100 0,50 Z"></path></svg>
                 
@@ -201,20 +190,25 @@
                     <p class="text-slate-600 mb-10">Berikut adalah rumusan pencapaian anda bagi <span id="result-set-name" class="font-bold text-blue-600">Set</span>.</p>
                     
                     <div class="w-full flex flex-col md:flex-row gap-6 justify-center mb-10">
-                        <!-- Total Score -->
-                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm flex-1">
+                        
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm flex-1 flex flex-col items-center justify-center">
                             <div class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-2">Markah Keseluruhan</div>
-                            <div class="text-5xl font-black text-blue-900 mb-1"><span id="score-text">0</span><span class="text-3xl text-slate-400 font-medium">/40</span></div>
+                            <div class="text-5xl font-black text-blue-900 mb-1"><span id="score-text">0</span><span class="text-3xl text-slate-400 font-medium">/80</span></div>
                             <div class="text-xl font-bold mb-3" id="score-percentage">0%</div>
                             <div class="px-4 py-1.5 rounded-full text-sm font-bold inline-block w-32" id="score-status">
                                 STATUS
                             </div>
                         </div>
 
-                        <!-- Breakdown -->
                         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm flex-1 flex flex-col justify-center gap-3 text-left">
-                            <div class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">Pecahan Kategori</div>
+                            <div class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">Pecahan Kategori</div>
                             
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-700 text-sm"><i class="fa-solid fa-brain text-amber-500 mr-2"></i>Kecerdasan Insaniah</span>
+                                <span class="font-bold text-slate-800" id="score-ki">0/40</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-1.5 mb-2"><div id="bar-ki" class="bg-amber-500 h-1.5 rounded-full" style="width: 0%"></div></div>
+
                             <div class="flex justify-between items-center">
                                 <span class="text-slate-700 text-sm"><i class="fa-solid fa-earth-asia text-blue-500 mr-2"></i>Pengetahuan Am</span>
                                 <span class="font-bold text-slate-800" id="score-am">0/10</span>
@@ -256,11 +250,10 @@
             </div>
         </div>
 
-        <!-- PRINT AREA (Hidden on normal screen, visible on print) -->
+        <!-- Print Area -->
         <div id="print-area" class="hidden"></div>
     </main>
 
-    <!-- Custom Confirm Modal -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
         <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-sm w-full mx-4 transform scale-95 transition-transform duration-300 flex flex-col items-center text-center" id="confirm-box">
             <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mb-4">
@@ -276,9 +269,148 @@
     </div>
 
     <script>
-        // --- 1. SOALAN PENGETAHUAN AM (Kesemua 40 Soalan Jadual + 30 Soalan Popular) ---
+        // --- 0. KECERDASAN INSANIAH (Bahagian A) ---
+        const bankKI_MCQ = [
+            { q: "Apakah tindakan anda apabila kawan-kawan mempersendakan ritual keagamaan hindu 'kavadi' semasa perayaan Thaipusam?", o: ["Berasa tersinggung dan terus memarahi mereka.", "Berasa tidak terganggu dan membiarkan sahaja mereka.", "Sama-sama mengetawakan ritual tersebut.", "Menerangkan kepada mereka keperluan menghormati budaya kaum lain demi menjaga keharmonian negara."], a: 3 },
+            { q: "Salah seorang rakan sekelas anda telah menulis surat mengajak anda untuk berdua-duaan di bilik simpanan sekolah selepas waktu persekolahan. Apakah tindakan anda?", o: ["Menerima pelawaan tersebut dan berjumpa dengannya tanpa pengetahuan orang lain.", "Berasa teruja lalu mengajak rakan baik anda untuk menemani anda berjumpa dengannya.", "Dengan segera membuang surat tersebut dan menganggap tiada apa-apa yang berlaku.", "Menceritakan perkara ini kepada ibu atau bapa anda dan tidak berjumpa dengan rakan tersebut."], a: 3 },
+            { q: "Ayah anda sering merokok di dalam rumah dan kadang-kala di premis makanan. Bagaimanakah anda berdepan dengan situasi ini?", o: ["Berasa kesal mempunyai ayah yang tidak bertimbang rasa.", "Tidak terkesan dengan hal ini.", "Mencuba untuk memujuk ibu untuk menasihati ayah untuk berhenti merokok.", "Menegur ayah secara terus di khalayak ramai agar tidak lagi merokok."], a: 2 },
+            { q: "Anda adalah seorang muslim, salah seorang rakan anda yang berbangsa cina telah membawa kek bulan yang telah dibuat oleh ibunya. Apakah reaksi anda setelah dipelawa untuk mencuba kek tersebut?", o: ["Menerima pelawaan dan terus makan kek tersebut tanpa menyemak kandungannya.", "Mengucapkan terima kasih kepada rakan anda dan memastikan kandungan kek tersebut sebelum makan.", "Menolak pelawaan dan mengatakan pada rakan anda bahawa anda tidak boleh makan makanan daripada orang bukan muslim.", "Menerima kek tersebut dan dalam diam membuangnya."], a: 1 },
+            { q: "Sekiranya rakan anda sebagai ketua kelas tidak menjalani tugas dengan betul dan guru kelas tawarkan anda menggantikannya. Apa tindakan anda?", o: ["Menerima tawaran itu dan menjalankan tugas dengan penuh tanggungjawab.", "Menolak tawaran itu dan tidak memberikan sebarang maklum balas.", "Mencadangkan orang lain.", "Memarahi rakan anda secara berterusan."], a: 0 },
+            { q: "Apakah yang anda boleh lakukan jika ternampak pengemis di jalanan?", o: ["Memerhatikannya dengan rasa simpati.", "Menghulurkan sedikit wang atau makanan tanda prihatin.", "Menasihatinya agar berubah dan tidak malas bekerja.", "Mengabaikan dan memandang serong kepadanya."], a: 1 },
+            { q: "Kamu ternampak rakan kamu dibuli oleh pelajar lain. Apa tindakan paling selamat yang harus kamu lakukan?", o: ["Cuba meleraikannya seorang diri.", "Memberitahu secepat mungkin kepada warden atau guru.", "Menjerit meminta tolong.", "Bergabung membuli rakan tersebut."], a: 1 },
+            { q: "Apakah yang akan kamu lakukan jika kamu dapat tahu rakan baik kamu akan berpindah ke sekolah lain.", o: ["Menerimanya dengan hati terbuka dan mengucapkan selamat maju jaya kepadanya.", "Berasa sedih dan cuba memujuknya untuk tidak pergi.", "Tidak ambil tahu dan mencari kawan baharu.", "Memutuskan persahabatan sebelum dia pergi."], a: 0 },
+            { q: "Pada pendapat kamu, mengapakah rakyat Malaysia harus berdiri ketika lagu Negaraku dimainkan?", o: ["Untuk menyanyikan lagu Negaraku dengan penuh semangat.", "Untuk menunjukkan semangat patriotik dan cintakan negara Malaysia.", "Untuk menunjukkan bahawa kita rakyat Malaysia.", "Kerana ia merupakan arahan wajib yang membosankan."], a: 1 },
+            { q: "Apakah perkara yang akan anda lakukan jika orang di sebelah anda di dalam lif sedang merokok?", o: ["Menutup hidung sambil memandang lelaki tersebut.", "Menegur dengan baik orang tersebut supaya berhenti daripada merokok.", "Menghalau lelaki itu keluar dari lif itu.", "Menunjukkan tanda di larang merokok yang tertampal sambil memarahinya."], a: 1 },
+            { q: "Bagaimanakah cara anda hendak meminta balik duit yang anda pinjamkan kepada kawan anda setelah sekian lama?", o: ["Berjumpa dan menegurnya secara sinis.", "Berjumpa, mengajaknya berbual-bual lalu mengugutnya.", "Berjumpa dan memarahinya atas perbuatannya itu.", "Berjumpa, memintanya dengan sopan dan memberinya peluang atau tempoh untuk menjelaskan hutang."], a: 3 },
+            { q: "Apakah tindakan yang patut anda lakukan sekiranya guru yang sedang mengajar dalam talian tidak dapat didengari suara beliau?", o: ["Meninggalkan kelas tanpa memberitahu beliau.", "Menaip di ruangan komen dengan menyatakan ada masalah untuk mendengar pengajaran beliau.", "Menutup kamera dan melakukan aktiviti lain tanpa pengetahuan beliau.", "Memaklumkan terus kepada cikgu masalah yang dihadapi dengan sopan."], a: 3 },
+            { q: "Saya sering berprasangka terhadap rakan saya yang tidak membalas Whatsapp saya.", o: ["Saya akan menjauhinya dan menganggap dia membenci saya.", "Saya akan mencari kawan yang lebih baik daripadanya.", "Saya akan bertemu dengannya dan bertanya dengan baik kenapa dia tidak membalas mesej saya.", "Saya akan bertemu dan memarahinya."], a: 2 },
+            { q: "Kawan sekelas kamu mengajak kamu pergi ke tandas sekolah untuk menonton video daripada telefon bimbit yang dibawanya. Tindakan kamu ialah", o: ["Mengikutnya ke tandas sekolah lalu menonton bersama-sama.", "Merampas telefon bimbit itu dan menyimpannya ke dalam beg.", "Memarahi kawan lalu memecahkan telefon itu.", "Menegur sikapnya itu atau memberitahu guru kelas jika tidak dapat menyelesaikannya."], a: 3 },
+            { q: "Sebagai murid, apakah tindakan yang boleh kamu lakukan jika melihat ramai orang telah dijangkiti wabak Covid-19?", o: ["Membantu petugas 'frontliner' menguruskan pesakit.", "Menjaga diri daripada terkena jangkitan seperti mematuhi SOP dan menjaga kebersihan.", "Memberi komen negatif di media sosial tentang kenaikan kes.", "Melakukan aktiviti beriadah dan selalu bersenam."], a: 1 },
+            { q: "Apakah tindakan kamu jika melihat rakan sebelah kamu tidak sihat, selalu bersin dan tidak menutup mulutnya?", o: ["Bangun dan duduk di tempat lain.", "Membersihkan tempatnya dengan cecair sanitasi kuman.", "Segera melaporkan kepada guru kelas untuk dihantar pulang.", "Memberikannya tisu untuk mengelap hingusnya."], a: 2 },
+            { q: "Apakah yang patut anda lakukan jika anda berasa tidak sihat semasa mengikuti pelajaran di dalam kelas?", o: ["Berehat dan tidur di tempat duduk.", "Meminta izin guru untuk berehat di bilik rawatan.", "Mendapatkan ubat daripada makcik kantin sekolah.", "Memaklumkan kepada guru kelas dengan segera untuk mendapatkan rawatan."], a: 3 },
+            { q: "Apakah tindakan betul yang patut anda lakukan sewaktu berjumpa rakan di sekolah pada musim endemik?", o: ["Berjabat tangan dan memeluk rakan setelah lama tidak bertemu.", "Mengasingkan diri dan tidak mendekati sesiapa pun.", "Mematuhi SOP dengan mengekalkan penjarakan dan memakai pelitup muka.", "Meminta guru mengasingkan murid yang berpenyakit di bilik yang selamat."], a: 2 },
+            { q: "Pada pendapat kamu, mengapakah Kementerian Pendidikan Malaysia patut menawarkan kamu ke sekolah berasrama penuh?", o: ["Ada keinginan untuk berdikari dan tinggal di asrama.", "Semangat jati diri yang kental untuk berjaya berbanding rakan yang lain.", "Belajar hidup sendiri dan tidak mahu bergantung hidup pada ibu-bapa selalu.", "Mahu mengubah masa depan agar terus cemerlang dan menjadi inspirasi kepada pelajar-pelajar lain."], a: 3 },
+            { q: "Apakah tindakan pertama yang anda lakukan pada hari pertama anda tinggal di asrama?", o: ["Memerhatikan keadaan sekeliling dan berwaspada.", "Berdiam diri dan mengambil langkah berhati-hati.", "Menyesuaikan diri dan mencari kawan baharu untuk memotivasikan diri.", "Membuat perkara yang boleh menarik perhatian rakan."], a: 2 },
+            { q: "Jika anda merindui ibu bapa, apakah yang anda boleh lakukan jika tinggal di asrama?", o: ["Menelefon mereka setiap malam.", "Berdoa, sedekah Fatihah dan menelefon mereka jika ada masa terluang.", "Menampal gambar mereka di tepi katil.", "Menyuruh ibu bapa datang berjumpa selalu."], a: 1 },
+            { q: "Apakah matlamat sebenar anda ingin bersekolah di Sekolah Berasrama Penuh?", o: ["Membuktikan kepada ibu bapa boleh hidup berdikari.", "Mahu mendapatkan pendidikan yang terbaik serta mahu mengharumkan nama keluarga.", "Mendapat keputusan yang cemerlang dalam peperiksaan semata-mata.", "Menjadi pelajar yang cemerlang serta berusaha melakukan perkara yang terbaik demi masa depan."], a: 3 },
+            { q: "Yang manakah bukan kelebihan belajar di sekolah berasrama penuh?", o: ["Peluang mempelajari bahasa ketiga seperti bahasa Jepun atau Mandarin.", "Peluang aktif dalam bidang kokurikulum.", "Peluang pergi ke lawatan luar negara.", "Peluang untuk hidup berdikari tanpa mengharapkan orang lain."], a: 3 },
+            { q: "Apakah yang anda akan lakukan sekiranya melihat seorang kelainan upaya pergerakan (OKU) menghadapi kesukaran untuk menaiki tangga di sekolah?", o: ["Berhati-hati menaiki tangga untuk mengelakkan diri dari terlanggar OKU tersebut.", "Bertanyakan kepada beliau sekiranya memerlukan bantuan anda untuk menaiki tangga dan membantu beliau.", "Berasa simpati dan beredar segera dari tempat itu.", "Memohon bantuan guru untuk membantu OKU tersebut."], a: 1 },
+            { q: "Kelas anda telah menerima seorang pelajar pertukaran daripada negara Jepun. Bagaimanakah anda menyambut pelajar ini?", o: ["Mengalukan kehadiran pelajar ini dengan menegur dengan mesra dan mengajaknya berbual dan makan bersama.", "Memulaukan dia kerana pelajar ini tidak mampu bertutur dalam Bahasa Malaysia atau Bahasa Inggeris dengan baik.", "Berpakat dengan kawan-kawan anda untuk bergurau dan mengenakan pelajar Jepun ini.", "Menjauhkan diri kerana risau untuk membuat sahabat baru."], a: 0 },
+            { q: "Apakah perkara pertama yang anda lakukan di hari pertama anda tinggal di asrama?", o: ["Menelefon ibu dan ayah sepanjang hari.", "Menziarahi rumah guru.", "Memantau keadaan sekolah secara bersendirian.", "Berkenal-kenalan dengan rakan-rakan baharu."], a: 3 },
+            { q: "Siapakah orang yang patut anda ceritakan dahulu jika anda menghadapi masalah semasa tinggal di asrama?", o: ["Ibu bapa", "Rakan sebilik", "Mak cik kantin", "Pengetua"], a: 1 },
+            { q: "Anda terpilih untuk mewakili sekolah bertanding di luar negara. Apakah persiapan yang paling utama yang perlu anda lakukan?", o: ["Menyediakan pakaian dan peralatan secukupnya.", "Mendapatkan sumber kewangan yang cukup.", "Menabung dan berjimat dari awal.", "Mendapatkan bimbingan serta latihan yang secukupnya."], a: 3 },
+            { q: "Apakah perubahan yang anda mahu lakukan pada diri anda sejurus anda berjaya menempatkan diri sebagai pelajar sekolah berasrama penuh?", o: ["Membuktikan yang saya lebih bagus daripada orang lain.", "Membaiki kelemahan yang ada pada diri saya secara perlahan-lahan.", "Berubah menjadi orang yang lebih baik dan sentiasa bersedia.", "Meletakkan sasaran untuk berjaya mencapai matlamat peribadi tertentu sahaja."], a: 2 },
+            { q: "Apakah impian anda sebagai seorang pelajar asrama penuh?", o: ["Menjadi pelajar popular, dikenali ramai dan menjadi pelajar contoh.", "Mempunyai reputasi yang tinggi serta menjadi pelajar nombor satu.", "Aktif dalam setiap aktiviti yang ada di sekolah tanpa mengira pelajaran.", "Berjaya dalam setiap apa yang diceburi serta ada visi masa depan."], a: 3 },
+            { q: "Apakah keutamaan ciri-ciri pelajar asrama?", o: ["Pandai dan berjiwa besar", "Berwawasan tinggi dan berinovasi", "Bertanggungjawab dan bermotivasi tinggi", "Ceria dan bertenaga sentiasa"], a: 2 },
+            { q: "Apakah cabaran besar anda harus lalui jika menjadi seorang pelajar asrama?", o: ["Menguruskan waktu dengan bijak.", "Mendapatkan rehat dan makan yang cukup.", "Bersaing dengan rakan untuk menjadi pelajar terbaik.", "Meningkatkan stamina untuk melakukan aktiviti fizikal seharian."], a: 0 },
+            { q: "Yang manakah bukan rutin wajib pelajar asrama?", o: ["Mengemas katil dan bilik.", "Mencuci pinggan dan gelas selepas makan.", "Menonton televisyen di waktu senggang.", "Bersukan pada waktu petang."], a: 2 },
+            { q: "Tabiat manakah harus dicontohi semasa tinggal di asrama?", o: ["Berahsia masalah peribadi daripada kawan.", "Mengadakan perjumpaan tentang aktiviti sekolah bersama-sama.", "Berkongsi makanan jika terpaksa sahaja.", "Berdebat tentang sesuatu masalah kecil."], a: 1 },
+            { q: "Apakah tindakan anda apabila dipulau oleh rakan?", o: ["Bertanya kepada rakan apakah puncanya.", "Mengasingkan diri dan menangis.", "Memohon pertukaran sekolah segera.", "Membalas dendam terhadap mereka."], a: 0 },
+            { q: "Mengapakah sikap prihatin penting dalam membina hubungan baik dengan rakan?", o: ["Bagi mengelakkan cacian rakan.", "Agar diri kita akan disenangi rakan.", "Supaya mudah mendapat bantuan ketika susah.", "Menunjukkan kita lebih berkuasa."], a: 1 },
+            { q: "Cara terbaik yang patut anda lakukan jika diugut atau dibuli?", o: ["Memberitahu ibu bapa secara senyap-senyap.", "Mendapatkan bantuan rakan dan juga melaporkan kepada warden.", "Menuruti apa sahaja yang mereka mahukan demi keselamatan.", "Melawan mereka kembali dengan kekerasan."], a: 1 },
+            { q: "Sikap yang tidak patut ada sebagai seorang pelajar asrama?", o: ["Menunjukkan kehebatan dan kekuasaan terhadap orang lain.", "Prihatin dan senang memberi bantuan.", "Rajin dan bertanggungjawab dalam tugasan.", "Tolong-menolong antara satu sama lain."], a: 0 },
+            { q: "Apakah matlamat anda jika terpilih menjadi pelajar sekolah asrama penuh?", o: ["Menjadi pelajar yang hebat dan berprofil tinggi.", "Menjadi pelajar yang disenangi dan diteladani semata-mata.", "Menjadi pelajar cemerlang yang seimbang dan bermoral tinggi.", "Hanya untuk mewakili sukan asrama."], a: 2 },
+            { q: "Tujuan anda mendapatkan tempat di sekolah berasrama penuh?", o: ["Melarikan diri daripada kongkongan keluarga.", "Merasai pengalaman dan kehidupan baharu yang bebas.", "Menerima cabaran baharu untuk hidup berdikari dan berjaya.", "Memenuhi paksaan keluarga."], a: 2 },
+            { q: "Anda dipilih sebagai pengerusi kelab di sekolah anda.", o: ["Menolak jawatan itu kerana tidak mahu berdepan tugas yang banyak.", "Menerima jawatan itu sebagai satu amanah dan tanggungjawab yang perlu digalas.", "Menerima jawatan itu kerana tercabar atau dicabar rakan.", "Mengabaikan pelantikan tersebut."], a: 1 },
+            { q: "Apakah yang patut anda lakukan jika dilantik sebagai ketua?", o: ["Bekerja dengan penuh teliti tanpa penat lelah sendirian.", "Menunjukkan kehebatan dan ketokohan yang ada untuk dipuji.", "Menunjukkan kematangan dalam memberi arahan tegas.", "Menggerakan ahli dengan corak kepimpinan yang terbaik dan bertoleransi."], a: 3 },
+            { q: "Anda melihat rakan anda mencuri duit di kantin.", o: ["Dapatkan bantuan rakan dan saksi lalu laporkan kepada guru.", "Menegur dan mengugutnya supaya memulangkan duit.", "Melaporkan secara semberono tanpa bukti kukuh.", "Membiarkan sahaja kerana bukan duit anda."], a: 0 },
+            { q: "Anda ditegur oleh warden kerana melakukan kesalahan.", o: ["Menyatakan alasan demi alasan untuk menyelamatkan diri.", "Meyakinkannya serta menyatakan dengan bersungguh-sungguh bahawa anda tidak bersalah.", "Meminta maaf serta mengakui kesalahan dengan jujur.", "Berdiam diri dan tidak menunjukkan sebarang reaksi bersalah."], a: 2 },
+            { q: "Sikap apakah yang tidak patut ditunjukkan semasa berada di dalam kelas?", o: ["Bertegur sapa secara terkawal dengan rakan.", "Bergelak ketawa bersama rakan sambil menepuk-nepuk meja dan berbuat bising.", "Bercakap secara sopan dan bermaruah.", "Menunjukkan kematangan dan disiplin yang tinggi dalam tugasan."], a: 1 },
+            { q: "Apakah sikap yang perlu ada sebagai pelajar asrama penuh?", o: ["Sekadar berdaya saing dengan sesiapa sahaja.", "Sentiasa peka dan melakukan penambahbaikan ke atas diri sendiri.", "Sentiasa pasrah dengan ujian dan keadaan sekeliling.", "Mempunyai kesedaran untuk tidur awal setiap hari."], a: 1 },
+            { q: "Apakah tindakan paling baik jika rakan asrama anda diserang penyakit berjangkit?", o: ["Meminta kebenaran warden agar dia dihantar balik ke rumah bagi mengelak jangkitan.", "Merawat rakan tersebut dengan sendiri di bilik.", "Mendapatkan perlindungan di tempat yang selamat untuk diri anda sahaja.", "Membiarkan rakan tersebut tanpa peduli."], a: 0 },
+            { q: "Anda berasa tidak sihat dan perlukan rawatan. Apakah tindakan pertama anda?", o: ["Melakukan sendiri ujian pengesanan Covid-19 dalam bilik.", "Mendiamkan diri menahan sakit.", "Mendapatkan bantuan guru atau warden untuk tindakan perubatan lanjut.", "Mengambil ubat kawan tanpa preskripsi."], a: 2 },
+            { q: "Yang manakah tidak sesuai dilakukan jika anda hendak mengamalkan SOP kesihatan?", o: ["Sentiasa memakai pelitup muka di kawasan ramai.", "Sentiasa memakai pensanitasi tangan jika memegang sesuatu objek umum.", "Melibatkan diri dengan aktiviti yang sesak dan padat dengan orang ramai secara bebas.", "Mencuci tangan dengan kerap."], a: 2 },
+            { q: "Tindakan anda yang tidak betul jika anda mengalami demam?", o: ["Terus berbual dan berkumpul bersama rakan-rakan yang lain.", "Membiarkan pakaian anda tidak bercampur dengan pakaian rakan sebilik.", "Berehat serta mengasingkan diri dengan rakan sebilik buat sementara waktu.", "Memakai pelitup muka semasa ke tandas."], a: 0 }
+        ];
+
+        const dataKeperibadian = [
+            {q: "Adakah anda suka hidup berdikari?", a: 0},
+            {q: "Adakah anda suka bergaul dengan pelbagai lapisan masyarakat?", a: 0},
+            {q: "Matlamat anda ke asrama penuh adalah untuk menunjuk hebat berbanding rakan lain.", a: 1},
+            {q: "Ibu bapa memaksa anda adalah faktor utama anda pergi ke asrama penuh.", a: 1},
+            {q: "Anda suka berkawan dan sentiasa mahu mengenali kawan baharu.", a: 0},
+            {q: "Anda lebih suka kerja bersendirian dan mengelak kerja berpasukan.", a: 1},
+            {q: "Anda mampu menyelesaikan masalah tanpa terlalu mengharap bantuan orang.", a: 0},
+            {q: "Anda seorang yang kreatif dan suka pada elemen reka cipta.", a: 0},
+            {q: "Anda berminat pada inovasi dan berfikir tentang menghasilkan sesuatu yang baharu.", a: 0},
+            {q: "Anda mungkin agak pendiam pada mulanya namun tidak bersikap sombong.", a: 0},
+            {q: "Saya boleh melakukan tugasan harian tanpa sentiasa disuruh atau mengharap bantuan.", a: 0},
+            {q: "Saya minat nombor dan sabar cuba menyelesaikan soalan matematik.", a: 0},
+            {q: "Saya minat bersukan dan bersemangat mewakili pasukan.", a: 0},
+            {q: "Saya sentiasa bersikap optimis dan berfikiran jauh ke hadapan.", a: 0},
+            {q: "Saya mampu memberikan idea secara spontan dalam perbincangan.", a: 0},
+            {q: "Saya sedia bercakap dan memberi pandangan di hadapan orang ramai.", a: 0},
+            {q: "Saya mudah berasa kecil hati dan tersinggung jika ditegur oleh guru.", a: 1},
+            {q: "Adakah anda berazam menjadi anak harapan yang membanggakan keluarga?", a: 0},
+            {q: "Matlamat asas masuk MRSM/SBP hanya semata-mata untuk menjadi jutawan.", a: 1},
+            {q: "Saya terlalu mudah rasa gugup jika diarahkan bercakap.", a: 1},
+            {q: "Saya sedia dan suka menggalas tanggungjawab jika dilantik menjadi ketua.", a: 0},
+            {q: "Saya mempunyai minat mendalam untuk menjadi pemimpin yang baik.", a: 0},
+            {q: "Saya komited menjalankan tugas andai diberikan amanah.", a: 0},
+            {q: "Saya boleh merancang dan menguruskan masa dengan berkesan.", a: 0},
+            {q: "Saya sentiasa berusaha menepati masa dan benci akan kelewatan.", a: 0},
+            {q: "Saya ialah seorang yang sentiasa berpegang teguh pada janji.", a: 0},
+            {q: "Sikap jujur dan amanah amat penting dalam prinsip hidup saya.", a: 0},
+            {q: "Saya sangat mementingkan sikap bertanggungjawab.", a: 0},
+            {q: "Saya seorang kawan yang boleh dipercayai dan sedia membantu dengan ikhlas.", a: 0},
+            {q: "Saya hanya berminat pada kuasa dan suka berjawatan tinggi.", a: 1},
+            {q: "Saya boleh menyesuaikan diri hidup di asrama tanpa ibubapa di sisi.", a: 0},
+            {q: "Saya sentiasa menghargai dan suka kepada kelestarian alam.", a: 0},
+            {q: "Saya seorang yang bersikap ihsan terhadap haiwan.", a: 0},
+            {q: "Saya suka menghabiskan masa berjam-jam bermain permainan video tanpa henti.", a: 1},
+            {q: "Saya mempunyai minat yang tinggi untuk menguasai pelbagai bahasa.", a: 0},
+            {q: "Saya bersedia memperbaiki dan bertutur bahasa Inggeris dengan lebih baik.", a: 0},
+            {q: "Saya mahu dan berusaha menguasai lebih daripada dua bahasa.", a: 0},
+            {q: "Saya cuba menjadi seorang yang peramah dan mudah dihubungi.", a: 0},
+            {q: "Saya sentiasa cuba bertimbang rasa agar membuat keputusan yang betul.", a: 0},
+            {q: "Saya akan mendiamkan diri dan lari jika ternampak kawan dibuli.", a: 1},
+            {q: "Saya mampu mengawal emosi marah walaupun situasi tegang di pihak saya.", a: 0},
+            {q: "Saya terlalu pemalu dan sentiasa susah untuk mesra dengan orang baharu.", a: 1},
+            {q: "Saya terlalu mudah marah jika seseorang menegur kesalahan saya.", a: 1},
+            {q: "Saya suka memendam perasaan dan mengelak berkongsi masalah kepada sesiapa pun.", a: 1},
+            {q: "Saya cuba kekal bersikap positif ketika menghadapi tekanan atau masalah.", a: 0},
+            {q: "Saya sentiasa berasa rendah diri yang teruk dan terus mengalah jika dikritik.", a: 1},
+            {q: "Saya malas bekerja jika tiada orang yang sentiasa memberi motivasi kepada saya.", a: 1},
+            {q: "Saya sentiasa bermuhasabah dan mengambil pengajaran dari setiap kesilapan.", a: 0},
+            {q: "Saya kerap terburu-buru mengambil tindakan tanpa memikirkan padahnya.", a: 1},
+            {q: "Saya cepat hilang pertimbangan dan panik jika berdepan situasi cemas.", a: 1},
+            {q: "Saya sering terganggu emosi dan susah tidur jika memikirkan masalah.", a: 1},
+            {q: "Saya menggemari aktiviti fizikal, aktiviti luar dan beriadah.", a: 0},
+            {q: "Saya sering tidak mahu mengaku salah kerana sangat takut dihukum.", a: 1},
+            {q: "Saya rajin berfikir untuk menyumbang idea pembaharuan.", a: 0},
+            {q: "Saya akan berfikir panjang mengenai akibat sebelum bertindak.", a: 0},
+            {q: "Saya seorang yang tidak sabar dan mahukan segala-galanya segera.", a: 1},
+            {q: "Saya cepat memberontak apabila hal yang berlaku tidak menyebelahi saya.", a: 1},
+            {q: "Saya memiliki kesedaran tinggi untuk memajukan diri dari semasa ke semasa.", a: 0},
+            {q: "Saya amat sayangkan ibu bapa saya dan menghormati mereka.", a: 0},
+            {q: "Saya kerap dengan sengaja menyakiti hati ibu bapa saya.", a: 1},
+            {q: "Saya berani menerima cabaran dan mencari jalan berdepan masalah.", a: 0},
+            {q: "Saya dapat mengawal pernafasan dan bertenang ketika ujian melanda.", a: 0},
+            {q: "Saya mudah gopoh dan sering melatah dalam pelbagai hal yang mengejut.", a: 1},
+            {q: "Saya akan menggelabah teruk jika ditugaskan perkara yang saya tidak pernah lakukan.", a: 1},
+            {q: "Saya hanya ikhlas bertugas semata-mata untuk mendapat perhatian dan pujian orang.", a: 1},
+            {q: "Sokongan dan galakan membuatkan saya lebih bersemangat, namun saya tetap boleh memotivasikan diri.", a: 0},
+            {q: "Walaupun saya pandai, saya lebih suka merendah diri berbanding menonjol bongkak.", a: 0},
+            {q: "Saya lebih suka menjadi pemerhati diam daripada banyak bercakap kosong.", a: 0},
+            {q: "Saya menjaga pertuturan agar disenangi dan pandai mengambil hati orang.", a: 0},
+            {q: "Prinsip saya adalah pengurusan masa, menjadikan saya sentiasa menepati jadual.", a: 0},
+            {q: "Saya suka bekerja bersama mereka yang serius dan bersungguh dalam tugasan.", a: 0},
+            {q: "Saya benci penipuan dan amat mementingkan nilai kejujuran.", a: 0},
+            {q: "Saya boleh menguruskan pakaian dan jadual peribadi saya sendiri.", a: 0},
+            {q: "Saya sangat malas dan jarang bersukan walau dipelawa.", a: 1},
+            {q: "Saya seorang 'kaki bangku' yang cuma mahu mengurung diri di bilik asrama.", a: 1},
+            {q: "Saya sedia jika dipanggil untuk mewakili acara sukan mahupun akademik.", a: 0},
+            {q: "Saya anti-riadah dan menolak sebarang aktiviti fizikal.", a: 1},
+            {q: "Saya boleh berdikari seperti pandai menyediakan hidangan ringkas.", a: 0},
+            {q: "Saya berani mengaku kesalahan dan sedia untuk dibetulkan.", a: 0},
+            {q: "Bilik saya selalu bersepah dan saya membiarkannya kotor.", a: 1}
+        ];
+
+        const bankKI_YT = dataKeperibadian.map(item => ({ q: item.q, o: ["Ya", "Tidak"], a: item.a, exp: "Penilaian sahsiah sekolah berasrama amat menitikberatkan kualiti kepimpinan, etika kejujuran, semangat berdikari, kelestarian fizikal serta ketahanan emosi seseorang pelajar." }));
+
+
+        // --- 1. SOALAN PENGETAHUAN AM ---
         const bankPA = [
-            // 40 SOALAN DARI JADUAL BAHAGIAN AWAL PDF
             { q: "Malaysia pernah menjadi pengerusi bagi Pertubuhan Kerjasama Islam (OIC). Ya atau tidak?", o: ["Ya", "Tidak", "Tidak Pernah", "Bukan Ahli"], a: 0 },
             { q: "Apakah kemuncak tertinggi di Banjaran Titiwangsa?", o: ["Gunung Kinabalu", "Gunung Tahan", "Gunung Korbu", "Gunung Bintang"], a: 2 },
             { q: "Banci Penduduk dan Perumahan Malaysia dilaksanakan setiap 10 tahun. Bilakah kali terakhir Banci Penduduk dan Perumahan Malaysia diadakan?", o: ["Tahun 2000", "Tahun 2010", "Tahun 2020", "Tahun 2025"], a: 2 },
@@ -319,8 +451,7 @@
             { q: "Apakah cogan yang tertera pada Jata Negara?", o: ["Bersekutu Bertambah Mutu", "Maju dan Sejahtera", "Cekap dan Amanah", "Bersatu Teguh Bercerai Roboh"], a: 0 },
             { q: "Dewan Undangan Negeri (DUN) akan terbubar secara automatik selepas _______ tahun.", o: ["Tiga", "Empat", "Lima", "Enam"], a: 2 },
             { q: "Apakah bunga kebangsaan Malaysia?", o: ["Bunga Kertas", "Bunga Mawar", "Bunga Raya", "Bunga Orkid"], a: 2 },
-
-            // 30 SOALAN POPULAR DARI PDF
+            // Soalan Popular PA
             { q: "Siapakah Perdana Menteri yang memperkenalkan konsep 1Malaysia?", o: ["Tun Dr. Mahathir Mohamad", "Tun Abdullah Ahmad Badawi", "Dato' Sri Mohd Najib Tun Abdul Razak", "Dato' Seri Ismail Sabri Yaakob"], a: 2 },
             { q: "Perisian komputer yang manakah digunakan untuk memudahkan pengurusan dan pengiraan data?", o: ["Microsoft Word", "Microsoft Powerpoint", "Microsoft Excel", "Microsoft Team"], a: 2 },
             { q: "Apakah cogan kata yang tertera di Jata Negara Malaysia?", o: ["Tegas, Cekap, Amanah", "Bersekutu Bertambah Mutu", "Majulah Negara Malaysia", "Keranamu Malaysia"], a: 1 },
@@ -353,7 +484,7 @@
             { q: "Tarian terkenal dalam kalangan Masyarakat Kadazan Dusun...", o: ["Kapit", "Sumazau", "Ngajat", "Ulik Mayang"], a: 1 }
         ];
 
-        // --- 2. SOALAN SAINS (39 Soalan dari PDF) ---
+        // --- 2. SOALAN SAINS ---
         const bankSC = [
             { q: "Antara ciri haiwan mamalia (seperti kucing) ialah...", o: ["Bertelur dan menjaga telur", "Mempunyai sisik tebal", "Melahirkan anak dan menyusu", "Mempunyai tanduk keras"], a: 2 },
             { q: "Laluan udara pernafasan: Hidung -> X -> Y. Apakah X dan Y?", o: ["Mulut, Peparu", "Trakea, Peparu", "Peparu, Trakea", "Peparu, Salur udara"], a: 1 },
@@ -396,7 +527,7 @@
             { q: "Aktiviti pertanian yang menggunakan teknologi mesin moden?", o: ["Membajak guna kerbau", "Menyiram manual", "Menuai menggunakan jentera penuai", "Mencangkul"], a: 2 }
         ];
 
-        // --- 3. SOALAN MATEMATIK (30 Soalan dari PDF) ---
+        // --- 3. SOALAN MATEMATIK ---
         const bankMT = [
             { q: "Encik Kamal membeli 12 batang paip sama panjang. Jumlah 49.8m. Berapakah panjang sebatang paip?", o: ["4.08 m", "4.15 m", "4.16 m", "4.21 m"], a: 1, exp: "<b>Jalan Kira:</b><br>Jumlah panjang = 49.8 m<br>Bil. paip = 12<br>49.8 m ÷ 12 = <b>4.15 m</b>" },
             { q: "Tukarkan pecahan 2 1/4 kepada bentuk peratusan.", o: ["225%", "325%", "303%", "420%"], a: 0, exp: "<b>Jalan Kira:</b><br>2 1/4 = 9/4<br>(9 ÷ 4) × 100% = <b>225%</b>" },
@@ -430,9 +561,8 @@
             { q: "1674 kereta diagih sama ke 6 negeri. Jumlah diterima oleh 4 negeri?", o: ["1116", "1136", "1216", "1336"], a: 0, exp: "<b>Jalan Kira:</b><br>Bilangan kereta diterima 1 negeri = 1674 ÷ 6 = 279 buah.<br>Jumlah diterima 4 negeri = 279 × 4 = <b>1116 buah</b>" }
         ];
 
-        // --- 4. SOALAN BAHASA INGGERIS (60 Soalan dari PDF Set 1,2,3) ---
+        // --- 4. SOALAN BAHASA INGGERIS ---
         const bankEN = [
-            // Set 1
             { q: "Wardina is a ________. She loves to read books so much.", o: ["bookshelf", "bookseller", "bookworm", "bookcase"], a: 2 },
             { q: "Everyday, Mr Samuel buys ________ to get the news of the day.", o: ["newspapers", "newsprint", "notebooks", "postcards"], a: 0 },
             { q: "Charlie writes the tips given by the speaker in his ________.", o: ["blackboard", "textbook", "cardboard", "notebook"], a: 3 },
@@ -453,7 +583,6 @@
             { q: "True or False: The whole family went to the airport to fetch sister.", o: ["True", "False", "Not stated", "Maybe"], a: 1 },
             { q: "True or False: Forty five minutes later, the sister appeared.", o: ["True", "False", "Not stated", "Maybe"], a: 1 },
             { q: "True or False: The sister brought home three huge luggage.", o: ["True", "False", "Not stated", "Maybe"], a: 0 },
-            // Set 2
             { q: "Mrs Shan baked a ________ for her son's birthday.", o: ["cheeseburger", "cheesecake", "jellybean", "soybean"], a: 1 },
             { q: "The wedding event will be held in the ________.", o: ["storeroom", "bookshop", "ballroom", "bedroom"], a: 2 },
             { q: "The baker uses a ________ to mix the batter.", o: ["knife", "grater", "peeler", "spatula"], a: 3 },
@@ -474,7 +603,6 @@
             { q: "Even though skydiving is thrilling, she is as ________.", o: ["cute as kitten", "shiny as pin", "innocent as lamb", "cool as a cucumber"], a: 3 },
             { q: "Lina decides to learn how to sew. This sentence is in...", o: ["Present simple", "Past simple", "Present Continuous", "Past Continuous"], a: 0 },
             { q: "Kamal was sleeping. This sentence is in...", o: ["Present simple", "Past simple", "Present Continuous", "Past Continuous"], a: 1 },
-            // Set 3
             { q: "Which is NOT a dessert?", o: ["cake", "fruit juice", "ice cream", "pudding"], a: 1 },
             { q: "Azlan promised to change. He promised to ________.", o: ["look before leap", "turn over a new leaf", "beat clock", "put foot in mouth"], a: 1 },
             { q: "'Frightened' has the same meaning EXCEPT...", o: ["scared", "upset", "joyful", "afraid"], a: 2 },
@@ -497,11 +625,10 @@
             { q: "________ Salim ________ Akhmal are in the hall.", o: ["Either, or", "Either, nor", "Neither, or", "Neither, nor"], a: 3 }
         ];
 
-        // --- 5. DATA GENERATION: CREATE 10 SETS OF 40 QUESTIONS ---
+        // --- STREAMING_CHUNK:Preparing Sets & Shuffling Data... ---
         const ALL_SETS = [];
-        const NUM_SETS = 10;
+        const NUM_SETS = 5;
 
-        // Fungsi rombakan (shuffle) untuk pelbagaikan soalan secara berbeza setiap set
         function shuffleArray(array) {
             let shuffled = [...array];
             for (let i = shuffled.length - 1; i > 0; i--) {
@@ -514,13 +641,17 @@
         for (let i = 0; i < NUM_SETS; i++) {
             let setQuestions = [];
             
-            // Soalan akan diagihkan secara rawak (berbeza) bagi setiap set
+            // Rawakkan semua bank
+            let randomKIMCQ = shuffleArray(bankKI_MCQ);
+            let randomKIYT = shuffleArray(bankKI_YT);
             let randomPA = shuffleArray(bankPA);
             let randomSC = shuffleArray(bankSC);
             let randomMT = shuffleArray(bankMT);
             let randomEN = shuffleArray(bankEN);
             
-            // Masukkan 10 soalan untuk setiap bahagian
+            // Masukkan tepat 80 soalan per set
+            for (let j = 0; j < 20; j++) setQuestions.push({ cat: 'KI_MCQ', data: randomKIMCQ[j] });
+            for (let j = 0; j < 20; j++) setQuestions.push({ cat: 'KI_YT', data: randomKIYT[j] });
             for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'PA', data: randomPA[j] });
             for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'SC', data: randomSC[j] });
             for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'MT', data: randomMT[j] });
@@ -536,17 +667,21 @@
         let userAnswers = [];
         let isReviewMode = false;
         
-        const TOTAL_TIME = 40 * 60; // 40 minutes in seconds
+        const TOTAL_TIME = 80 * 60; // 80 minutes
         let timeLeft = TOTAL_TIME;
         let timerInterval;
 
-        // Categories Configuration
-        const CAT_AM = { name: "Pengetahuan Am", icon: "fa-earth-asia", bg: "bg-blue-500", color: "text-blue-500", end: 10 };
-        const CAT_SAINS = { name: "Sains", icon: "fa-flask", bg: "bg-teal-500", color: "text-teal-500", end: 20 };
-        const CAT_MATH = { name: "Matematik", icon: "fa-calculator", bg: "bg-indigo-500", color: "text-indigo-500", end: 30 };
-        const CAT_ENG = { name: "Bahasa Inggeris", icon: "fa-language", bg: "bg-purple-500", color: "text-purple-500", end: 40 };
+        // Categories Configuration untuk 80 soalan
+        const CAT_KI_MCQ = { name: "Kecerdasan Insaniah (Situasi)", icon: "fa-brain", bg: "bg-amber-500", color: "text-amber-500", end: 20 };
+        const CAT_KI_YT = { name: "Kecerdasan Insaniah (Keperibadian)", icon: "fa-user-check", bg: "bg-orange-500", color: "text-orange-500", end: 40 };
+        const CAT_AM = { name: "Pengetahuan Am", icon: "fa-earth-asia", bg: "bg-blue-500", color: "text-blue-500", end: 50 };
+        const CAT_SAINS = { name: "Sains", icon: "fa-flask", bg: "bg-teal-500", color: "text-teal-500", end: 60 };
+        const CAT_MATH = { name: "Matematik", icon: "fa-calculator", bg: "bg-indigo-500", color: "text-indigo-500", end: 70 };
+        const CAT_ENG = { name: "Bahasa Inggeris", icon: "fa-language", bg: "bg-purple-500", color: "text-purple-500", end: 80 };
 
         function getCategoryInfo(index) {
+            if (index < CAT_KI_MCQ.end) return CAT_KI_MCQ;
+            if (index < CAT_KI_YT.end) return CAT_KI_YT;
             if (index < CAT_AM.end) return CAT_AM;
             if (index < CAT_SAINS.end) return CAT_SAINS;
             if (index < CAT_MATH.end) return CAT_MATH;
@@ -557,6 +692,7 @@
             renderSetsGrid();
         };
 
+        // --- STREAMING_CHUNK:Rendering Set Selection... ---
         function renderSetsGrid() {
             const container = document.getElementById('sets-container');
             container.innerHTML = '';
@@ -579,9 +715,8 @@
             const screen = document.getElementById(screenId);
             screen.classList.remove('hidden');
             
-            // Reset animation
             screen.classList.remove('animate-fade');
-            void screen.offsetWidth; // trigger reflow
+            void screen.offsetWidth; 
             screen.classList.add('animate-fade');
         }
 
@@ -591,7 +726,6 @@
             
             document.getElementById('header-subtitle').innerText = `Set ${setIndex + 1}`;
             
-            // Reset state
             currentQuestion = 0;
             userAnswers = new Array(currentActiveSet.length).fill(null);
             isReviewMode = false;
@@ -603,7 +737,6 @@
             document.getElementById('btn-submit-main').className = "w-full py-4 rounded-xl font-bold text-white bg-emerald-500 hover:bg-emerald-600 shadow-md shadow-emerald-500/20 transition-colors flex items-center justify-center gap-2";
             document.getElementById('btn-submit-main').onclick = promptSubmit;
             
-            // Reset feedback banner
             document.getElementById('feedback-banner').className = "absolute top-0 left-0 w-full h-1 bg-transparent transition-colors duration-300";
 
             renderQuestion();
@@ -613,20 +746,18 @@
             window.scrollTo(0,0);
         }
 
+        // --- STREAMING_CHUNK:Rendering Questions Interface... ---
         function renderQuestion() {
             const activeData = currentActiveSet[currentQuestion].data;
             const catInfo = getCategoryInfo(currentQuestion);
             
-            // Update Headers
-            document.getElementById('question-number-text').innerText = `Soalan ${currentQuestion + 1} / 40`;
+            document.getElementById('question-number-text').innerText = `Soalan ${currentQuestion + 1} / 80`;
             document.getElementById('question-category').innerText = catInfo.name;
             document.getElementById('question-category-icon').className = `w-10 h-10 rounded-full flex items-center justify-center text-white ${catInfo.bg}`;
             document.getElementById('question-category-icon').innerHTML = `<i class="fa-solid ${catInfo.icon}"></i>`;
             
-            // Render Text
             document.getElementById('question-text').innerText = activeData.q;
             
-            // Render Options
             const container = document.getElementById('options-container');
             container.innerHTML = '';
             
@@ -667,18 +798,15 @@
                 `;
             });
             
-            // Explanation Box Logic (Only visible in Review Mode)
             const expBox = document.getElementById('explanation-box');
             if (isReviewMode) {
                 expBox.classList.remove('hidden');
-                // Auto-generate default explanation if 'exp' is not provided in question bank
                 const defaultExp = `Jawapan yang tepat ialah <strong>${String.fromCharCode(65 + activeData.a)}. ${activeData.o[activeData.a]}</strong>.`;
                 document.getElementById('explanation-text').innerHTML = activeData.exp ? activeData.exp : defaultExp;
             } else {
                 if (expBox) expBox.classList.add('hidden');
             }
             
-            // Update Instant Feedback Banner
             const banner = document.getElementById('feedback-banner');
             if (isAnswered) {
                 if (userAnswers[currentQuestion] === activeData.a) {
@@ -690,10 +818,9 @@
                 banner.className = "absolute top-0 left-0 w-full h-1.5 bg-transparent transition-colors duration-300";
             }
             
-            // Update Navigation Buttons
             document.getElementById('btn-prev').disabled = currentQuestion === 0;
             const btnNext = document.getElementById('btn-next');
-            if (currentQuestion === 39) {
+            if (currentQuestion === 79) {
                 btnNext.disabled = true;
                 btnNext.classList.add('opacity-50');
             } else {
@@ -706,17 +833,13 @@
 
         function handleOptionClick(idx) {
             if (isReviewMode || userAnswers[currentQuestion] !== null) return;
-            
-            // Save answer instantly
             userAnswers[currentQuestion] = idx;
-            
-            // Re-render instantly for color feedback
             renderQuestion();
             updateAnsweredCount();
         }
 
         function nextQuestion() {
-            if (currentQuestion < 39) {
+            if (currentQuestion < 79) {
                 currentQuestion++;
                 renderQuestion();
             }
@@ -737,10 +860,11 @@
             }
         }
 
+        // --- STREAMING_CHUNK:Rendering Navigation Grid & Interaction... ---
         function renderGrid() {
             const grid = document.getElementById('question-grid');
             grid.innerHTML = '';
-            for(let i=0; i<40; i++) {
+            for(let i=0; i<80; i++) {
                 grid.innerHTML += `
                     <button id="grid-btn-${i}" onclick="goToQuestion(${i})" class="w-10 h-10 rounded-lg border font-semibold text-sm flex items-center justify-center transition-all">
                         ${i + 1}
@@ -752,11 +876,10 @@
         }
 
         function updateGridHighlight() {
-            for(let idx=0; idx<40; idx++) {
+            for(let idx=0; idx<80; idx++) {
                 const btn = document.getElementById(`grid-btn-${idx}`);
                 if (!btn) continue;
                 
-                // Clear existing classes
                 btn.className = "w-10 h-10 rounded-lg border font-semibold text-sm flex items-center justify-center transition-all";
                 
                 let isAnswered = userAnswers[idx] !== null;
@@ -772,7 +895,6 @@
                     btn.classList.add('bg-slate-50', 'text-slate-500', 'border-slate-200', 'hover:bg-slate-100');
                 }
                 
-                // Current highlight
                 if (idx === currentQuestion) {
                     btn.classList.add('ring-2', 'ring-offset-2', 'ring-blue-500');
                 }
@@ -781,7 +903,7 @@
 
         function updateAnsweredCount() {
             const count = userAnswers.filter(a => a !== null).length;
-            document.getElementById('answered-count').innerText = `${count}/40`;
+            document.getElementById('answered-count').innerText = `${count}/80`;
         }
 
         function startTimer() {
@@ -814,6 +936,7 @@
             }
         }
 
+        // --- STREAMING_CHUNK:Finalizing Results & Printing... ---
         function promptSubmit() {
             const unanswered = userAnswers.filter(a => a === null).length;
             const modal = document.getElementById('confirm-modal');
@@ -845,19 +968,20 @@
         }
 
         function calculateResults() {
-            let correctAm = 0, correctSains = 0, correctMath = 0, correctEng = 0;
+            let correctKI = 0, correctAm = 0, correctSains = 0, correctMath = 0, correctEng = 0;
             
             currentActiveSet.forEach((q, idx) => {
                 if (userAnswers[idx] === q.data.a) {
-                    if (idx < CAT_AM.end) correctAm++;
+                    if (idx < CAT_KI_YT.end) correctKI++;
+                    else if (idx < CAT_AM.end) correctAm++;
                     else if (idx < CAT_SAINS.end) correctSains++;
                     else if (idx < CAT_MATH.end) correctMath++;
                     else correctEng++;
                 }
             });
             
-            const totalCorrect = correctAm + correctSains + correctMath + correctEng;
-            const percentage = Math.round((totalCorrect / 40) * 100);
+            const totalCorrect = correctKI + correctAm + correctSains + correctMath + correctEng;
+            const percentage = Math.round((totalCorrect / 80) * 100);
             
             document.getElementById('result-set-name').innerText = `Set ${currentSetIndex + 1}`;
             document.getElementById('score-text').innerText = totalCorrect;
@@ -875,7 +999,10 @@
                 iconEl.className = "fa-solid fa-face-frown text-slate-400";
             }
             
-            // Breakdown (10 questions per category)
+            // Breakdowns
+            document.getElementById('score-ki').innerText = `${correctKI}/40`;
+            document.getElementById('bar-ki').style.width = `${(correctKI/40)*100}%`;
+
             document.getElementById('score-am').innerText = `${correctAm}/10`;
             document.getElementById('bar-am').style.width = `${(correctAm/10)*100}%`;
             
@@ -923,7 +1050,7 @@
             let html = `
                 <div style="text-align: center; margin-bottom: 2rem; font-family: sans-serif;">
                     <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">Ujian PKSK - Set ${currentSetIndex + 1}</h1>
-                    <h2 style="font-size: 18px; color: #475569;">Markah Keseluruhan: ${totalCorrect} / 40 (${Math.round((totalCorrect/40)*100)}%)</h2>
+                    <h2 style="font-size: 18px; color: #475569;">Markah Keseluruhan: ${totalCorrect} / 80 (${Math.round((totalCorrect/80)*100)}%)</h2>
                     <p style="font-size: 14px; color: #64748b; margin-top: 5px;">*Tanda (✓) menunjukkan jawapan yang betul, (✗) menunjukkan jawapan salah.</p>
                 </div>
             `;
@@ -954,7 +1081,6 @@
                     html += `<div class="${styleClass}" style="margin-bottom: 4px;">${mark} ${String.fromCharCode(65 + optIdx)}. ${opt}</div>`;
                 });
 
-                // Add Explanation to Print
                 const defaultExp = `Jawapan yang tepat ialah ${String.fromCharCode(65 + correctAns)}. ${data.o[correctAns]}`;
                 const expText = data.exp ? data.exp : defaultExp;
                 html += `
@@ -967,12 +1093,9 @@
             });
 
             printArea.innerHTML = html;
-            
-            // Trigger the browser's print dialog
             window.print();
         }
 
-        // Prevent accidental closing
         window.onbeforeunload = function() {
             if (!document.getElementById('screen-quiz').classList.contains('hidden') && !isReviewMode) {
                 return "Adakah anda pasti mahu meninggalkan halaman ini? Ujian anda sedang berjalan.";
