@@ -307,7 +307,17 @@
             { q: "Di manakah terletaknya Pulau Mabul?", o: ["Terengganu", "Perak", "Sabah", "Kedah"], a: 2 },
             { q: "Apakah nama pawang bagi Masyarakat Kadazan?", o: ["Bobohina", "Bobohizan", "Bobohamas", "Bobalian"], a: 1 },
             { q: "Etnik terbesar dari negeri Sarawak ialah...", o: ["Murut", "Kadazan", "Iban", "Melanau"], a: 2 },
-            { q: "Tarian terkenal dalam kalangan Masyarakat Kadazan Dusun...", o: ["Kapit", "Sumazau", "Ngajat", "Ulik Mayang"], a: 1 }
+            { q: "Tarian terkenal dalam kalangan Masyarakat Kadazan Dusun...", o: ["Kapit", "Sumazau", "Ngajat", "Ulik Mayang"], a: 1 },
+            { q: "Siapakah Bapa Kemerdekaan Malaysia?", o: ["Tun Abdul Razak", "Tunku Abdul Rahman", "Tun Hussein Onn", "Tun Dr. Mahathir Mohamad"], a: 1 },
+            { q: "Apakah nama tasik buatan manusia terbesar di Asia Tenggara yang terletak di Terengganu?", o: ["Tasik Bera", "Tasik Chini", "Tasik Kenyir", "Tasik Temenggor"], a: 2 },
+            { q: "Warna kuning pada Jalur Gemilang melambangkan?", o: ["Kesucian agama", "Keberanian rakyat", "Kedaulatan Raja-raja Melayu", "Perpaduan kaum"], a: 2 },
+            { q: "Rukun Negara mempunyai 5 prinsip. Apakah prinsip yang ke-3?", o: ["Kesetiaan kepada Raja dan Negara", "Keluhuran Perlembagaan", "Kedaulatan Undang-undang", "Kepercayaan kepada Tuhan"], a: 1 },
+            { q: "Di manakah letaknya Pusat Pentadbiran Kerajaan Persekutuan Malaysia?", o: ["Kuala Lumpur", "Cyberjaya", "Putrajaya", "Shah Alam"], a: 2 },
+            { q: "Berapakah bilangan negeri dan wilayah persekutuan di Malaysia?", o: ["13 negeri, 3 wilayah", "14 negeri, 2 wilayah", "12 negeri, 3 wilayah", "11 negeri, 4 wilayah"], a: 0 },
+            { q: "Siapakah pencipta reka bentuk bendera Jalur Gemilang?", o: ["Iskandar Mirza", "Mohamed Hamzah", "Mokhtar Dahari", "A. Samad Said"], a: 1 },
+            { q: "Lagu kebangsaan 'Negaraku' berasal daripada irama lagu kebesaran negeri mana?", o: ["Selangor", "Johor", "Pahang", "Perak"], a: 3 },
+            { q: "Siapakah angkasawan negara Malaysia yang pertama?", o: ["Datuk Dr. Mazlan Othman", "Datuk Nicol David", "Datuk Dr. Sheikh Muszaphar Shukor", "Dr. Faiz Khaleed"], a: 2 },
+            { q: "Parlimen Malaysia terdiri daripada dua dewan iaitu Dewan Rakyat dan...", o: ["Dewan Undangan", "Dewan Negara", "Dewan Majlis", "Dewan Menteri"], a: 1 }
         ];
 
         // --- 2. SOALAN SAINS (39 Soalan dari PDF) ---
@@ -458,15 +468,30 @@
         const ALL_SETS = [];
         const NUM_SETS = 10;
 
+        // Fungsi rombakan (shuffle) untuk pelbagaikan soalan secara berbeza setiap set
+        function shuffleArray(array) {
+            let shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
         for (let i = 0; i < NUM_SETS; i++) {
             let setQuestions = [];
             
-            // Pick 10 from each category using Modulo to cycle through available questions 
-            // guaranteeing all original questions are included across the 10 sets
-            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'PA', data: bankPA[(i * 10 + j) % bankPA.length] });
-            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'SC', data: bankSC[(i * 10 + j) % bankSC.length] });
-            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'MT', data: bankMT[(i * 10 + j) % bankMT.length] });
-            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'EN', data: bankEN[(i * 10 + j) % bankEN.length] });
+            // Soalan akan diagihkan secara rawak (berbeza) bagi setiap set
+            let randomPA = shuffleArray(bankPA);
+            let randomSC = shuffleArray(bankSC);
+            let randomMT = shuffleArray(bankMT);
+            let randomEN = shuffleArray(bankEN);
+            
+            // Masukkan 10 soalan untuk setiap bahagian
+            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'PA', data: randomPA[j] });
+            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'SC', data: randomSC[j] });
+            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'MT', data: randomMT[j] });
+            for (let j = 0; j < 10; j++) setQuestions.push({ cat: 'EN', data: randomEN[j] });
             
             ALL_SETS.push(setQuestions);
         }
